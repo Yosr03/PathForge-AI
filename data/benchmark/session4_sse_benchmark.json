@@ -1,0 +1,211 @@
+{
+  "runs": [
+    {
+      "type": "done",
+      "session_id": "5eae93e9-75e1-4f1b-b285-24e1de7ecbc2",
+      "message_id": "16053e03-0ee2-43af-9990-e55cf3b7cf5a",
+      "persisted": true,
+      "persistence_ms": 272.75,
+      "latency_ms": 74448.26,
+      "total_latency_ms": 74721.03,
+      "sources": [
+        {
+          "chunk_id": "496c647b-fb72-507a-ad51-9986defaec29",
+          "document_id": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+          "score": 0.014084507042253521,
+          "content_snippet": "protection, analyse software specifications Optional skills: Ruby (computer programming), Java (computer programming), ICT security standards, data engineering, security engineering, Python (computer programming), ethics, design interaction model, perform data analysis, use query languages, apply risk management processes, apply ICT systems theory",
+          "metadata": {
+            "title": "cloud engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.51748264,
+            "rrf_score": 0.014084507042253521,
+            "rerank_score": -3.2437076568603516
+          }
+        },
+        {
+          "chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "score": 0.029910714285714284,
+          "content_snippet": "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams,",
+          "metadata": {
+            "title": "database integrator",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5179999,
+            "rrf_score": 0.029910714285714284,
+            "rerank_score": -4.693976402282715
+          }
+        },
+        {
+          "chunk_id": "b2f01410-c5f6-5c92-96de-c46d2f511e1b",
+          "document_id": "http://data.europa.eu/esco/occupation/d84bf1d7-ef99-40c4-a407-3791d6531b44",
+          "score": 0.014705882352941176,
+          "content_snippet": ", use session border controller, integrate system components Optional skills: Haskell, Erlang, SAS language, Ruby (computer programming), Common Lisp, Lisp, Visual Basic, Java (computer programming), computer programming, Prolog (computer programming), OpenEdge Advanced Business Language, procurement of ICT network equipment, JavaScript, Perl, Smalltalk (computer programming), PHP, Assembly (computer programming), C#, telecommunication trunking, R, Groovy, ASP.NET, APL, Cisco, Microsoft Visual C",
+          "metadata": {
+            "title": "telecommunications engineering technician",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.52060205,
+            "rrf_score": 0.014705882352941176,
+            "rerank_score": -5.835477828979492
+          }
+        }
+      ],
+      "ttft_ms": 40279.12,
+      "retrieval_ms": 5359.49,
+      "llm_ttft_ms": 34914.96,
+      "generation_ms": 69083.76,
+      "model": "gemma2:2b",
+      "prompt_eval_count": 1055,
+      "eval_count": 103,
+      "done_reason": "stop",
+      "client_ttft_ms": 40316.91
+    },
+    {
+      "type": "done",
+      "session_id": "0656352a-61d6-41ae-94d1-8d32d65655c9",
+      "message_id": "b4a06126-9b57-4f4b-9b96-dfe8c91a11a4",
+      "persisted": true,
+      "persistence_ms": 116.46,
+      "latency_ms": 37498.42,
+      "total_latency_ms": 37614.9,
+      "sources": [
+        {
+          "chunk_id": "496c647b-fb72-507a-ad51-9986defaec29",
+          "document_id": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+          "score": 0.014084507042253521,
+          "content_snippet": "protection, analyse software specifications Optional skills: Ruby (computer programming), Java (computer programming), ICT security standards, data engineering, security engineering, Python (computer programming), ethics, design interaction model, perform data analysis, use query languages, apply risk management processes, apply ICT systems theory",
+          "metadata": {
+            "title": "cloud engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.51748264,
+            "rrf_score": 0.014084507042253521,
+            "rerank_score": -3.2437076568603516
+          }
+        },
+        {
+          "chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "score": 0.029910714285714284,
+          "content_snippet": "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams,",
+          "metadata": {
+            "title": "database integrator",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5179999,
+            "rrf_score": 0.029910714285714284,
+            "rerank_score": -4.693976402282715
+          }
+        },
+        {
+          "chunk_id": "b2f01410-c5f6-5c92-96de-c46d2f511e1b",
+          "document_id": "http://data.europa.eu/esco/occupation/d84bf1d7-ef99-40c4-a407-3791d6531b44",
+          "score": 0.014705882352941176,
+          "content_snippet": ", use session border controller, integrate system components Optional skills: Haskell, Erlang, SAS language, Ruby (computer programming), Common Lisp, Lisp, Visual Basic, Java (computer programming), computer programming, Prolog (computer programming), OpenEdge Advanced Business Language, procurement of ICT network equipment, JavaScript, Perl, Smalltalk (computer programming), PHP, Assembly (computer programming), C#, telecommunication trunking, R, Groovy, ASP.NET, APL, Cisco, Microsoft Visual C",
+          "metadata": {
+            "title": "telecommunications engineering technician",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.52060205,
+            "rrf_score": 0.014705882352941176,
+            "rerank_score": -5.835477828979492
+          }
+        }
+      ],
+      "ttft_ms": 3558.29,
+      "retrieval_ms": 2556.55,
+      "llm_ttft_ms": 1000.69,
+      "generation_ms": 34940.12,
+      "model": "gemma2:2b",
+      "prompt_eval_count": 1055,
+      "eval_count": 102,
+      "done_reason": "stop",
+      "client_ttft_ms": 3564.07
+    },
+    {
+      "type": "done",
+      "session_id": "8ca19794-07ce-4d85-8e81-c8d26bd22d8c",
+      "message_id": "4ed8612d-0e7a-4bce-9e71-002af887e9b6",
+      "persisted": true,
+      "persistence_ms": 22.93,
+      "latency_ms": 37827.15,
+      "total_latency_ms": 37850.09,
+      "sources": [
+        {
+          "chunk_id": "496c647b-fb72-507a-ad51-9986defaec29",
+          "document_id": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+          "score": 0.014084507042253521,
+          "content_snippet": "protection, analyse software specifications Optional skills: Ruby (computer programming), Java (computer programming), ICT security standards, data engineering, security engineering, Python (computer programming), ethics, design interaction model, perform data analysis, use query languages, apply risk management processes, apply ICT systems theory",
+          "metadata": {
+            "title": "cloud engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.51748264,
+            "rrf_score": 0.014084507042253521,
+            "rerank_score": -3.2437076568603516
+          }
+        },
+        {
+          "chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "score": 0.029910714285714284,
+          "content_snippet": "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams,",
+          "metadata": {
+            "title": "database integrator",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5179999,
+            "rrf_score": 0.029910714285714284,
+            "rerank_score": -4.693976402282715
+          }
+        },
+        {
+          "chunk_id": "b2f01410-c5f6-5c92-96de-c46d2f511e1b",
+          "document_id": "http://data.europa.eu/esco/occupation/d84bf1d7-ef99-40c4-a407-3791d6531b44",
+          "score": 0.014705882352941176,
+          "content_snippet": ", use session border controller, integrate system components Optional skills: Haskell, Erlang, SAS language, Ruby (computer programming), Common Lisp, Lisp, Visual Basic, Java (computer programming), computer programming, Prolog (computer programming), OpenEdge Advanced Business Language, procurement of ICT network equipment, JavaScript, Perl, Smalltalk (computer programming), PHP, Assembly (computer programming), C#, telecommunication trunking, R, Groovy, ASP.NET, APL, Cisco, Microsoft Visual C",
+          "metadata": {
+            "title": "telecommunications engineering technician",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.52060205,
+            "rrf_score": 0.014705882352941176,
+            "rerank_score": -5.835477828979492
+          }
+        }
+      ],
+      "ttft_ms": 3982.42,
+      "retrieval_ms": 2905.58,
+      "llm_ttft_ms": 1074.38,
+      "generation_ms": 34918.46,
+      "model": "gemma2:2b",
+      "prompt_eval_count": 1055,
+      "eval_count": 102,
+      "done_reason": "stop",
+      "client_ttft_ms": 3989.83
+    }
+  ],
+  "mean_metrics_ms": {
+    "client_ttft_ms": 15956.94,
+    "ttft_ms": 15939.94,
+    "retrieval_ms": 3607.21,
+    "llm_ttft_ms": 12330.01,
+    "generation_ms": 46314.11,
+    "persistence_ms": 137.38,
+    "total_latency_ms": 50062.01
+  },
+  "top_k": 3,
+  "prompt": "Which career suits my Python and SQL skills?",
+  "warmup_excluded": false
+}
