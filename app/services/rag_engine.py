@@ -48,7 +48,7 @@ def build_rerank_text(doc):
 
 
 class RAGEngine:
-    def __init__(self):
+    def __init__(self, connect_qdrant=True):
         print("Chargement du corpus ESCO...")
 
         with DATA_FILE.open(encoding="utf-8") as f:
@@ -83,20 +83,62 @@ class RAGEngine:
 
         print("Connexion à Qdrant...")
 
-        self.client = QdrantClient(
-            url="http://localhost:6333"
-        )
+        self.client = None
 
-        self.client.get_collection(COLLECTION)
+        if connect_qdrant:
+            client = QdrantClient(
+                url="http://localhost:6333"
+            )
+
+            try:
+                client.get_collection(COLLECTION)
+            except BaseException:
+                client.close()
+                raise
+
+            self.client = client
 
         print("Moteur Hybrid RAG initialisé.")
 
-    def dense_search_details(self, query, timings=None):
-        start_embedding = time.perf_counter()
-        vector = self.embedding_model.encode(
+    def encode_query(self, query):
+
+        return self.embedding_model.encode(
             query,
             normalize_embeddings=True
         ).tolist()
+
+    @staticmethod
+    def deduplicate_hits(hits):
+
+        results = []
+        seen = set()
+
+        for hit in hits:
+            payload = hit.payload or {}
+            uri = payload.get("occupation_uri")
+
+            if uri and uri not in seen:
+                seen.add(uri)
+
+                results.append({
+                    "rank": len(results) + 1,
+                    "uri": uri,
+                    "title": payload.get("title", ""),
+                    "point_id": str(hit.id),
+                    "chunk_index": payload.get("chunk_index"),
+                    "cosine_score": float(hit.score),
+                    "source": payload.get("source", ""),
+                    "text": payload.get("text", "")
+                })
+
+            if len(results) >= CANDIDATES:
+                break
+
+        return results
+
+    def dense_search_details(self, query, timings=None):
+        start_embedding = time.perf_counter()
+        vector = self.encode_query(query)
 
         embedding_ms = (time.perf_counter() - start_embedding) * 1000
 
@@ -123,29 +165,7 @@ class RAGEngine:
 
         start_deduplication = time.perf_counter()
 
-        results = []
-        seen = set()
-
-        for hit in hits:
-            payload = hit.payload or {}
-            uri = payload.get("occupation_uri")
-
-            if uri and uri not in seen:
-                seen.add(uri)
-
-                results.append({
-                    "rank": len(results) + 1,
-                    "uri": uri,
-                    "title": payload.get("title", ""),
-                    "point_id": str(hit.id),
-                    "chunk_index": payload.get("chunk_index"),
-                    "cosine_score": float(hit.score),
-                    "source": payload.get("source", ""),
-                    "text": payload.get("text", "")
-                })
-
-            if len(results) >= CANDIDATES:
-                break
+        results = self.deduplicate_hits(hits)
 
         deduplication_ms = (
             time.perf_counter() - start_deduplication

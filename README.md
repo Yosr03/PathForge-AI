@@ -114,7 +114,7 @@ flowchart TD
     D --> F["Neo4j - graphe prevu"]
 
     U["Etudiant"] --> R["React - prevu"]
-    R <--> API["FastAPI - prevu"]
+    R <--> API["FastAPI - operationnel"]
     API --> G["Hybrid RAG"]
     API --> H["Graph Retrieval - prevu"]
 
@@ -133,9 +133,9 @@ flowchart TD
     classDef future fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef deployed fill:#dbeafe,stroke:#2563eb,color:#172554
 
-    class A,E,G,J done
-    class B,C,D,H,I,R,API,K,L,M future
-    class F,P deployed
+    class A,E,G,J,API,P done
+    class B,C,D,H,I,R,K,L,M future
+    class F deployed
 ```
 
 - Vert : briques techniques deja implementees.
@@ -143,8 +143,8 @@ flowchart TD
 - Bleu : services deployes, integration a poursuivre.
 
 Cette architecture represente la vision finale du projet.
-Le GraphRAG, FastAPI et React ne sont pas encore
-operationnels dans le pipeline actuel.
+FastAPI et PostgreSQL sont operationnels depuis la seance 4.
+Le GraphRAG et React restent a integrer.
 
 ## 4. Technologies principales
 
@@ -161,10 +161,13 @@ operationnels dans le pipeline actuel.
 | Reranking | CrossEncoder MiniLM | Valide |
 | Generation | Ollama / gemma2:2b | Testee |
 | Evaluation RAG | Ragas 0.2.15 | Realisee |
-| Base relationnelle | PostgreSQL 16 | Deployee |
+| Base relationnelle | PostgreSQL 16 / asyncpg | Operationnelle |
 | Base graphe | Neo4j | Deployee, graphe a construire |
 | GraphRAG | Neo4j Graph Retrieval | Prevu |
-| Backend | FastAPI / Pydantic | Prevu |
+| Backend | FastAPI / Pydantic v2 | Operationnel |
+| Streaming | SSE / EventSourceResponse | Operationnel |
+| ORM asynchrone | SQLAlchemy | Operationnel |
+| Tests | Pytest / pytest-asyncio | 282 tests reussis |
 | Frontend | React | Prevu |
 | Suivi des experimentations | MLflow | Prevu |
 | Versionnement | Git / GitHub | Fonctionnel |
@@ -406,7 +409,8 @@ Le prompt impose de s'appuyer sur les documents ESCO,
 de ne pas inventer de competences et de justifier
 les recommandations.
 
-La generation actuelle est associee au moteur metier.
+En seance 3, la generation etait associee au moteur metier.
+Depuis la seance 4, le backend utilise le moteur chunk asynchrone.
 
 ### 8.3 Golden Dataset
 
@@ -500,7 +504,213 @@ runs distincts et non d'un benchmark A/B controle.
 - [Cas Flash-Audit P02](data/benchmark/flash_audit_case_p02.json)
 - [Cas de reranking chunk](data/benchmark/chunk_reranking_trap_cases.json)
 
-## 9. Démarrage local
+
+## 9. Travaux realises - Seance 4 : Backend API asynchrone
+
+### 9.1 Objectif
+
+Transformer le prototype Hybrid RAG de la seance 3
+en un service REST asynchrone, capable de transmettre
+progressivement les reponses du LLM et de conserver
+les conversations et leurs sources.
+
+### 9.2 Architecture operationnelle
+
+```mermaid
+flowchart TD
+    U["Client HTTP / futur frontend"] --> API["FastAPI"]
+    API --> DTO["Validation Pydantic v2"]
+    DTO --> RAG["Async RAG Service"]
+    RAG --> D["AsyncQdrantClient - Dense Search"]
+    RAG --> B["BM25 - Sparse Search"]
+    D --> F["Fusion RRF"]
+    B --> F
+    F --> CE["CrossEncoder"]
+    CE --> CT["Context Manager"]
+    CT --> L["Ollama - gemma2:2b"]
+    L --> SSE["Streaming SSE"]
+    SSE --> U
+    CT --> PG["SQLAlchemy async / PostgreSQL"]
+    L --> PG
+```
+
+Les operations reseau utilisent des clients asynchrones.
+Les calculs CPU sont executes hors de la boucle AsyncIO.
+Les modeles sont initialises au demarrage du backend.
+
+### 9.3 Organisation du backend
+
+| Dossier | Responsabilite |
+|---|---|
+| app/api/ | Routes REST et streaming SSE |
+| app/core/ | Base de donnees, dependances, exceptions |
+| app/schemas/ | DTOs et validation Pydantic |
+| app/models/ | Modeles relationnels SQLAlchemy |
+| app/services/ | Retrieval, generation, citations et persistance |
+| tests/ | Tests automatises |
+
+### 9.4 Endpoints disponibles
+
+| Methode | Endpoint | Fonction |
+|---|---|---|
+| GET | / | Informations API |
+| GET | /health | Etat des services |
+| POST | /api/v1/chat/sync | Reponse complete |
+| POST | /api/v1/chat/stream | Reponse progressive SSE |
+| GET | /api/v1/history | Historique pagine |
+| GET | /docs | Documentation Swagger |
+| GET | /openapi.json | Specification OpenAPI |
+
+### 9.5 Streaming SSE
+
+Le flux contient les evenements suivants :
+
+| Evenement | Role |
+|---|---|
+| status | Progression du traitement |
+| sources | Chunks ESCO retenus |
+| token | Fragment de reponse genere |
+| done | Fin, sources et metriques |
+| error | Erreur pendant le streaming |
+
+Le backend utilise EventSourceResponse et un client
+HTTP asynchrone pour interroger Ollama.
+
+### 9.6 Gestion du contexte et citations
+
+- top_k accepte entre 1 et 20.
+- Maximum de 5 chunks transmis au LLM.
+- Maximum de 1200 caracteres par extrait.
+- Budget approximatif du prompt : 9000 octets UTF-8.
+- Fenetre Ollama : 4096 tokens.
+- Score principal des citations : RRF.
+- Scores Cosine et CrossEncoder conserves en metadata.
+
+Le budget en octets ne constitue pas une garantie
+exacte du nombre de tokens.
+
+Les sources retenues sont transmises au client et
+enregistrees dans PostgreSQL.
+
+### 9.7 Persistance PostgreSQL
+
+```mermaid
+erDiagram
+    CHAT_MESSAGES ||--o{ CITED_CHUNKS : contains
+    CHAT_MESSAGES ||--|| AUDIT_LOGS : records
+```
+
+| Table | Contenu |
+|---|---|
+| chat_messages | Session, prompt, reponse, sources, latences |
+| cited_chunks | Extraits ESCO, rang et scores |
+| audit_logs | Modele, tokens et metriques de generation |
+
+La persistance utilise SQLAlchemy asynchrone et asyncpg.
+
+Les tests fonctionnels ont confirme la sauvegarde de
+3 conversations, 10 chunks sources et 3 audits.
+
+### 9.8 Validation et tests
+
+| Indicateur | Resultat |
+|---|---|
+| Tests automatises | 282/282 |
+| Taux de reussite | 100 % |
+| Duree de la suite | 31.03 secondes |
+| Erreur HTTP 422 | Validee |
+| Erreur HTTP 500 | Validee |
+| Streaming SSE reel | Valide |
+| Endpoint synchrone | Valide |
+| Historique PostgreSQL | Valide |
+
+Commande :
+
+```powershell
+python -m pytest -q --tb=short --disable-warnings
+```
+
+Les tests unitaires utilisent des services simules
+pour isoler les dependances externes.
+
+### 9.9 Mesures de performance preliminaires
+
+Dernier appel SSE reel, profil cybersecurity :
+
+| Metrique | Valeur |
+|---|---:|
+| Retrieval | 5061.55 ms |
+| TTFT global | 24869.48 ms |
+| Generation LLM | 55609.95 ms |
+| Persistance PostgreSQL | 26.43 ms |
+| Latence totale | 60701.75 ms |
+
+Ces mesures concernent un appel individuel et ne
+constituent pas un benchmark statistique.
+
+L'objectif TTFT inferieur a 500 ms n'est pas atteint.
+La generation locale reste le principal facteur de latence.
+
+### 9.10 Demarrage du backend
+
+
+Sur une nouvelle machine, copier .env.example vers .env.
+Remplacer le mot de passe exemple par un mot de passe local
+avant la premiere initialisation de PostgreSQL.
+
+Ne jamais publier le fichier .env.
+Sur une installation existante, conserver la configuration actuelle.
+
+
+Prerequis : corpus ESCO prepare, collection Qdrant
+pathforge_esco_256 disponible, modele gemma2:2b installe
+et configuration PostgreSQL dans le fichier .env local.
+
+```powershell
+docker compose up -d
+docker compose ps
+ollama list
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Documentation interactive :
+
+http://127.0.0.1:8000/docs
+
+Verification des services :
+
+```powershell
+curl.exe -s http://127.0.0.1:8000/health
+```
+
+Test du streaming depuis PowerShell :
+
+```powershell
+$body = @{
+    session_id = [guid]::NewGuid().ToString()
+    prompt = "Which career suits my Python and SQL skills?"
+    top_k = 3
+} | ConvertTo-Json -Compress
+
+$body | curl.exe -N -X POST "http://127.0.0.1:8000/api/v1/chat/stream" -H "Content-Type: application/json" --data-binary "@-"
+```
+
+Les requetes de demonstration sont disponibles dans
+[requests.http](requests.http).
+
+### 9.11 Limites et perspectives
+
+- Objectif de latence TTFT non atteint.
+- Citations textuelles du LLM a ameliorer.
+- Backpressure et deconnexion client a verifier en conditions reelles.
+- Evaluation qualitative du nouveau pipeline chunk a approfondir.
+- Authentification et isolation des utilisateurs non implementees.
+- Backend destine actuellement a une demonstration locale.
+- Integration future du frontend React et du GraphRAG.
+
+---
+
+## 10. Démarrage local
 
 ### Installation des dependances
 
@@ -600,7 +810,7 @@ Les données Qdrant sont conservées dans un volume Docker, sauf suppression exp
 
 **Remarque :** le corpus préparé `data/processed/esco_documents_clean.json` doit être disponible pour l'ingestion. Il est exclu du dépôt Git actuel ; sa préparation nécessite les données ESCO et les scripts correspondants.
 
-## 10. Répartition des responsabilités — Équipe de trois personnes
+## 11. Répartition des responsabilités — Équipe de trois personnes
 
 | Module | Responsabilités | Livrable attendu |
 |---|---|---|
@@ -612,7 +822,7 @@ L'ingestion ESCO et la recherche vectorielle déjà réalisées constituent une 
 
 Les tests d'intégration et la validation finale seront effectués collectivement.
 
-## 11. Documentation
+## 12. Documentation
 
 Le projet comprend notamment :
 
@@ -627,7 +837,7 @@ Le projet comprend notamment :
 - `scripts/check_benchmark.py` — Validation des questions de benchmark.
 - `data/benchmark/questions.json` — Jeu de questions d'évaluation.
 
-## 12. Etat d'avancement
+## 13. Etat d'avancement
 
 ### Realise
 
@@ -649,6 +859,13 @@ Le projet comprend notamment :
 - [x] Benchmarks retrieval, latence et TTFT.
 - [x] Cas de demonstration Flash-Audit.
 - [x] Documentation des architectures.
+- [x] Seance 4 : backend FastAPI asynchrone.
+- [x] Streaming SSE et generation progressive.
+- [x] Persistance PostgreSQL asynchrone.
+- [x] Validation Pydantic v2 et documentation OpenAPI.
+- [x] Gestion standardisee des exceptions HTTP.
+- [x] Validation de 282 tests automatises.
+- [x] Fichier requests.http.
 
 ### A ameliorer
 
@@ -661,7 +878,6 @@ Le projet comprend notamment :
 
 ### Prochaines etapes
 
-- [ ] Backend FastAPI et Pydantic.
 - [ ] Integration des profils et CV etudiants.
 - [ ] Integration des offres d'emploi.
 - [ ] Normalisation multi-source.
@@ -673,7 +889,7 @@ Le projet comprend notamment :
 - [ ] Interface React.
 - [ ] Tests d'integration et validation finale.
 
-## 13. Limites
+## 14. Limites
 
 PathForge AI est un outil d'aide a l'orientation
 professionnelle, et non un outil de certification
@@ -682,7 +898,8 @@ des competences ou de garantie de recrutement.
 Le corpus actuel repose sur ESCO. Les offres d'emploi
 et les CV reels ne sont pas encore integres.
 
-Le GraphRAG, le backend et le frontend restent a developper.
+Le backend est operationnel. Le GraphRAG et le frontend
+restent a developper.
 
 Les evaluations actuelles portent sur 15 profils pour
 le retrieval et 3 profils pour Ragas.

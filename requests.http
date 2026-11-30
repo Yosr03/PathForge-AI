@@ -1,0 +1,103 @@
+﻿@baseUrl = http://127.0.0.1:8000
+@sessionId = 3b7c6744-c3cc-45d3-b2bf-524e592c69ab
+
+### 01 - API root
+GET {{baseUrl}}/
+
+### 02 - Health check
+GET {{baseUrl}}/health
+
+### 03 - OpenAPI specification
+GET {{baseUrl}}/openapi.json
+
+### 04 - Synchronous career recommendation
+POST {{baseUrl}}/api/v1/chat/sync
+Content-Type: application/json
+
+{
+    "prompt": "Which career suits my Python and SQL skills?",
+    "top_k": 3
+}
+
+### 05 - Streaming career recommendation
+POST {{baseUrl}}/api/v1/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+    "prompt": "I have skills in machine learning and deep learning. Which career suits me?",
+    "top_k": 3
+}
+
+### 06 - Streaming with maximum retrieval depth
+POST {{baseUrl}}/api/v1/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+    "prompt": "I have experience in cybersecurity and network security.",
+    "top_k": 20
+}
+
+### 07 - Metadata filtering
+POST {{baseUrl}}/api/v1/chat/sync
+Content-Type: application/json
+
+{
+    "prompt": "Which skills are required for a data analyst?",
+    "top_k": 2,
+    "filters": {
+        "title": "data analyst"
+    }
+}
+
+### 08 - Conversation history
+GET {{baseUrl}}/api/v1/history?limit=10&offset=0
+
+### 09 - History by session
+GET {{baseUrl}}/api/v1/history?session_id={{sessionId}}&limit=10&offset=0
+
+### 10 - Invalid empty prompt - Expected 422
+POST {{baseUrl}}/api/v1/chat/sync
+Content-Type: application/json
+
+{
+    "prompt": "",
+    "top_k": 5
+}
+
+### 11 - Invalid UUID - Expected 422
+POST {{baseUrl}}/api/v1/chat/stream
+Content-Type: application/json
+
+{
+    "session_id": "invalid-uuid",
+    "prompt": "Python and SQL skills",
+    "top_k": 5
+}
+
+### 12 - Invalid top_k - Expected 422
+POST {{baseUrl}}/api/v1/chat/sync
+Content-Type: application/json
+
+{
+    "prompt": "Python skills",
+    "top_k": 21
+}
+
+### 13 - Invalid metadata filter - Expected 422
+POST {{baseUrl}}/api/v1/chat/sync
+Content-Type: application/json
+
+{
+    "prompt": "Python skills",
+    "filters": {
+        "country": "France"
+    }
+}
+
+### 14 - Invalid pagination - Expected 422
+GET {{baseUrl}}/api/v1/history?limit=0&offset=-1
+
+### 15 - Unknown endpoint - Expected 404
+GET {{baseUrl}}/unknown-endpoint

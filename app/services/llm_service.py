@@ -8,6 +8,13 @@ OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL_NAME = "gemma2:2b"
 
 
+MAX_CONTEXT_CHARS = 1200
+
+
+def context_excerpt(text: str) -> str:
+    return text[:MAX_CONTEXT_CHARS]
+
+
 class LLMService:
     def __init__(self):
         self.model_name = MODEL_NAME
@@ -21,7 +28,7 @@ class LLMService:
             text = doc.get("text", "")
 
             # Limiter la taille du contexte pour Gemma 2B
-            context = text[:1200]
+            context = context_excerpt(text)
 
             contexts.append(
                 f"[SOURCE {index}]\n"

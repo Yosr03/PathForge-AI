@@ -1,8 +1,14 @@
-﻿import time
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 from rank_bm25 import BM25Okapi
-from qdrant_client import models
+
+from app.core.vector_similarity import cosine_similarity
+from app.core.retrieval_filters import (
+    validate_filters,
+    build_qdrant_filter,
+    matches_filters,
+)
 
 from app.services.rag_engine import (
     RAGEngine,
@@ -17,7 +23,7 @@ from app.services.rag_engine import (
 
 class ChunkRAGEngine:
 
-    def __init__(self, engine=None):
+    def __init__(self, engine=None, points=None):
 
         self.engine = engine if engine is not None else RAGEngine()
 
@@ -28,34 +34,39 @@ class ChunkRAGEngine:
         print("Chargement des chunks Qdrant...")
 
         self.chunks = {}
-        offset = None
 
-        while True:
+        if points is None:
 
-            points, offset = self.client.scroll(
-                collection_name=COLLECTION,
-                limit=256,
-                offset=offset,
-                with_payload=True,
-                with_vectors=False
+            if self.client is None:
+                raise RuntimeError(
+                    "Qdrant client or preloaded points required."
+                )
+
+            points = self.iter_qdrant_points()
+
+        for point in points:
+
+            payload = point.payload or {}
+
+            if payload.get("type") != "occupation":
+                continue
+
+            pid = str(point.id)
+
+            self.chunks[pid] = {
+                "point_id": pid,
+                "uri": payload["occupation_uri"],
+                "title": payload["title"],
+                "chunk_index": payload["chunk_index"],
+                "text": payload["text"],
+                "source": payload.get("source", ""),
+                "type": payload.get("type"),
+            }
+
+        if not self.chunks:
+            raise ValueError(
+                "No occupation chunks available."
             )
-
-            for point in points:
-
-                payload = point.payload or {}
-                pid = str(point.id)
-
-                self.chunks[pid] = {
-                    "point_id": pid,
-                    "uri": payload["occupation_uri"],
-                    "title": payload["title"],
-                    "chunk_index": payload["chunk_index"],
-                    "text": payload["text"],
-                    "source": payload.get("source", "")
-                }
-
-            if offset is None:
-                break
 
         self.ids = sorted(self.chunks)
 
@@ -71,41 +82,189 @@ class ChunkRAGEngine:
         print("CHUNK RAG ENGINE READY")
 
 
-    def dense_search(self, query):
+    def iter_qdrant_points(self):
 
-        vector = self.embedding_model.encode(
+        offset = None
+
+        while True:
+
+            points, offset = self.client.scroll(
+                collection_name=COLLECTION,
+                limit=256,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+
+            yield from points
+
+            if offset is None:
+                break
+
+    def encode_query(self, query):
+
+        return self.embedding_model.encode(
             query,
             normalize_embeddings=True
         ).tolist()
 
+    def dense_search_details(
+        self,
+        query,
+        filters=None,
+        query_vector=None,
+    ):
+
+        vector = (
+            self.encode_query(query)
+            if query_vector is None
+            else query_vector
+        )
+
         hits = self.client.search(
             collection_name=COLLECTION,
             query_vector=vector,
-            query_filter=models.Filter(
-                must=[
-                    models.FieldCondition(
-                        key="type",
-                        match=models.MatchValue(
-                            value="occupation"
-                        )
-                    )
-                ]
-            ),
+            query_filter=build_qdrant_filter(filters),
             limit=CANDIDATES,
             with_payload=False
         )
 
-        return [str(hit.id) for hit in hits]
+        return [
+            {
+                "point_id": str(hit.id),
+                "cosine_score": float(hit.score),
+            }
+            for hit in hits
+        ]
+
+    def dense_search(self, query, filters=None):
+
+        return [
+            row["point_id"]
+            for row in self.dense_search_details(
+                query, filters
+            )
+        ]
 
 
-    def bm25_search(self, query):
+    def dense_search_with_vector(
+        self,
+        query,
+        filters=None,
+    ):
+
+        vector = self.encode_query(query)
+
+        details = self.dense_search_details(
+            query,
+            filters,
+            query_vector=vector,
+        )
+
+        return details, vector
+
+    def complete_cosine_scores(
+        self,
+        chunks,
+        query_vector,
+    ):
+
+        missing_ids = self.missing_cosine_ids(chunks)
+
+        if not missing_ids:
+            return chunks
+
+        points = self.client.retrieve(
+            collection_name=COLLECTION,
+            ids=missing_ids,
+            with_payload=False,
+            with_vectors=True,
+        )
+
+        return self.apply_cosine_scores(
+            chunks,
+            query_vector,
+            points,
+        )
+
+    @staticmethod
+    def missing_cosine_ids(chunks):
+
+        return list(dict.fromkeys(
+            chunk["point_id"]
+            for chunk in chunks
+            if chunk["cosine_score"] is None
+        ))
+
+    def apply_cosine_scores(
+        self,
+        chunks,
+        query_vector,
+        points,
+    ):
+
+        missing_ids = self.missing_cosine_ids(chunks)
+
+        if not missing_ids:
+            return chunks
+
+        vectors = {
+            str(point.id): point.vector
+            for point in points
+        }
+
+        calculated_scores = {}
+
+        for pid in missing_ids:
+
+            if pid not in vectors:
+                raise RuntimeError(
+                    f"Missing Qdrant vector for chunk {pid}."
+                )
+
+            vector = vectors[pid]
+
+            if not isinstance(vector, list):
+                raise ValueError(
+                    f"Invalid vector format for chunk {pid}."
+                )
+
+            calculated_scores[pid] = cosine_similarity(
+                query_vector,
+                vector,
+            )
+
+        return [
+            {
+                **chunk,
+                "cosine_score": (
+                    calculated_scores[chunk["point_id"]]
+                    if chunk["cosine_score"] is None
+                    else chunk["cosine_score"]
+                ),
+            }
+            for chunk in chunks
+        ]
+
+    def bm25_search(self, query, filters=None):
 
         scores = self.bm25.get_scores(
             tokenize(query)
         )
 
+        validated = validate_filters(filters)
+
+        eligible = [
+            i
+            for i, pid in enumerate(self.ids)
+            if matches_filters(
+                self.chunks[pid],
+                validated
+            )
+        ]
+
         indices = sorted(
-            range(len(self.ids)),
+            eligible,
             key=lambda i: (-float(scores[i]), i)
         )
 
@@ -137,7 +296,7 @@ class ChunkRAGEngine:
         return ranked[:RERANK_TOP_N]
 
 
-    def rerank(self, query, candidates):
+    def rerank(self, query, candidates, top_k=TOP_K):
 
         if not candidates:
             return []
@@ -170,46 +329,85 @@ class ChunkRAGEngine:
                 "rrf_score": float(rrf_score),
                 "rerank_score": float(score)
             }
-            for (pid, rrf_score), score in ranked[:TOP_K]
+            for (pid, rrf_score), score in ranked[:top_k]
         ]
 
 
-    def search(self, query):
+    def search(self, query, top_k=TOP_K, filters=None):
 
         if not isinstance(query, str) or not query.strip():
             raise ValueError("Empty query")
+
+        if (
+            type(top_k) is not int
+            or not 1 <= top_k <= RERANK_TOP_N
+        ):
+            raise ValueError(
+                f"top_k must be between 1 and {RERANK_TOP_N}."
+            )
+
+        validated_filters = validate_filters(filters)
 
         start = time.perf_counter()
 
         with ThreadPoolExecutor(max_workers=2) as executor:
 
             dense_future = executor.submit(
-                self.dense_search, query
+                self.dense_search_with_vector, query, validated_filters
             )
 
             sparse_future = executor.submit(
-                self.bm25_search, query
+                self.bm25_search, query, validated_filters
             )
 
-            dense = dense_future.result()
+            dense_details, query_vector = dense_future.result()
+
+            dense = [
+                row["point_id"]
+                for row in dense_details
+            ]
             sparse = sparse_future.result()
+
+        cosine_scores = {
+            row["point_id"]: row["cosine_score"]
+            for row in dense_details
+        }
 
         hybrid = self.rrf_fusion(dense, sparse)
 
         before = [
             {
                 **self.chunks[pid],
-                "rrf_score": float(score)
+                "rrf_score": float(score),
+                "cosine_score": cosine_scores.get(pid)
             }
             for pid, score in hybrid
         ]
 
-        after = self.rerank(query, hybrid)
+        after = self.rerank(query, hybrid, top_k=top_k)
+
+        after = [
+            {
+                **chunk,
+                "cosine_score": cosine_scores.get(
+                    chunk["point_id"]
+                ),
+            }
+            for chunk in after
+        ]
+
+        after = self.complete_cosine_scores(
+            after,
+            query_vector,
+        )
 
         return {
             "query": query,
             "mode": "chunk",
+            "top_k": top_k,
+            "filters": validated_filters,
             "dense_count": len(dense),
+            "dense_results": dense_details,
             "bm25_count": len(sparse),
             "fusion_count": len(hybrid),
             "before_reranking": before,
