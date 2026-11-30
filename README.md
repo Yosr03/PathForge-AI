@@ -35,85 +35,138 @@ PathForge AI vise à développer un assistant intelligent capable de :
 
 La plateforme accompagne l'étudiant dans son orientation, sans prétendre certifier automatiquement ses compétences.
 
-## 3. Architecture générale
+## 3. Architecture generale
 
-PathForge AI repose sur deux pipelines complémentaires.
+### 3.1 Architecture operationnelle - Seance 3
 
-### Pipeline 1 — Ingestion et indexation
+```mermaid
+flowchart TD
+    A["ESCO v1.2.1 - 3039 metiers"] --> B["Nettoyage et chunking 256/32"]
+    B --> C["BGE-M3 - 1024 dimensions"]
+    C --> D["Qdrant - 5182 chunks"]
+    A --> CORPUS["Corpus documentaire ESCO"]
+    U["Profil etudiant / Question"] --> M1
+    U --> C1
 
-**Sources : ESCO, offres d'emploi, CV et projets**
+    subgraph METIER["Moteur metier"]
+        M1["Dense - 300 chunks vers 20 metiers"]
+        M2["BM25 sur les metiers"]
+        M3["RRF - k = 60"]
+        M4["CrossEncoder - Top 5 metiers"]
+        M1 --> M3
+        M2 --> M3
+        M3 --> M4
+    end
 
-↓
+    subgraph CHUNK["Moteur chunk"]
+        C1["Dense - Top 20 chunks"]
+        C2["BM25 - Top 20 chunks"]
+        C3["RRF - k = 60"]
+        C4["CrossEncoder - Top 5 chunks"]
+        C1 --> C3
+        C2 --> C3
+        C3 --> C4
+    end
 
-**Extraction, préparation et nettoyage des données**
+    U --> M2
+    U --> C2
+    D --> M1
+    D --> C1
+    D --> C2
+    CORPUS --> M2
+    M4 --> L["Ollama - Gemma 2B"]
+    L --> R["Recommandation metier"]
+    C4 --> P["PoC et Flash-Audit"]
+    R -.-> EV["Evaluation Ragas"]
+    M4 -.-> BM["Hit@5 - MRR - Latence"]
 
-↓
+    classDef storage fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef retrieval fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef generation fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef evaluation fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
 
-**Normalisation des compétences et chunking**
+    class A,B,C,D,CORPUS storage
+    class M1,M2,M3,M4,C1,C2,C3,C4 retrieval
+    class L,R,P generation
+    class EV,BM evaluation
+```
 
-↓
+Les deux moteurs executent Dense et BM25 en parallele.
 
-**Génération des embeddings avec BGE-M3**
+- Moteur metier : classement des metiers distincts,
+  generation LLM et evaluation Ragas.
+- Moteur chunk : classement des extraits et demonstration
+  du PoC demande pour la seance 3.
 
-↓
+Les deux moteurs utilisent RRF avec k = 60 et un
+CrossEncoder MiniLM pour reclasser les 20 candidats
+et selectionner les cinq meilleurs resultats.
 
-**Indexation vectorielle dans Qdrant**
+### 3.2 Architecture cible - Vision finale
 
-↓
+```mermaid
+flowchart TD
+    A["ESCO"] --> D["Extraction et normalisation"]
+    B["Offres emploi - prevu"] --> D
+    C["CV et projets - prevu"] --> D
+    D --> E["Qdrant"]
+    D --> F["Neo4j - graphe prevu"]
 
-**Construction du graphe de connaissances avec Neo4j (prévue)**
+    U["Etudiant"] --> R["React - prevu"]
+    R <--> API["FastAPI - prevu"]
+    API --> G["Hybrid RAG"]
+    API --> H["Graph Retrieval - prevu"]
 
-### Pipeline 2 — Recherche et génération
+    E --> G
+    F --> H
+    G --> I["Fusion et reranking"]
+    H --> I
+    I --> J["LLM"]
+    J --> K["Recommandations personnalisees"]
+    K --> L["Skill Gap - prevu"]
+    K --> M["Learning Roadmap - prevu"]
+    K --> API
+    API <--> P["PostgreSQL"]
 
-**React — Interface étudiant (prévue)**
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef future fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef deployed fill:#dbeafe,stroke:#2563eb,color:#172554
 
-↓
+    class A,E,G,J done
+    class B,C,D,H,I,R,API,K,L,M future
+    class F,P deployed
+```
 
-**FastAPI — Backend et orchestration (prévu)**
+- Vert : briques techniques deja implementees.
+- Orange : fonctionnalites ou integrations futures.
+- Bleu : services deployes, integration a poursuivre.
 
-↓
-
-**Recherche hybride : embeddings + BM25 (prévue)**
-
-↓
-
-**Graph Retrieval avec Neo4j (prévu)**
-
-↓
-
-**Fusion des résultats et reranking avec Cross-Encoder (prévus)**
-
-↓
-
-**Construction du contexte GraphRAG**
-
-↓
-
-**LLM — Analyse des écarts et recommandations sourcées**
-
-PostgreSQL est prévu pour stocker les données applicatives structurées et autorisées.
-
-**Important :** cette architecture représente la cible technique du projet. À ce stade, la partie effectivement développée est principalement le pipeline d'ingestion ESCO et de recherche vectorielle dense.
+Cette architecture represente la vision finale du projet.
+Le GraphRAG, FastAPI et React ne sont pas encore
+operationnels dans le pipeline actuel.
 
 ## 4. Technologies principales
 
-| Domaine | Technologie | État |
+| Domaine | Technologie | Etat |
 |---|---|---|
-| Langage principal | Python | Utilisé |
-| Base vectorielle | Qdrant 1.9.0 | Fonctionnelle |
-| Embeddings | BAAI/bge-m3 | Utilisé |
-| Recherche vectorielle | Dense Retrieval, Cosine, Top-K | Testée |
-| Ingestion | AsyncQdrantClient, batching | Implémentée |
+| Langage | Python | Utilise |
 | Conteneurisation | Docker Compose | Fonctionnelle |
-| Base relationnelle | PostgreSQL 16 | Déployée |
-| Backend | FastAPI | Prévu |
-| Frontend | React | Prévu |
-| Graphe de connaissances | Neo4j | Prévu |
-| Recherche hybride | BM25 + Dense Retrieval | Prévue |
-| Reranking | Cross-Encoder | Prévu |
-| Génération augmentée | LLM / GraphRAG | Prévue |
-| Évaluation RAG | Ragas | Prévue |
-| Versionnement | Git et GitHub | Fonctionnel |
+| Base vectorielle | Qdrant 1.9.0 | Operationnelle |
+| Embeddings | BAAI/bge-m3 | Operationnels |
+| Deep Learning | PyTorch / Sentence Transformers | Utilises |
+| Dense Search | Qdrant / Cosine | Validee |
+| Sparse Search | BM25 | Validee |
+| Fusion hybride | RRF, k = 60 | Validee |
+| Reranking | CrossEncoder MiniLM | Valide |
+| Generation | Ollama / gemma2:2b | Testee |
+| Evaluation RAG | Ragas 0.2.15 | Realisee |
+| Base relationnelle | PostgreSQL 16 | Deployee |
+| Base graphe | Neo4j | Deployee, graphe a construire |
+| GraphRAG | Neo4j Graph Retrieval | Prevu |
+| Backend | FastAPI / Pydantic | Prevu |
+| Frontend | React | Prevu |
+| Suivi des experimentations | MLflow | Prevu |
+| Versionnement | Git / GitHub | Fonctionnel |
 
 ## 5. Sources de données
 
@@ -297,9 +350,204 @@ Les métriques prévues sont :
 - **MRR@5** : qualité du rang du premier métier attendu.
 - Latence de recherche, si mesurée dans des conditions comparables.
 
-**État :** deuxième indexation lancée ; résultats finaux du benchmark non encore confirmés.
+**Etat actuel :** la collection pathforge_esco_256
+est operationnelle avec 5182 chunks, des vecteurs de
+1024 dimensions et une distance Cosine.
 
-## 8. Démarrage local
+La collection initiale pathforge_esco correspond a
+la configuration historique 512/64.
+
+La collection 256/32 est utilisee par les moteurs RAG
+de la seance 3. Cela ne constitue pas a lui seul une
+preuve de superiorite de cette strategie de chunking.
+
+## 8. Travaux realises - Seance 3 : Hybrid RAG et MLOps
+
+### 8.1 Recherche hybride
+
+Deux moteurs complementaires ont ete implementes :
+
+- app/services/rag_engine.py : moteur metier.
+- app/services/rag_chunk_engine.py : moteur chunk.
+
+Le moteur metier recherche 300 chunks dans Qdrant,
+puis conserve jusqu'a 20 metiers distincts.
+Le moteur chunk recherche directement 20 extraits.
+
+La recherche Dense et BM25 est executee en parallele.
+
+La fusion Reciprocal Rank Fusion utilise k = 60.
+Les 20 meilleurs candidats sont transmis au CrossEncoder,
+qui conserve les cinq meilleurs resultats.
+
+Modele de reranking :
+cross-encoder/ms-marco-MiniLM-L-6-v2.
+
+Ce modele plus leger a ete choisi pour une execution CPU.
+Son acceptation comme alternative au modele BGE propose
+dans le cours reste a confirmer avec le professeur.
+
+### 8.2 Generation augmentee
+
+La generation utilise Ollama et le modele gemma2:2b.
+
+Configuration :
+
+| Parametre | Valeur |
+|---|---|
+| Documents transmis | 5 |
+| Taille maximale par document | 1200 caracteres |
+| Fenetre de contexte | 4096 tokens |
+| Generation maximale | 180 tokens |
+| Temperature | 0 |
+
+Le prompt impose de s'appuyer sur les documents ESCO,
+de ne pas inventer de competences et de justifier
+les recommandations.
+
+La generation actuelle est associee au moteur metier.
+
+### 8.3 Golden Dataset
+
+Le fichier data/benchmark_golden.json contient
+15 profils de reference valides humainement.
+
+Chaque profil associe une question, un metier attendu,
+une reference et des sources ESCO identifiables.
+
+### 8.4 Evaluation du retrieval
+
+Benchmark sur 15 profils, au niveau metier :
+
+| Metrique | Avant reranking | Apres reranking |
+|---|---:|---:|
+| Hit@5 | 86.67 % | 100 % |
+| MRR@5 | 0.6411 | 0.6389 |
+
+Le reranking ameliore la couverture des metiers attendus,
+mais ne garantit pas une amelioration de chaque classement.
+
+### 8.5 Cas de demonstration Flash-Audit
+
+Profil P02 : Machine Learning, Python, PyTorch et TensorFlow.
+
+| Critere | Dense Search | Hybrid RAG + Reranking |
+|---|---|---|
+| Premier resultat | Electromechanical Engineer | Artificial Intelligence Engineer |
+| Rang du metier attendu | 12 | 1 |
+
+Gain observe : 11 positions.
+
+Ce cas a ete selectionne retrospectivement dans le
+benchmark du moteur chunk. Il illustre un succes du
+pipeline sans demontrer une amelioration systematique.
+
+### 8.6 Evaluation Ragas
+
+Evaluation sur trois reponses generees par le moteur metier.
+
+| Metrique | Score moyen | Objectif | Etat |
+|---|---:|---:|---|
+| Faithfulness | 1.0000 | 0.85 | Atteint |
+| Answer Relevancy | 0.6147 | 0.80 | Non atteint |
+| Context Recall | 1.0000 | 0.80 | Atteint |
+
+Les evaluations utilisent un juge LLM local.
+Ces scores portent sur trois profils et ne constituent
+pas une garantie generale d'absence d'hallucinations.
+
+### 8.7 Benchmark de latence
+
+| Composant | Latence moyenne |
+|---|---:|
+| Embedding | 782.22 ms |
+| Qdrant | 2103.34 ms |
+| BM25 | 69.30 ms |
+| Retrieval parallele | 2887.22 ms |
+| RRF | 0.07 ms |
+| Reranking | 1854.70 ms |
+| Retrieval total | 4742.00 ms |
+
+Les mesures concernent 15 profils du moteur metier.
+Les operations paralleles ne doivent pas etre additionnees.
+
+| Pipeline complet - 3 profils | Temps moyen |
+|---|---:|
+| Retrieval | 7.96 s |
+| Generation | 59.58 s |
+| Total | 67.54 s |
+| TTFT mesure separement | 27.64 s |
+
+La generation represente environ 88 % du temps total.
+Les objectifs de latence ne sont pas encore atteints.
+
+Le gain observe entre les benchmarks sequentiel et
+parallele est de 19.03 %. Les mesures proviennent de
+runs distincts et non d'un benchmark A/B controle.
+
+### 8.8 Livrables et resultats
+
+- [PoC Hybrid RAG](rag_hybrid_poc.py)
+- [Moteur RAG](app/services/rag_engine.py)
+- [Moteur chunk](app/services/rag_chunk_engine.py)
+- [Golden Dataset](data/benchmark_golden.json)
+- [Fiche evaluation MLOps](fiche_evaluation_ia.md)
+- [Resultats retrieval](data/benchmark/results_golden_retrieval_15.json)
+- [Resultats Ragas](data/benchmark/ragas_summary_3_profiles.json)
+- [Benchmark latence](data/benchmark/latency_detailed_parallel.json)
+- [Benchmark TTFT](data/benchmark/ttft_benchmark.json)
+- [Cas Flash-Audit P02](data/benchmark/flash_audit_case_p02.json)
+- [Cas de reranking chunk](data/benchmark/chunk_reranking_trap_cases.json)
+
+## 9. Démarrage local
+
+### Installation des dependances
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+Le fichier requirements.txt contient un instantane
+des dependances de notre environnement de developpement.
+
+Une installation sur une nouvelle machine reste a valider.
+Les donnees ESCO, les modeles et les services externes
+doivent etre prepares separement.
+
+### Demonstration du RAG hybride
+
+Demarrer Docker Desktop et les services :
+
+```powershell
+docker compose up -d
+docker compose ps
+```
+
+Verifier la collection active :
+
+```powershell
+$q = Invoke-RestMethod http://localhost:6333/collections/pathforge_esco_256
+$q.result.points_count
+$q.result.status
+```
+
+Verifier Ollama et le modele local :
+
+```powershell
+ollama list
+```
+
+Le modele gemma2:2b doit etre disponible.
+
+Executer le PoC :
+
+```powershell
+python rag_hybrid_poc.py
+```
+
+Consulter la fiche fiche_evaluation_ia.md pour les
+resultats experimentaux et leurs limites.
 
 ### Prérequis
 
@@ -351,7 +599,7 @@ Les données Qdrant sont conservées dans un volume Docker, sauf suppression exp
 
 **Remarque :** le corpus préparé `data/processed/esco_documents_clean.json` doit être disponible pour l'ingestion. Il est exclu du dépôt Git actuel ; sa préparation nécessite les données ESCO et les scripts correspondants.
 
-## 9. Répartition des responsabilités — Équipe de trois personnes
+## 10. Répartition des responsabilités — Équipe de trois personnes
 
 | Module | Responsabilités | Livrable attendu |
 |---|---|---|
@@ -363,7 +611,7 @@ L'ingestion ESCO et la recherche vectorielle déjà réalisées constituent une 
 
 Les tests d'intégration et la validation finale seront effectués collectivement.
 
-## 10. Documentation
+## 11. Documentation
 
 Le projet comprend notamment :
 
@@ -378,58 +626,68 @@ Le projet comprend notamment :
 - `scripts/check_benchmark.py` — Validation des questions de benchmark.
 - `data/benchmark/questions.json` — Jeu de questions d'évaluation.
 
-## 11. État d'avancement
+## 12. Etat d'avancement
 
-### Réalisé
+### Realise
 
-- [x] Définition de la vision et de la problématique.
-- [x] Fiche de cadrage et backlog MoSCoW.
-- [x] Conception de l'architecture cible.
-- [x] Sélection de Qdrant.
-- [x] Déploiement de Qdrant et PostgreSQL avec Docker Compose.
-- [x] Exploration du référentiel ESCO.
-- [x] Préparation et nettoyage du corpus de 3 039 métiers.
-- [x] Chunking 512 tokens / overlap 64.
-- [x] Génération des embeddings BGE-M3.
-- [x] Indexation de 3 314 chunks dans Qdrant.
-- [x] Association des métadonnées aux vecteurs.
-- [x] Recherche sémantique Top-K.
-- [x] Filtrage des résultats par métadonnées.
-- [x] Implémentation du script d'ingestion asynchrone.
-- [x] Validation de la reprise sur corpus déjà indexé.
-- [x] Préparation de 10 questions de benchmark.
-- [x] Publication du projet sur GitHub.
+- [x] Seance 1 : ideation, cadrage et MoSCoW.
+- [x] Architecture cible et choix technologiques.
+- [x] Seance 2 : preparation du corpus ESCO.
+- [x] Nettoyage de 3039 metiers uniques.
+- [x] Chunking et embeddings BGE-M3.
+- [x] Collection active de 5182 chunks dans Qdrant.
+- [x] Recherche vectorielle et filtrage.
+- [x] Seance 3 : Dense Search + BM25.
+- [x] Recherche parallele et fusion RRF.
+- [x] Reranking CrossEncoder.
+- [x] PoC au niveau chunk.
+- [x] Moteur RAG au niveau metier.
+- [x] Generation locale avec Ollama.
+- [x] Golden Dataset de 15 profils.
+- [x] Evaluation Ragas sur 3 profils.
+- [x] Benchmarks retrieval, latence et TTFT.
+- [x] Cas de demonstration Flash-Audit.
+- [x] Documentation des architectures.
 
-### En cours
+### A ameliorer
 
-- [ ] Vérification finale de l'indexation 256/32.
-- [ ] Exécution du benchmark sur les 10 questions.
-- [ ] Comparaison Hit@5 et MRR@5.
-- [ ] Rédaction du rapport comparatif.
-- [ ] Validation d'une nouvelle ingestion asynchrone avec insertion effective.
+- [ ] Answer Relevancy.
+- [ ] Latence de generation et TTFT.
+- [ ] Reproductibilite sur une nouvelle machine.
+- [ ] Evaluation sur un corpus plus large.
+- [ ] Validation du choix du CrossEncoder.
+- [ ] Validation complete de l'ingestion asynchrone.
 
-### À réaliser
+### Prochaines etapes
 
-- [ ] Intégration des profils étudiants.
-- [ ] Intégration des offres d'emploi.
-- [ ] Normalisation multi-source des compétences.
-- [ ] Construction du Knowledge Graph avec Neo4j.
-- [ ] Implémentation du Hybrid Search BM25 + Dense Retrieval.
-- [ ] Développement du backend FastAPI.
-- [ ] Développement de l'interface React.
-- [ ] Orchestration Hybrid RAG et GraphRAG.
-- [ ] Reranking avec Cross-Encoder.
+- [ ] Backend FastAPI et Pydantic.
+- [ ] Integration des profils et CV etudiants.
+- [ ] Integration des offres d'emploi.
+- [ ] Normalisation multi-source.
+- [ ] Construction du Knowledge Graph Neo4j.
+- [ ] Graph Retrieval et orchestration GraphRAG.
 - [ ] Skill Gap Analysis.
-- [ ] Génération des recommandations et Learning Roadmaps.
-- [ ] Évaluation du système avec Ragas et métriques adaptées.
-- [ ] Tests d'intégration et préparation de la démonstration finale.
+- [ ] Learning Roadmap.
+- [ ] Suivi des experimentations avec MLflow.
+- [ ] Interface React.
+- [ ] Tests d'integration et validation finale.
 
-## 12. Limites
+## 13. Limites
 
-PathForge AI est un outil d'aide à l'orientation professionnelle.
+PathForge AI est un outil d'aide a l'orientation
+professionnelle, et non un outil de certification
+des competences ou de garantie de recrutement.
 
-Il ne certifie pas automatiquement les compétences d'un étudiant et ne garantit ni son employabilité ni son recrutement.
+Le corpus actuel repose sur ESCO. Les offres d'emploi
+et les CV reels ne sont pas encore integres.
 
-La qualité des recommandations dépendra de la fiabilité des sources, de la précision des compétences extraites et des performances du système de recherche et de génération.
+Le GraphRAG, le backend et le frontend restent a developper.
 
-À ce stade, les résultats de recherche vectorielle constituent une première validation technique. Ils ne démontrent pas encore la qualité d'un système complet de recommandation professionnelle.
+Les evaluations actuelles portent sur 15 profils pour
+le retrieval et 3 profils pour Ragas.
+
+La pertinence des reponses et la latence de generation
+doivent encore etre ameliorees.
+
+Les resultats actuels valident un prototype technique,
+et non un systeme complet pret pour la production.
