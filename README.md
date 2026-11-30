@@ -38,6 +38,7 @@ La plateforme accompagne l'étudiant dans son orientation, sans prétendre certi
 ## 3. Architecture generale
 
 ### 3.1 Architecture operationnelle - Seance 3
+<img width="825" height="610" alt="image" src="https://github.com/user-attachments/assets/e52796d4-0701-439c-9d93-978322971d13" />
 
 ```mermaid
 flowchart TD
