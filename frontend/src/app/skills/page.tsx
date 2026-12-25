@@ -292,12 +292,7 @@ export default function SkillsPage() {
         Construire mon parcours
       </button>
 
-      {result && (
-        <p style={{ fontSize: 11, marginTop: 12 }}>
-          Source : {result.source}.
-          Correspondance textuelle, non mesure de maîtrise.
-        </p>
-      )}
+      
     </>
   );
 }
