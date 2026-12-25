@@ -32,3 +32,5 @@ htmlcov/
 data/benchmark_golden_backup.json
 data/benchmark_golden_before_*.json
 fiche_evaluation_ia_backup.md
+
+/.torch-wheelhouse/*.whl*
