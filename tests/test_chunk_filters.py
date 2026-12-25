@@ -1,10 +1,9 @@
-﻿from unittest.mock import MagicMock
+from unittest.mock import MagicMock
 
 import pytest
 from pydantic import ValidationError
 
 from app.schemas.chat import QueryRequest
-
 from app.services.rag_chunk_engine import (
     ChunkRAGEngine,
 )
@@ -13,19 +12,13 @@ from app.services.rag_chunk_engine import (
 @pytest.fixture
 def engine():
 
-    instance = ChunkRAGEngine.__new__(
-        ChunkRAGEngine
-    )
+    instance = ChunkRAGEngine.__new__(ChunkRAGEngine)
 
     instance.chunks = {
         str(i): {
             "point_id": str(i),
             "uri": f"esco-test-{i}",
-            "title": (
-                "data analyst"
-                if i == 24
-                else "database developer"
-            ),
+            "title": ("data analyst" if i == 24 else "database developer"),
             "chunk_index": 0,
             "source": "ESCO v1.2.1",
             "type": "occupation",
@@ -38,16 +31,11 @@ def engine():
 
     instance.bm25 = MagicMock()
 
-    instance.bm25.get_scores.return_value = [
-        float(25 - i)
-        for i in range(25)
-    ]
+    instance.bm25.get_scores.return_value = [float(25 - i) for i in range(25)]
 
     instance.embedding_model = MagicMock()
 
-    instance.embedding_model.encode.return_value.tolist.return_value = [
-        0.1, 0.2
-    ]
+    instance.embedding_model.encode.return_value.tolist.return_value = [0.1, 0.2]
 
     instance.client = MagicMock()
 
@@ -59,9 +47,7 @@ def engine():
 
     instance.reranker = MagicMock()
 
-    instance.reranker.predict.return_value = [
-        2.42
-    ]
+    instance.reranker.predict.return_value = [2.42]
 
     return instance
 
@@ -95,7 +81,6 @@ def test_request_valid_filters():
 def test_request_invalid_filters(filters):
 
     with pytest.raises(ValidationError):
-
         QueryRequest(
             prompt="Python skills",
             filters=filters,
@@ -104,9 +89,7 @@ def test_request_invalid_filters(filters):
 
 def test_request_without_filters():
 
-    request = QueryRequest(
-        prompt="Python skills"
-    )
+    request = QueryRequest(prompt="Python skills")
 
     assert request.filters is None
 
@@ -145,9 +128,7 @@ def test_bm25_filter_before_top20(engine):
 
 def test_bm25_without_filters(engine):
 
-    result = engine.bm25_search(
-        "Python skills"
-    )
+    result = engine.bm25_search("Python skills")
 
     assert len(result) == 20
     assert "24" not in result
@@ -181,9 +162,7 @@ def test_hybrid_search_with_filters(engine):
         filters={"title": "data analyst"},
     )
 
-    assert result["filters"] == {
-        "title": "data analyst"
-    }
+    assert result["filters"] == {"title": "data analyst"}
 
     assert result["dense_count"] == 1
     assert result["bm25_count"] == 1
@@ -200,7 +179,6 @@ def test_hybrid_search_with_filters(engine):
 def test_hybrid_search_invalid_filters(engine):
 
     with pytest.raises(ValueError):
-
         engine.search(
             "Python skills",
             filters={"country": "France"},

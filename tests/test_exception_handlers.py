@@ -18,7 +18,6 @@ def test_internal_server_error():
         app,
         raise_server_exceptions=False,
     ) as client:
-
         response = client.get("/test-error")
 
     assert response.status_code == 500

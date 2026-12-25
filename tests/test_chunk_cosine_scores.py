@@ -1,5 +1,5 @@
-from unittest.mock import MagicMock
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -9,9 +9,7 @@ from app.services.rag_chunk_engine import ChunkRAGEngine
 @pytest.fixture
 def engine():
 
-    instance = ChunkRAGEngine.__new__(
-        ChunkRAGEngine
-    )
+    instance = ChunkRAGEngine.__new__(ChunkRAGEngine)
 
     instance.chunks = {
         pid: {
@@ -28,9 +26,7 @@ def engine():
 
     instance.embedding_model = MagicMock()
 
-    instance.embedding_model.encode.return_value.tolist.return_value = [
-        0.1, 0.2
-    ]
+    instance.embedding_model.encode.return_value.tolist.return_value = [0.1, 0.2]
 
     instance.client = MagicMock()
 
@@ -60,28 +56,20 @@ def engine():
     hit_b.id = "b"
     hit_b.score = 0.65
 
-    instance.client.search.return_value = [
-        hit_a, hit_b
-    ]
+    instance.client.search.return_value = [hit_a, hit_b]
 
-    instance.bm25_search = MagicMock(
-        return_value=["a", "c"]
-    )
+    instance.bm25_search = MagicMock(return_value=["a", "c"])
 
     instance.reranker = MagicMock()
 
-    instance.reranker.predict.return_value = [
-        2.0, 1.0, 3.0
-    ]
+    instance.reranker.predict.return_value = [2.0, 1.0, 3.0]
 
     return instance
 
 
 def test_dense_search_details(engine):
 
-    result = engine.dense_search_details(
-        "Python skills"
-    )
+    result = engine.dense_search_details("Python skills")
 
     assert result == [
         {"point_id": "a", "cosine_score": 0.85},
@@ -91,21 +79,14 @@ def test_dense_search_details(engine):
 
 def test_dense_search_compatibility(engine):
 
-    assert engine.dense_search(
-        "Python skills"
-    ) == ["a", "b"]
+    assert engine.dense_search("Python skills") == ["a", "b"]
 
 
 def test_cosine_scores_after_reranking(engine):
 
-    result = engine.search(
-        "Python skills"
-    )
+    result = engine.search("Python skills")
 
-    by_id = {
-        chunk["point_id"]: chunk
-        for chunk in result["results"]
-    }
+    by_id = {chunk["point_id"]: chunk for chunk in result["results"]}
 
     assert by_id["a"]["cosine_score"] == 0.85
     assert by_id["b"]["cosine_score"] == 0.65
@@ -114,14 +95,9 @@ def test_cosine_scores_after_reranking(engine):
 
 def test_cosine_scores_before_reranking(engine):
 
-    result = engine.search(
-        "Python skills"
-    )
+    result = engine.search("Python skills")
 
-    by_id = {
-        chunk["point_id"]: chunk
-        for chunk in result["before_reranking"]
-    }
+    by_id = {chunk["point_id"]: chunk for chunk in result["before_reranking"]}
 
     assert by_id["a"]["cosine_score"] == 0.85
     assert by_id["b"]["cosine_score"] == 0.65
@@ -133,7 +109,6 @@ def test_scores_do_not_modify_cached_chunks(engine):
     engine.search("Python skills")
 
     for chunk in engine.chunks.values():
-
         assert "cosine_score" not in chunk
         assert "rrf_score" not in chunk
         assert "rerank_score" not in chunk
@@ -141,9 +116,7 @@ def test_scores_do_not_modify_cached_chunks(engine):
 
 def test_dense_results_exposed(engine):
 
-    result = engine.search(
-        "Python skills"
-    )
+    result = engine.search("Python skills")
 
     assert result["dense_count"] == 2
 
@@ -157,21 +130,16 @@ def test_no_dense_results(engine):
 
     engine.client.search.return_value = []
 
-    engine.reranker.predict.return_value = [
-        2.0, 1.0
-    ]
+    engine.reranker.predict.return_value = [2.0, 1.0]
 
-    result = engine.search(
-        "Python skills"
-    )
+    result = engine.search("Python skills")
 
     assert result["dense_count"] == 0
     assert result["dense_results"] == []
     assert len(result["results"]) == 2
 
     assert all(
-        chunk["cosine_score"] == pytest.approx(1.0)
-        for chunk in result["results"]
+        chunk["cosine_score"] == pytest.approx(1.0) for chunk in result["results"]
     )
 
 
@@ -179,14 +147,9 @@ def test_zero_cosine_score_is_preserved(engine):
 
     engine.client.search.return_value[0].score = 0.0
 
-    result = engine.search(
-        "Python skills"
-    )
+    result = engine.search("Python skills")
 
-    by_id = {
-        chunk["point_id"]: chunk
-        for chunk in result["results"]
-    }
+    by_id = {chunk["point_id"]: chunk for chunk in result["results"]}
 
     assert by_id["a"]["cosine_score"] == 0.0
     assert by_id["c"]["cosine_score"] == pytest.approx(1.0)
@@ -219,9 +182,7 @@ def test_no_retrieve_when_scores_available(engine):
 
     engine.bm25_search.return_value = ["a", "b"]
 
-    engine.reranker.predict.return_value = [
-        2.0, 1.0
-    ]
+    engine.reranker.predict.return_value = [2.0, 1.0]
 
     engine.search("Python skills")
 
@@ -232,9 +193,7 @@ def test_multiple_missing_vectors_single_request(engine):
 
     engine.client.search.return_value = []
 
-    engine.reranker.predict.return_value = [
-        2.0, 1.0
-    ]
+    engine.reranker.predict.return_value = [2.0, 1.0]
 
     result = engine.search("Python skills")
 
@@ -244,10 +203,7 @@ def test_multiple_missing_vectors_single_request(engine):
 
     assert set(kwargs["ids"]) == {"a", "c"}
 
-    assert all(
-        chunk["cosine_score"] is not None
-        for chunk in result["results"]
-    )
+    assert all(chunk["cosine_score"] is not None for chunk in result["results"])
 
 
 def test_missing_qdrant_vector_rejected(engine):
@@ -259,7 +215,6 @@ def test_missing_qdrant_vector_rejected(engine):
         RuntimeError,
         match="Missing Qdrant vector",
     ):
-
         engine.search("Python skills")
 
 
@@ -278,7 +233,6 @@ def test_invalid_vector_format_rejected(engine):
         ValueError,
         match="Invalid vector format",
     ):
-
         engine.search("Python skills")
 
 
@@ -297,7 +251,6 @@ def test_invalid_vector_dimensions_rejected(engine):
         ValueError,
         match="Vector dimensions",
     ):
-
         engine.search("Python skills")
 
 
@@ -317,15 +270,9 @@ def test_reranking_order_preserved(engine):
 
     result = engine.search("Python skills")
 
-    assert [
-        chunk["point_id"]
-        for chunk in result["results"]
-    ] == ["c", "a", "b"]
+    assert [chunk["point_id"] for chunk in result["results"]] == ["c", "a", "b"]
 
-    assert [
-        chunk["rerank_score"]
-        for chunk in result["results"]
-    ] == [3.0, 2.0, 1.0]
+    assert [chunk["rerank_score"] for chunk in result["results"]] == [3.0, 2.0, 1.0]
 
 
 def test_rrf_scores_preserved(engine):
@@ -333,15 +280,11 @@ def test_rrf_scores_preserved(engine):
     result = engine.search("Python skills")
 
     before = {
-        chunk["point_id"]: chunk["rrf_score"]
-        for chunk in result["before_reranking"]
+        chunk["point_id"]: chunk["rrf_score"] for chunk in result["before_reranking"]
     }
 
     for chunk in result["results"]:
-
-        assert chunk["rrf_score"] == before[
-            chunk["point_id"]
-        ]
+        assert chunk["rrf_score"] == before[chunk["point_id"]]
 
 
 def test_only_final_chunks_enriched(engine):
@@ -353,17 +296,12 @@ def test_only_final_chunks_enriched(engine):
 
     engine.client.retrieve.assert_called_once()
 
-    assert (
-        engine.client.retrieve.call_args.kwargs["ids"]
-        == ["c"]
-    )
+    assert engine.client.retrieve.call_args.kwargs["ids"] == ["c"]
 
 
 def test_excluded_sparse_chunk_not_retrieved(engine):
 
-    engine.reranker.predict.return_value = [
-        3.0, 2.0, 1.0
-    ]
+    engine.reranker.predict.return_value = [3.0, 2.0, 1.0]
 
     result = engine.search(
         "Python skills",

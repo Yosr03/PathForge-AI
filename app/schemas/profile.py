@@ -7,7 +7,6 @@ from pydantic import (
     StringConstraints,
 )
 
-
 SkillLabel = Annotated[
     str,
     StringConstraints(

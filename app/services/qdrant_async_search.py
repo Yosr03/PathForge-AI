@@ -2,14 +2,13 @@ import re
 
 from qdrant_client import AsyncQdrantClient
 
-from app.services.rag_engine import (
-    COLLECTION,
-    CANDIDATES,
-    DENSE_CHUNKS,
-)
-
 from app.core.retrieval_filters import (
     build_qdrant_filter,
+)
+from app.services.rag_engine import (
+    CANDIDATES,
+    COLLECTION,
+    DENSE_CHUNKS,
 )
 
 
@@ -112,11 +111,7 @@ async def retrieve_chunk_source(
         "metadata": {
             "title": payload.get("title"),
             "source": source,
-            "source_version": (
-                version_match.group(1)
-                if version_match
-                else None
-            ),
+            "source_version": (version_match.group(1) if version_match else None),
             "type": payload.get("type"),
             "chunk_index": payload.get("chunk_index"),
         },

@@ -1,20 +1,18 @@
 import asyncio
-
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
 
+from app.core.retrieval_filters import build_qdrant_filter
 from app.services.qdrant_async_loader import (
+    PAGE_SIZE,
+    QDRANT_TIMEOUT,
+    QDRANT_URL,
     create_async_qdrant_client,
     load_occupation_points,
-    QDRANT_URL,
-    QDRANT_TIMEOUT,
-    PAGE_SIZE,
 )
-
 from app.services.rag_engine import COLLECTION
-from app.core.retrieval_filters import build_qdrant_filter
 
 
 def make_point(pid):
@@ -34,9 +32,7 @@ def client():
 
     client = AsyncMock()
 
-    client.get_collection.return_value = (
-        SimpleNamespace(points_count=2)
-    )
+    client.get_collection.return_value = SimpleNamespace(points_count=2)
 
     client.scroll.return_value = (
         [make_point("a"), make_point("b")],
@@ -48,10 +44,7 @@ def client():
 
 def test_async_client_factory():
 
-    with patch(
-        "app.services.qdrant_async_loader.AsyncQdrantClient"
-    ) as factory:
-
+    with patch("app.services.qdrant_async_loader.AsyncQdrantClient") as factory:
         result = create_async_qdrant_client()
 
         factory.assert_called_once_with(
@@ -67,9 +60,7 @@ async def test_collection_inspection(client):
 
     await load_occupation_points(client)
 
-    client.get_collection.assert_awaited_once_with(
-        COLLECTION
-    )
+    client.get_collection.assert_awaited_once_with(COLLECTION)
 
 
 @pytest.mark.asyncio
@@ -77,9 +68,7 @@ async def test_single_page(client):
 
     points = await load_occupation_points(client)
 
-    assert [point.id for point in points] == [
-        "a", "b"
-    ]
+    assert [point.id for point in points] == ["a", "b"]
 
     client.scroll.assert_awaited_once_with(
         collection_name=COLLECTION,
@@ -101,9 +90,7 @@ async def test_multiple_pages(client):
 
     points = await load_occupation_points(client)
 
-    assert [point.id for point in points] == [
-        "a", "b"
-    ]
+    assert [point.id for point in points] == ["a", "b"]
 
     assert client.scroll.await_count == 2
 
@@ -111,24 +98,18 @@ async def test_multiple_pages(client):
 
     assert calls[0].kwargs["offset"] is None
 
-    assert (
-        calls[1].kwargs["offset"]
-        == "offset-1"
-    )
+    assert calls[1].kwargs["offset"] == "offset-1"
 
 
 @pytest.mark.asyncio
 async def test_empty_collection(client):
 
-    client.get_collection.return_value = (
-        SimpleNamespace(points_count=0)
-    )
+    client.get_collection.return_value = SimpleNamespace(points_count=0)
 
     with pytest.raises(
         ValueError,
         match="collection is empty",
     ):
-
         await load_occupation_points(client)
 
     client.scroll.assert_not_awaited()
@@ -143,7 +124,6 @@ async def test_no_occupation_points(client):
         ValueError,
         match="No occupation points",
     ):
-
         await load_occupation_points(client)
 
 
@@ -159,7 +139,6 @@ async def test_duplicate_points_rejected(client):
         RuntimeError,
         match="Duplicate Qdrant point",
     ):
-
         await load_occupation_points(client)
 
 
@@ -175,22 +154,18 @@ async def test_repeated_offset_rejected(client):
         RuntimeError,
         match="Repeated Qdrant pagination",
     ):
-
         await load_occupation_points(client)
 
 
 @pytest.mark.asyncio
 async def test_network_error_propagated(client):
 
-    client.scroll.side_effect = RuntimeError(
-        "Qdrant unavailable"
-    )
+    client.scroll.side_effect = RuntimeError("Qdrant unavailable")
 
     with pytest.raises(
         RuntimeError,
         match="Qdrant unavailable",
     ):
-
         await load_occupation_points(client)
 
     client.close.assert_not_awaited()
@@ -212,12 +187,9 @@ async def test_async_scroll_nonblocking(client):
 
     client.scroll.side_effect = controlled_scroll
 
-    task = asyncio.create_task(
-        load_occupation_points(client)
-    )
+    task = asyncio.create_task(load_occupation_points(client))
 
     try:
-
         await asyncio.wait_for(
             started.wait(),
             timeout=2,
@@ -228,7 +200,6 @@ async def test_async_scroll_nonblocking(client):
         assert not task.done()
 
     finally:
-
         release.set()
 
         points = await task

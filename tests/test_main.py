@@ -1,15 +1,15 @@
-from fastapi.testclient import TestClient
-
 from unittest.mock import AsyncMock, MagicMock
 
+from fastapi.testclient import TestClient
+
 from app.main import create_app
+
 
 def fake_llm_service_factory():
     service = MagicMock()
     service.ready = True
     service.close = AsyncMock()
     return service
-
 
 
 def fake_rag_service_factory():
@@ -79,8 +79,7 @@ def test_allowed_cors_origin():
 
         assert response.status_code == 200
         assert (
-            response.headers["access-control-allow-origin"]
-            == "http://localhost:5173"
+            response.headers["access-control-allow-origin"] == "http://localhost:5173"
         )
 
 

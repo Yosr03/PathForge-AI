@@ -1,11 +1,10 @@
-﻿from typing import Any
+from typing import Any
 
 from qdrant_client.models import (
-    Filter,
     FieldCondition,
+    Filter,
     MatchValue,
 )
-
 
 ALLOWED_FILTERS = {
     "occupation_uri": str,
@@ -24,43 +23,30 @@ def validate_filters(
         return {}
 
     if not isinstance(filters, dict):
-        raise ValueError("Filters must be a dictionary.")
+        raise ValueError("Filters must be a dictionary.")  # noqa: TRY004
 
     validated = {}
 
     for key, value in filters.items():
-
         if key not in ALLOWED_FILTERS:
-            raise ValueError(
-                f"Unsupported metadata filter: {key}"
-            )
+            raise ValueError(f"Unsupported metadata filter: {key}")
 
         expected_type = ALLOWED_FILTERS[key]
 
         if type(value) is not expected_type:
-            raise ValueError(
-                f"Filter {key} must be "
-                f"{expected_type.__name__}."
-            )
+            raise ValueError(f"Filter {key} must be {expected_type.__name__}.")
 
         if isinstance(value, str):
-
             value = value.strip()
 
             if not value:
-                raise ValueError(
-                    f"Filter {key} cannot be empty."
-                )
+                raise ValueError(f"Filter {key} cannot be empty.")
 
         if key == "chunk_index" and value < 0:
-            raise ValueError(
-                "chunk_index cannot be negative."
-            )
+            raise ValueError("chunk_index cannot be negative.")
 
         if key == "type" and value != "occupation":
-            raise ValueError(
-                "Only occupation documents are supported."
-            )
+            raise ValueError("Only occupation documents are supported.")
 
         validated[key] = value
 
@@ -97,12 +83,7 @@ def matches_filters(
     validated = validate_filters(filters)
 
     for key, value in validated.items():
-
-        internal_key = (
-            "uri"
-            if key == "occupation_uri"
-            else key
-        )
+        internal_key = "uri" if key == "occupation_uri" else key
 
         if chunk.get(internal_key) != value:
             return False

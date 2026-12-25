@@ -1,11 +1,10 @@
 import json
-
 from unittest.mock import patch
 
 import pytest
 
 from app.services import rag_engine
-from app.services.rag_engine import RAGEngine, COLLECTION
+from app.services.rag_engine import COLLECTION, RAGEngine
 
 
 @pytest.fixture
@@ -14,31 +13,24 @@ def dependencies(tmp_path):
     corpus = tmp_path / "esco_test.json"
 
     corpus.write_text(
-        json.dumps([
-            {
-                "id": "esco-test-uri",
-                "title": "data analyst",
-                "text": "Python and SQL skills",
-            }
-        ]),
+        json.dumps(
+            [
+                {
+                    "id": "esco-test-uri",
+                    "title": "data analyst",
+                    "text": "Python and SQL skills",
+                }
+            ]
+        ),
         encoding="utf-8",
     )
 
     with (
-        patch.object(
-            rag_engine, "DATA_FILE", corpus
-        ),
-        patch.object(
-            rag_engine, "SentenceTransformer"
-        ) as embedding,
-        patch.object(
-            rag_engine, "CrossEncoder"
-        ) as reranker,
-        patch.object(
-            rag_engine, "QdrantClient"
-        ) as qdrant,
+        patch.object(rag_engine, "DATA_FILE", corpus),
+        patch.object(rag_engine, "SentenceTransformer") as embedding,
+        patch.object(rag_engine, "CrossEncoder") as reranker,
+        patch.object(rag_engine, "QdrantClient") as qdrant,
     ):
-
         yield embedding, reranker, qdrant
 
 
@@ -51,13 +43,9 @@ def test_historical_constructor(dependencies):
     embedding.assert_called_once()
     reranker.assert_called_once()
 
-    qdrant.assert_called_once_with(
-        url="http://localhost:6333"
-    )
+    qdrant.assert_called_once_with(url="http://localhost:6333")
 
-    engine.client.get_collection.assert_called_once_with(
-        COLLECTION
-    )
+    engine.client.get_collection.assert_called_once_with(COLLECTION)
 
 
 def test_constructor_without_network(dependencies):
@@ -94,9 +82,7 @@ def test_explicit_historical_connection(dependencies):
 
     assert engine.client is qdrant.return_value
 
-    engine.client.get_collection.assert_called_once_with(
-        COLLECTION
-    )
+    engine.client.get_collection.assert_called_once_with(COLLECTION)
 
 
 def test_connection_failure_cleanup(dependencies):
@@ -105,15 +91,12 @@ def test_connection_failure_cleanup(dependencies):
 
     client = qdrant.return_value
 
-    client.get_collection.side_effect = RuntimeError(
-        "Qdrant unavailable"
-    )
+    client.get_collection.side_effect = RuntimeError("Qdrant unavailable")
 
     with pytest.raises(
         RuntimeError,
         match="Qdrant unavailable",
     ):
-
         RAGEngine()
 
     client.close.assert_called_once()

@@ -1,37 +1,31 @@
 import asyncio
 import logging
-
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from typing import Any
 from uuid import UUID
 
-from app.services.rag_engine import (
-    RAGEngine,
-    TOP_K,
-    RERANK_TOP_N,
-)
-
-from app.services.rag_chunk_engine import ChunkRAGEngine
-from app.services.citation_builder import build_citations
 from app.core.retrieval_filters import validate_filters
-from app.services.qdrant_async_search import retrieve_chunk_source
-
+from app.services.citation_builder import build_citations
 from app.services.qdrant_async_loader import (
     create_async_qdrant_client,
     load_occupation_points,
 )
-
+from app.services.qdrant_async_search import retrieve_chunk_source
 from app.services.rag_async_orchestrator import (
     AsyncHybridOrchestrator,
 )
-
+from app.services.rag_chunk_engine import ChunkRAGEngine
+from app.services.rag_engine import (
+    RERANK_TOP_N,
+    TOP_K,
+    RAGEngine,
+)
 
 logger = logging.getLogger("pathforge.rag")
 
 
 class AsyncRAGService:
-
     def __init__(self):
 
         self._engine = None
@@ -69,9 +63,7 @@ class AsyncRAGService:
 
         self._client = create_async_qdrant_client()
 
-        points = await load_occupation_points(
-            self._client
-        )
+        points = await load_occupation_points(self._client)
 
         self._engine = await loop.run_in_executor(
             self._executor,
@@ -100,7 +92,6 @@ class AsyncRAGService:
     async def initialize(self):
 
         async with self._lock:
-
             if self._closed:
                 raise RuntimeError("RAG service is closed.")
 
@@ -108,10 +99,7 @@ class AsyncRAGService:
                 return
 
             if self._initialize_task is None:
-
-                self._initialize_task = asyncio.create_task(
-                    self._initialize_engine()
-                )
+                self._initialize_task = asyncio.create_task(self._initialize_engine())
 
             task = self._initialize_task
 
@@ -132,11 +120,8 @@ class AsyncRAGService:
         async def operation():
 
             async with self._lock:
-
                 if not self.ready:
-                    raise RuntimeError(
-                        "RAG service is not ready."
-                    )
+                    raise RuntimeError("RAG service is not ready.")
 
                 return await function(*args, **kwargs)
 
@@ -147,9 +132,7 @@ class AsyncRAGService:
 
         self._operations.add(task)
 
-        task.add_done_callback(
-            self._operation_finished
-        )
+        task.add_done_callback(self._operation_finished)
 
         return await asyncio.shield(task)
 
@@ -161,6 +144,8 @@ class AsyncRAGService:
         if not self.ready:
             raise RuntimeError("RAG service is not ready.")
 
+        assert self._orchestrator is not None
+
         return await self._execute(
             self._orchestrator.search_occupations,
             self._engine,
@@ -168,6 +153,8 @@ class AsyncRAGService:
         )
 
     async def _search_chunks(self, query, top_k, filters):
+
+        assert self._orchestrator is not None
 
         result = await self._orchestrator.search_chunks(
             self._chunk_engine,
@@ -178,9 +165,7 @@ class AsyncRAGService:
 
         return {
             **result,
-            "citations": build_citations(
-                result["results"]
-            ),
+            "citations": build_citations(result["results"]),
         }
 
     async def search_chunks(
@@ -194,9 +179,7 @@ class AsyncRAGService:
             raise ValueError("Query cannot be empty.")
 
         if type(top_k) is not int or not 1 <= top_k <= RERANK_TOP_N:
-            raise ValueError(
-                f"top_k must be between 1 and {RERANK_TOP_N}."
-            )
+            raise ValueError(f"top_k must be between 1 and {RERANK_TOP_N}.")
 
         filters = validate_filters(filters)
 
@@ -239,35 +222,24 @@ class AsyncRAGService:
     async def _close_resources(self):
 
         try:
-
             if self._initialize_task is not None:
-
                 try:
-
-                    await asyncio.shield(
-                        self._initialize_task
-                    )
+                    await asyncio.shield(self._initialize_task)
 
                 except Exception:
-
-                    logger.exception(
-                        "RAG initialization failed."
-                    )
+                    logger.exception("RAG initialization failed.")
 
             if self._operations:
-
                 await asyncio.gather(
                     *tuple(self._operations),
                     return_exceptions=True,
                 )
 
             async with self._lock:
-
                 if self._client is not None:
                     await self._client.close()
 
         finally:
-
             self._client = None
             self._orchestrator = None
             self._chunk_engine = None
@@ -284,11 +256,8 @@ class AsyncRAGService:
     async def close(self):
 
         if self._close_task is None:
-
             self._closed = True
 
-            self._close_task = asyncio.create_task(
-                self._close_resources()
-            )
+            self._close_task = asyncio.create_task(self._close_resources())
 
         await asyncio.shield(self._close_task)

@@ -1,14 +1,13 @@
 from uuid import UUID, uuid4
 
-from app.services.llm_service import context_excerpt
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.chat import (
+    AuditLog,
     ChatMessage,
     CitedChunk,
-    AuditLog,
 )
+from app.services.llm_service import context_excerpt
 
 
 async def save_conversation(
@@ -29,22 +28,17 @@ async def save_conversation(
         session_id=query.session_id,
         prompt=query.prompt,
         response=response,
-        cited_chunk_ids=[
-            str(doc["point_id"])
-            for doc in documents
-        ],
+        cited_chunk_ids=[str(doc["point_id"]) for doc in documents],
         latency_ms=latency_ms,
         ttft_ms=ttft_ms,
     )
 
     async with session.begin():
-
         session.add(message)
 
         await session.flush()
 
         for rank, doc in enumerate(documents, start=1):
-
             session.add(
                 CitedChunk(
                     message_id=message_id,

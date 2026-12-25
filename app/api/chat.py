@@ -4,27 +4,22 @@ import logging
 import time
 
 import anyio
-
 from fastapi import APIRouter, HTTPException
 from sse_starlette.sse import EventSourceResponse
 
+from app.core.database import AsyncSessionLocal
 from app.core.dependencies import (
-    RAGServiceDep,
     LLMServiceDep,
+    RAGServiceDep,
 )
-
 from app.schemas.chat import (
     QueryRequest,
-    StreamEventDTO,
     QueryResponse,
+    StreamEventDTO,
 )
-
-
-from app.core.database import AsyncSessionLocal
 from app.services.chat_repository import save_conversation
-from app.services.context_manager import select_context
 from app.services.citation_builder import build_citations
-
+from app.services.context_manager import select_context
 
 logger = logging.getLogger("pathforge.chat")
 
@@ -65,7 +60,6 @@ async def event_generator(
     response_parts = []
 
     try:
-
         yield sse_event(
             "status",
             session_id=session_id,
@@ -84,8 +78,7 @@ async def event_generator(
         )
 
         citations = [
-            citation.model_dump(mode="json")
-            for citation in build_citations(documents)
+            citation.model_dump(mode="json") for citation in build_citations(documents)
         ]
 
         yield sse_event(
@@ -96,7 +89,6 @@ async def event_generator(
         )
 
         if not documents:
-
             yield sse_event(
                 "error",
                 session_id=session_id,
@@ -120,18 +112,14 @@ async def event_generator(
         generation = None
 
         try:
-
             async for item in stream:
-
                 event = item["event"]
                 data = item["data"]
 
                 if event == "token":
-
                     response_parts.append(data["text"])
 
                     if first_token_ms is None:
-
                         first_token_ms = round(
                             (time.perf_counter() - start) * 1000,
                             2,
@@ -145,11 +133,9 @@ async def event_generator(
                     )
 
                 elif event == "done":
-
                     generation = data
 
         finally:
-
             with anyio.CancelScope(shield=True):
                 await stream.aclose()
 
@@ -166,7 +152,6 @@ async def event_generator(
         persistence_start = time.perf_counter()
 
         async with AsyncSessionLocal() as session:
-
             message_id = await save_conversation(
                 session=session,
                 query=query,
@@ -208,12 +193,10 @@ async def event_generator(
         )
 
     except asyncio.CancelledError:
-
         logger.info("Client disconnected: %s", session_id)
         raise
 
     except Exception:
-
         logger.exception("Chat streaming failed.")
 
         yield sse_event(
@@ -244,7 +227,6 @@ async def stream_chat(
         ping=15,
         send_timeout=30,
     )
-
 
 
 @router.post("/sync", response_model=QueryResponse)
@@ -283,32 +265,24 @@ async def sync_chat(
     )
 
     try:
-
         async for item in stream:
-
             if item["event"] == "token":
-
                 if first_token_ms is None:
                     first_token_ms = round(
                         (time.perf_counter() - start) * 1000,
                         2,
                     )
 
-                response_parts.append(
-                    item["data"]["text"]
-                )
+                response_parts.append(item["data"]["text"])
 
             elif item["event"] == "done":
-
                 generation = item["data"]
 
     finally:
-
         with anyio.CancelScope(shield=True):
             await stream.aclose()
 
     if generation is None or not response_parts:
-
         raise HTTPException(
             status_code=503,
             detail="Incomplete LLM response.",
@@ -322,7 +296,6 @@ async def sync_chat(
     )
 
     async with AsyncSessionLocal() as session:
-
         await save_conversation(
             session=session,
             query=query,

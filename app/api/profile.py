@@ -7,7 +7,6 @@ from app.schemas.profile import (
 )
 from app.services.skill_gap_service import calculate_skill_gap
 
-
 router = APIRouter(
     prefix="/api/v1/profile",
     tags=["Student Profile"],
@@ -24,12 +23,9 @@ async def skill_gap(
     rag_service: RAGServiceDep,
 ):
 
-    occupation = rag_service.get_occupation_document(
-        request.occupation_uri
-    )
+    occupation = rag_service.get_occupation_document(request.occupation_uri)
 
     if occupation is None:
-
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="ESCO occupation not found.",

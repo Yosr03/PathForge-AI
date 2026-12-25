@@ -8,9 +8,7 @@ from app.services.rag_chunk_engine import ChunkRAGEngine
 @pytest.fixture
 def engine():
 
-    instance = ChunkRAGEngine.__new__(
-        ChunkRAGEngine
-    )
+    instance = ChunkRAGEngine.__new__(ChunkRAGEngine)
 
     instance.chunks = {
         str(i): {
@@ -26,9 +24,7 @@ def engine():
 
     instance.embedding_model = MagicMock()
 
-    instance.embedding_model.encode.return_value.tolist.return_value = [
-        0.1, 0.2
-    ]
+    instance.embedding_model.encode.return_value.tolist.return_value = [0.1, 0.2]
 
     ids = list(instance.chunks)
 
@@ -42,15 +38,11 @@ def engine():
         ]
     )
 
-    instance.bm25_search = MagicMock(
-        return_value=ids
-    )
+    instance.bm25_search = MagicMock(return_value=ids)
 
     instance.reranker = MagicMock()
 
-    instance.reranker.predict.return_value = [
-        float(i) for i in range(20)
-    ]
+    instance.reranker.predict.return_value = [float(i) for i in range(20)]
 
     return instance
 
@@ -77,10 +69,7 @@ def test_dynamic_top_k(engine, top_k):
     assert result["top_k"] == top_k
     assert len(result["results"]) == top_k
 
-    scores = [
-        chunk["rerank_score"]
-        for chunk in result["results"]
-    ]
+    scores = [chunk["rerank_score"] for chunk in result["results"]]
 
     assert scores == sorted(
         scores,
@@ -114,10 +103,7 @@ def test_chunk_identifiers_preserved(engine):
     )
 
     for chunk in result["results"]:
-
-        original = engine.chunks[
-            chunk["point_id"]
-        ]
+        original = engine.chunks[chunk["point_id"]]
 
         assert chunk["uri"] == original["uri"]
         assert chunk["text"] == original["text"]
@@ -134,9 +120,7 @@ def test_fewer_candidates_than_requested(engine):
     ]
     engine.bm25_search.return_value = ["0", "1"]
 
-    engine.reranker.predict.return_value = [
-        0.5, 0.8
-    ]
+    engine.reranker.predict.return_value = [0.5, 0.8]
 
     result = engine.search(
         "Python skills",
