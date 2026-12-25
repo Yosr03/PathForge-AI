@@ -1,4 +1,4 @@
-﻿# PathForge AI - Frontend
+# PathForge AI - Frontend
 
 Interface intelligente d'orientation universitaire et professionnelle,
 connectee au backend FastAPI et au moteur Hybrid RAG sur le corpus ESCO.
@@ -145,8 +145,8 @@ un utilisateur non-root et un healthcheck HTTP.
 | Authentification et isolation | 6/6 PASS |
 | Assistant IA | 8/8 PASS |
 | Orientation professionnelle finale | A confirmer |
-| TypeScript et ESLint finaux | A confirmer |
-| Build et Healthcheck Docker finaux | A confirmer |
+| TypeScript et ESLint finaux | PASS |
+| Build et Healthcheck Docker finaux | PASS |
 
 ## Limites connues
 
