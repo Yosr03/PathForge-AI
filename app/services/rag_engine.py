@@ -6,12 +6,14 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
 from qdrant_client import QdrantClient, models
+
+from app.core.settings import settings
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer, CrossEncoder
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_FILE = ROOT / "data" / "processed" / "esco_documents_clean.json"
+DATA_FILE = settings.esco_data_file
 
 COLLECTION = "pathforge_esco_256"
 EMBEDDING_MODEL = "BAAI/bge-m3"
@@ -87,7 +89,7 @@ class RAGEngine:
 
         if connect_qdrant:
             client = QdrantClient(
-                url="http://localhost:6333"
+                url=settings.qdrant_url
             )
 
             try:
