@@ -12,7 +12,7 @@ import type {
 
 export const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8000"
+  "http://localhost:8000"
 ).replace(/\/+$/, "");
 
 export class ApiError extends Error {
@@ -31,6 +31,7 @@ async function request<T>(
 ): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
+    credentials: "include",
     cache: "no-store",
     headers: {
       Accept: "application/json",
@@ -90,6 +91,8 @@ export async function streamChat(
       body: JSON.stringify(payload),
 
       signal,
+
+      credentials: "include",
 
       openWhenHidden: true,
 
@@ -190,6 +193,7 @@ export async function getSkillGap(
       },
       body: JSON.stringify(payload),
       signal,
+      credentials: "include",
       cache: "no-store",
     }
   );
@@ -201,3 +205,44 @@ export async function getSkillGap(
   return response.json();
 }
 
+
+
+// Authentication
+
+export function registerUser(
+  payload: import("@/types/auth").RegisterRequest
+) {
+  return request<import("@/types/auth").AuthResponse>(
+    "/api/v1/auth/register",
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+export function loginUser(
+  payload: import("@/types/auth").LoginRequest
+) {
+  return request<import("@/types/auth").AuthResponse>(
+    "/api/v1/auth/login",
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+export function getCurrentUser(signal?: AbortSignal) {
+  return request<import("@/types/auth").AuthUser>(
+    "/api/v1/auth/me",
+    { signal }
+  );
+}
+
+export function logoutUser() {
+  return request<import("@/types/auth").LogoutResponse>(
+    "/api/v1/auth/logout",
+    { method: "POST" }
+  );
+}

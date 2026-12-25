@@ -1,4 +1,4 @@
-export interface StudentProfile {
+﻿export interface StudentProfile {
   name: string;
   field: string;
   skills: string;
@@ -7,9 +7,9 @@ export interface StudentProfile {
 }
 
 export const DEFAULT_PROFILE: StudentProfile = {
-  name: "Nour",
-  field: "Big Data & AI",
-  skills: "Python, SQL, Machine Learning",
+  name: "",
+  field: "",
+  skills: "",
   projects: "",
   goals: "",
 };

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.auth import router as auth_router
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.history import router as history_router
@@ -109,6 +110,7 @@ def create_app(
 
     register_exception_handlers(application)
 
+    application.include_router(auth_router)
     application.include_router(chat_router)
     application.include_router(health_router)
     application.include_router(history_router)

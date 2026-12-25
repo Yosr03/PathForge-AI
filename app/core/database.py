@@ -65,9 +65,12 @@ async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def initialize_database():
+    from app.models import chat, user
+    from app.core.auth_migration import migrate_auth_schema
 
     async with engine.begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
+        await migrate_auth_schema(connection)
 
 
 async def close_database():

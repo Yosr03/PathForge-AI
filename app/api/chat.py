@@ -2,11 +2,13 @@ import asyncio
 import json
 import logging
 import time
+from uuid import UUID, uuid4
 
 import anyio
 from fastapi import APIRouter, HTTPException
 from sse_starlette.sse import EventSourceResponse
 
+from app.core.auth_dependencies import OptionalUserDep
 from app.core.database import AsyncSessionLocal
 from app.core.dependencies import (
     LLMServiceDep,
@@ -52,6 +54,7 @@ async def event_generator(
     query,
     rag_service,
     llm_service,
+    user_id: UUID | None = None,
 ):
 
     start = time.perf_counter()
@@ -149,24 +152,31 @@ async def event_generator(
 
         processing_ms = total_ms
 
-        persistence_start = time.perf_counter()
+        message_id = uuid4()
+        persistence_ms = 0.0
+        persisted = False
 
-        async with AsyncSessionLocal() as session:
-            message_id = await save_conversation(
-                session=session,
-                query=query,
-                response="".join(response_parts),
-                documents=documents,
-                retrieval_ms=retrieval["total_ms"],
-                latency_ms=total_ms,
-                ttft_ms=first_token_ms,
-                generation=generation,
+        if user_id is not None:
+            persistence_start = time.perf_counter()
+
+            async with AsyncSessionLocal() as session:
+                message_id = await save_conversation(
+                    session=session,
+                    query=query,
+                    response="".join(response_parts),
+                    documents=documents,
+                    retrieval_ms=retrieval["total_ms"],
+                    latency_ms=total_ms,
+                    ttft_ms=first_token_ms,
+                    generation=generation,
+                    user_id=user_id,
+                )
+
+            persistence_ms = round(
+                (time.perf_counter() - persistence_start) * 1000,
+                2,
             )
-
-        persistence_ms = round(
-            (time.perf_counter() - persistence_start) * 1000,
-            2,
-        )
+            persisted = True
 
         total_ms = round(
             (time.perf_counter() - start) * 1000,
@@ -177,7 +187,7 @@ async def event_generator(
             "done",
             session_id=session_id,
             message_id=str(message_id),
-            persisted=True,
+            persisted=persisted,
             persistence_ms=persistence_ms,
             latency_ms=processing_ms,
             total_latency_ms=total_ms,
@@ -216,6 +226,7 @@ async def stream_chat(
     query: QueryRequest,
     rag_service: RAGServiceDep,
     llm_service: LLMServiceDep,
+    user: OptionalUserDep,
 ):
 
     return EventSourceResponse(
@@ -223,6 +234,7 @@ async def stream_chat(
             query,
             rag_service,
             llm_service,
+            user_id=user.id if user else None,
         ),
         ping=15,
         send_timeout=30,
@@ -234,6 +246,7 @@ async def sync_chat(
     query: QueryRequest,
     rag_service: RAGServiceDep,
     llm_service: LLMServiceDep,
+    user: OptionalUserDep,
 ):
 
     start = time.perf_counter()
@@ -295,17 +308,19 @@ async def sync_chat(
         2,
     )
 
-    async with AsyncSessionLocal() as session:
-        await save_conversation(
-            session=session,
-            query=query,
-            response=response_text,
-            documents=documents,
-            retrieval_ms=retrieval["total_ms"],
-            latency_ms=processing_ms,
-            ttft_ms=first_token_ms,
-            generation=generation,
-        )
+    if user is not None:
+        async with AsyncSessionLocal() as session:
+            await save_conversation(
+                session=session,
+                query=query,
+                response=response_text,
+                documents=documents,
+                retrieval_ms=retrieval["total_ms"],
+                latency_ms=processing_ms,
+                ttft_ms=first_token_ms,
+                generation=generation,
+                user_id=user.id,
+            )
 
     return QueryResponse(
         session_id=query.session_id,

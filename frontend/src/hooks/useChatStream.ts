@@ -1,6 +1,9 @@
 ﻿
 "use client";
 
+import { useScopedStorage } from "@/components/auth/StorageProvider";
+import { useAuth } from "@/components/auth/AuthProvider";
+
 import {
   useState,
   useRef,
@@ -21,6 +24,8 @@ import type {
 import type { ChunkCitation } from "@/types/source";
 
 export function useChatStream() {
+  const storage = useScopedStorage();
+  const { status: authStatus } = useAuth();
   const sessionRef = useRef<string | null>(null);
   const [activeSessionId, setActiveSessionId] =
     useState<string | null>(null);
@@ -218,7 +223,7 @@ export function useChatStream() {
 
               case "done":
                 if (event.persisted) {
-                  rememberSession(sessionId);
+                  if (authStatus === "authenticated") rememberSession(storage, sessionId);
                 }
                 setMetrics(event);
                 setSources(event.sources);
@@ -267,7 +272,7 @@ export function useChatStream() {
         }
       }
     },
-    []
+    [authStatus, storage]
   );
 
   const stop = useCallback(() => {

@@ -1,7 +1,9 @@
-
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { useScopedStorage } from "@/components/auth/StorageProvider";
+
 import {
   DEFAULT_PROFILE,
   type StudentProfile,
@@ -9,8 +11,6 @@ import {
 
 const STORAGE_KEY = "pathforge.student-profile";
 const PROFILE_EVENT = "pathforge-profile-updated";
-
-const defaultSnapshot = JSON.stringify(DEFAULT_PROFILE);
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -22,37 +22,43 @@ function subscribe(callback: () => void) {
   };
 }
 
-function getSnapshot() {
-  return localStorage.getItem(STORAGE_KEY) ?? defaultSnapshot;
-}
-
-function getServerSnapshot() {
-  return defaultSnapshot;
-}
-
 export function useStudentProfile() {
+  const { user } = useAuth();
+  const storage = useScopedStorage();
+
+  const initialProfile: StudentProfile = {
+    ...DEFAULT_PROFILE,
+    name: user
+      ? `${user.first_name} ${user.last_name}`
+      : "Invité",
+  };
+
+  const defaultSnapshot = JSON.stringify(initialProfile);
+
   const snapshot = useSyncExternalStore(
     subscribe,
-    getSnapshot,
-    getServerSnapshot
+    () => storage.getItem(STORAGE_KEY) ?? defaultSnapshot,
+    () => defaultSnapshot
   );
 
-  let profile: StudentProfile = DEFAULT_PROFILE;
+  let profile: StudentProfile = initialProfile;
 
   try {
     profile = {
-      ...DEFAULT_PROFILE,
+      ...initialProfile,
       ...JSON.parse(snapshot),
     };
   } catch {
-    profile = DEFAULT_PROFILE;
+    profile = initialProfile;
   }
 
   function saveProfile(updated: StudentProfile) {
-    localStorage.setItem(
+    storage.setItem(
       STORAGE_KEY,
       JSON.stringify(updated)
     );
+
+    storage.removeItem("pathforge.skill-gap");
 
     window.dispatchEvent(new Event(PROFILE_EVENT));
   }

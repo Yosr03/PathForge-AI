@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+
+import { useScopedStorage } from "@/components/auth/StorageProvider";
+import type { ScopedStorage } from "@/lib/scopedStorage";
 
 import {
   useEffect,
@@ -36,18 +39,18 @@ const TITLES_KEY = "pathforge.chat-titles";
 const SESSIONS_KEY = "pathforge.chat-sessions";
 const EVENT = "pathforge-sessions-updated";
 
-function getTitles(): Record<string, string> {
+function getTitles(storage: ScopedStorage): Record<string, string> {
   try {
     return JSON.parse(
-      localStorage.getItem(TITLES_KEY) || "{}"
+      storage.getItem(TITLES_KEY) || "{}"
     );
   } catch {
     return {};
   }
 }
 
-function titlesSnapshot() {
-  return JSON.stringify(getTitles());
+function titlesSnapshot(storage: ScopedStorage) {
+  return JSON.stringify(getTitles(storage));
 }
 
 function serverTitlesSnapshot() {
@@ -61,16 +64,17 @@ export default function ChatHistory({
   onNew,
   onClose
 }: Props) {
+  const storage = useScopedStorage();
 
   const snapshot = useSyncExternalStore(
     subscribeSessions,
-    getSessionsSnapshot,
+    () => getSessionsSnapshot(storage),
     getServerSessionsSnapshot
   );
 
   const customSnapshot = useSyncExternalStore(
     subscribeSessions,
-    titlesSnapshot,
+    () => titlesSnapshot(storage),
     serverTitlesSnapshot
   );
 
@@ -173,11 +177,11 @@ export default function ChatHistory({
     const title = draft.trim();
 
     if (title) {
-      const updated = getTitles();
+      const updated = getTitles(storage);
 
       updated[id] = title.slice(0, 60);
 
-      localStorage.setItem(
+      storage.setItem(
         TITLES_KEY,
         JSON.stringify(updated)
       );
@@ -190,23 +194,23 @@ export default function ChatHistory({
 
   function deleteConversation(id: string) {
     const stored: string[] = JSON.parse(
-      localStorage.getItem(SESSIONS_KEY) || "[]"
+      storage.getItem(SESSIONS_KEY) || "[]"
     );
 
     const remaining = stored.filter(
       sessionId => sessionId !== id
     );
 
-    localStorage.setItem(
+    storage.setItem(
       SESSIONS_KEY,
       JSON.stringify(remaining)
     );
 
-    const updated = getTitles();
+    const updated = getTitles(storage);
 
     delete updated[id];
 
-    localStorage.setItem(
+    storage.setItem(
       TITLES_KEY,
       JSON.stringify(updated)
     );

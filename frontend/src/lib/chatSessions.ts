@@ -1,10 +1,12 @@
-﻿const STORAGE_KEY = "pathforge.chat-sessions";
+import type { ScopedStorage } from "@/lib/scopedStorage";
+
+const STORAGE_KEY = "pathforge.chat-sessions";
 const SESSION_EVENT = "pathforge-sessions-updated";
 
-export function getStoredSessions(): string[] {
+export function getStoredSessions(storage: ScopedStorage): string[] {
   try {
     const value = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) ?? "[]"
+      storage.getItem(STORAGE_KEY) ?? "[]"
     );
 
     return Array.isArray(value)
@@ -19,16 +21,16 @@ export function getStoredSessions(): string[] {
   }
 }
 
-export function rememberSession(sessionId: string) {
+export function rememberSession(storage: ScopedStorage, sessionId: string) {
   try {
-    const sessions = getStoredSessions();
+    const sessions = getStoredSessions(storage);
 
     const updated = [
       sessionId,
       ...sessions.filter((id) => id !== sessionId),
     ];
 
-    localStorage.setItem(
+    storage.setItem(
       STORAGE_KEY,
       JSON.stringify(updated)
     );
@@ -42,15 +44,17 @@ export function rememberSession(sessionId: string) {
 export function subscribeSessions(callback: () => void) {
   window.addEventListener(SESSION_EVENT, callback);
   window.addEventListener("storage", callback);
+  window.addEventListener("pathforge-storage-updated", callback);
 
   return () => {
     window.removeEventListener(SESSION_EVENT, callback);
     window.removeEventListener("storage", callback);
+    window.removeEventListener("pathforge-storage-updated", callback);
   };
 }
 
-export function getSessionsSnapshot() {
-  return JSON.stringify(getStoredSessions());
+export function getSessionsSnapshot(storage: ScopedStorage) {
+  return JSON.stringify(getStoredSessions(storage));
 }
 
 export function getServerSessionsSnapshot() {

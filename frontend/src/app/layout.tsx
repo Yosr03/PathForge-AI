@@ -1,6 +1,8 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { AuthProvider } from "@/components/auth/AuthProvider";
+import AuthGate from "@/components/auth/AuthGate";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,9 +25,13 @@ export default function RootLayout({
           "--bg": "#faf8ff",
         } as React.CSSProperties}
       >
-        <Navbar />
-        <main id="page">{children}</main>
-        <Footer />
+        <AuthProvider>
+          <AuthGate>
+            <Navbar />
+            <main id="page">{children}</main>
+            <Footer />
+          </AuthGate>
+        </AuthProvider>
       </body>
     </html>
   );
