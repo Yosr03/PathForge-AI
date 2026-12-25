@@ -1,0 +1,111 @@
+name: pathforge-prod
+
+services:
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pathforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      POSTGRES_DB: ${POSTGRES_DB:-pathforge}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+  qdrant:
+    image: qdrant/qdrant:v1.9.0
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+  qdrant-init:
+    image: python:3.11-slim
+    restart: "no"
+    command: ["python", "/bootstrap/init_qdrant.py"]
+    volumes:
+      - ./deploy/init_qdrant.py:/bootstrap/init_qdrant.py:ro
+      - ./.deployment/qdrant.snapshot:/snapshot/qdrant.snapshot:ro
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    networks:
+      - internal
+
+  ollama:
+    image: "ollama/ollama:${OLLAMA_IMAGE_TAG:-0.40.22}"
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_MODELS: /models
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - ./.deployment/ollama-models:/models
+    healthcheck:
+      test: ["CMD-SHELL", "ollama show gemma2:2b >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    networks:
+      - internal
+
+  backend:
+    image: pathforge-backend:session7
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pathforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      POSTGRES_DB: ${POSTGRES_DB:-pathforge}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_BASE_URL: http://ollama:11434
+      ESCO_DATA_FILE: /app/data/processed/esco_documents_clean.json
+      HF_HUB_CACHE: /home/pathforge/.cache/huggingface/hub
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - ./.deployment/esco_documents_clean.json:/app/data/processed/esco_documents_clean.json:ro
+      - ./.deployment/hf/hub:/home/pathforge/.cache/huggingface/hub:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant-init:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      start_period: 300s
+    networks:
+      - internal
+
+volumes:
+  postgres_data:
+  qdrant_data:
+
+networks:
+  internal:
+    driver: bridge
