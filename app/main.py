@@ -14,6 +14,7 @@ from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.history import router as history_router
 from app.api.sources import router as sources_router
+from app.api.profile import router as profile_router
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.settings import settings
 
@@ -118,6 +119,7 @@ def create_app(
     application.include_router(health_router)
     application.include_router(history_router)
     application.include_router(sources_router)
+    application.include_router(profile_router)
 
     return application
 

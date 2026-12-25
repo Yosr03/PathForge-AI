@@ -207,6 +207,21 @@ class AsyncRAGService:
             filters,
         )
 
+    def get_occupation_document(
+        self,
+        occupation_uri: str,
+    ) -> dict[str, Any] | None:
+
+        if not self.ready or self._engine is None:
+            raise RuntimeError("RAG service is not ready.")
+
+        document = self._engine.by_uri.get(occupation_uri)
+
+        if document is None:
+            return None
+
+        return dict(document)
+
     async def get_source_chunk(
         self,
         chunk_id: UUID,
