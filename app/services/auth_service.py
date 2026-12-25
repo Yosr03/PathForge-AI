@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import secrets
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
@@ -10,7 +10,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.concurrency import run_in_threadpool
 
 from app.models.user import AuthSession, User
-
 
 password_hasher = PasswordHasher()
 
@@ -40,9 +39,7 @@ async def verify_password(
 
 
 def hash_token(token: str) -> str:
-    return hashlib.sha256(
-        token.encode("utf-8")
-    ).hexdigest()
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
 async def create_session(
@@ -88,7 +85,5 @@ async def revoke_session(
     token: str,
 ) -> None:
     await db.execute(
-        delete(AuthSession).where(
-            AuthSession.token_hash == hash_token(token)
-        )
+        delete(AuthSession).where(AuthSession.token_hash == hash_token(token))
     )

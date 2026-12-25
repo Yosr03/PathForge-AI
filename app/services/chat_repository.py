@@ -23,7 +23,7 @@ async def save_conversation(
 ):
 
     if user_id is None:
-        raise ValueError('Conversation owner is required.')
+        raise ValueError("Conversation owner is required.")
 
     message_id = uuid4()
 

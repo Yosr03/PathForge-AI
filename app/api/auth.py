@@ -24,15 +24,12 @@ from app.services.auth_service import (
     verify_password,
 )
 
-
 router = APIRouter(
     prefix="/api/v1/auth",
     tags=["Authentication"],
 )
 
-COOKIE_SECURE = (
-    os.getenv("AUTH_COOKIE_SECURE", "false").lower() == "true"
-)
+COOKIE_SECURE = os.getenv("AUTH_COOKIE_SECURE", "false").lower() == "true"
 
 
 def check_origin(request: Request) -> None:
@@ -97,9 +94,7 @@ async def register(
 
     response.headers["Cache-Control"] = "no-store"
 
-    return AuthResponse(
-        user=UserResponse.model_validate(user)
-    )
+    return AuthResponse(user=UserResponse.model_validate(user))
 
 
 @router.post(
@@ -114,11 +109,7 @@ async def login(
 ):
     check_origin(request)
 
-    user = await db.scalar(
-        select(User).where(
-            User.email == payload.email
-        )
-    )
+    user = await db.scalar(select(User).where(User.email == payload.email))
 
     if user is None or not await verify_password(
         payload.password,
@@ -140,9 +131,7 @@ async def login(
 
     set_session_cookie(response, token)
 
-    return AuthResponse(
-        user=UserResponse.model_validate(user)
-    )
+    return AuthResponse(user=UserResponse.model_validate(user))
 
 
 @router.get(

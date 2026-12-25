@@ -40,7 +40,6 @@ class ChatMessage(Base):
         index=True,
     )
 
-
     prompt: Mapped[str] = mapped_column(
         Text,
         nullable=False,

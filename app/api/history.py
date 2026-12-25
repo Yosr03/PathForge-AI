@@ -29,9 +29,7 @@ async def get_history(
     offset: int = Query(default=0, ge=0),
 ):
 
-    statement = select(ChatMessage).where(
-        ChatMessage.user_id == user.id
-    )
+    statement = select(ChatMessage).where(ChatMessage.user_id == user.id)
 
     count_statement = select(func.count(ChatMessage.id)).where(
         ChatMessage.user_id == user.id
