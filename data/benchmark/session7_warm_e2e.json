@@ -1,0 +1,72 @@
+{
+  "baseline": "session7_production_e2e.json",
+  "condition": "preloaded_model",
+  "session_id": "1424bcf3-d13e-42b8-af92-3957c1d1691c",
+  "baseline_ttft_ms": 123287.98,
+  "warm_ttft_ms": 180598.9,
+  "ttft_improvement_percent": -46.49,
+  "baseline_total_ms": 152524.81,
+  "warm_total_ms": 290065.26,
+  "total_improvement_percent": -90.18,
+  "events": {
+    "status": 2,
+    "sources": 1,
+    "token": 116,
+    "done": 1
+  },
+  "sources": [
+    "cad0425a-f24c-5fef-be66-c506e448f799",
+    "2ba05784-165b-5394-b92b-8c992cabb5fd"
+  ],
+  "persisted": true,
+  "server_done_event": {
+    "type": "done",
+    "session_id": "1424bcf3-d13e-42b8-af92-3957c1d1691c",
+    "message_id": "7ca12976-b9f6-444a-a21d-f3c0f6f5f76a",
+    "persisted": true,
+    "persistence_ms": 5900.33,
+    "latency_ms": 281331.36,
+    "total_latency_ms": 287231.71,
+    "sources": [
+      {
+        "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03278688524590164,
+        "content_snippet": "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digita",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.6986027,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 2.372506856918335
+        }
+      },
+      {
+        "chunk_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03225806451612903,
+        "content_snippet": ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 1,
+          "cosine_score": 0.65512204,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": -2.7677111625671387
+        }
+      }
+    ],
+    "ttft_ms": 178823.4,
+    "retrieval_ms": 29518.49,
+    "llm_ttft_ms": 149289.41,
+    "generation_ms": 251753.11,
+    "model": "gemma2:2b",
+    "prompt_eval_count": 887,
+    "eval_count": 117,
+    "done_reason": "stop"
+  },
+  "answer": "Recommended occupation: Data Analyst\nWhy it matches: The student's skills in Python, SQL, and statistics align with the essential skills required for a data analyst role, as outlined in the ESCO document. The student's skills in data processing, information structure, and statistics are directly relevant to the data analyst role.\nRelevant ESCO skills: digital data processing, information structure, statistics, data mining, data visualisation software\nRecommendation:  The student should focus on developing their data visualization skills and understanding of data quality assessment to prepare for a data analyst role. \n"
+}
