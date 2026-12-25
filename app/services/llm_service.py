@@ -4,7 +4,10 @@ import time
 import urllib.request
 
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
+from app.core.settings import settings
+
+
+OLLAMA_URL = f"{settings.ollama_base_url}/api/generate"
 MODEL_NAME = "gemma2:2b"
 
 

@@ -13,7 +13,9 @@ from app.core.database import (
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.history import router as history_router
+from app.api.sources import router as sources_router
 from fastapi.middleware.cors import CORSMiddleware
+from app.core.settings import settings
 
 from app.services.rag_async_service import AsyncRAGService
 from app.services.llm_async_service import AsyncLLMService
@@ -95,10 +97,7 @@ def create_app(
 
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-        ],
+        allow_origins=list(settings.cors_origins),
         allow_credentials=True,
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
@@ -118,6 +117,7 @@ def create_app(
     application.include_router(chat_router)
     application.include_router(health_router)
     application.include_router(history_router)
+    application.include_router(sources_router)
 
     return application
 

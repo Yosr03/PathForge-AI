@@ -7,6 +7,7 @@ from fastapi import APIRouter, Request, Response
 from sqlalchemy import text
 
 from app.core.database import engine
+from app.core.settings import settings
 from app.schemas.chat import HealthCheckResponse
 from app.services.rag_engine import COLLECTION
 from app.services.llm_service import MODEL_NAME
@@ -33,7 +34,7 @@ async def check_qdrant():
     async with httpx.AsyncClient(timeout=3.0) as client:
 
         response = await client.get(
-            f"http://localhost:6333/collections/{COLLECTION}"
+            f"{settings.qdrant_url}/collections/{COLLECTION}"
         )
 
         response.raise_for_status()
@@ -51,7 +52,7 @@ async def check_ollama():
     async with httpx.AsyncClient(timeout=3.0) as client:
 
         response = await client.get(
-            "http://localhost:11434/api/tags"
+            f"{settings.ollama_base_url}/api/tags"
         )
 
         response.raise_for_status()

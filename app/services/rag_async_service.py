@@ -4,6 +4,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from typing import Any
+from uuid import UUID
 
 from app.services.rag_engine import (
     RAGEngine,
@@ -14,6 +15,7 @@ from app.services.rag_engine import (
 from app.services.rag_chunk_engine import ChunkRAGEngine
 from app.services.citation_builder import build_citations
 from app.core.retrieval_filters import validate_filters
+from app.services.qdrant_async_search import retrieve_chunk_source
 
 from app.services.qdrant_async_loader import (
     create_async_qdrant_client,
@@ -203,6 +205,20 @@ class AsyncRAGService:
             query,
             top_k,
             filters,
+        )
+
+    async def get_source_chunk(
+        self,
+        chunk_id: UUID,
+    ) -> dict[str, Any] | None:
+
+        if not self.ready or self._client is None:
+            raise RuntimeError("RAG service is not ready.")
+
+        return await self._execute(
+            retrieve_chunk_source,
+            self._client,
+            str(chunk_id),
         )
 
     async def _close_resources(self):

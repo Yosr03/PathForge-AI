@@ -2,9 +2,10 @@ from qdrant_client import AsyncQdrantClient
 
 from app.services.rag_engine import COLLECTION
 from app.core.retrieval_filters import build_qdrant_filter
+from app.core.settings import settings
 
 
-QDRANT_URL = "http://localhost:6333"
+QDRANT_URL = settings.qdrant_url
 QDRANT_TIMEOUT = 30
 PAGE_SIZE = 256
 
