@@ -1,4 +1,4 @@
-﻿import math
+import math
 from collections.abc import Sequence
 
 
@@ -22,20 +22,14 @@ def cosine_similarity(
     if not all(math.isfinite(value) for value in d):
         raise ValueError("Invalid document vector.")
 
-    q_norm = math.sqrt(
-        math.fsum(value * value for value in q)
-    )
+    q_norm = math.sqrt(math.fsum(value * value for value in q))
 
-    d_norm = math.sqrt(
-        math.fsum(value * value for value in d)
-    )
+    d_norm = math.sqrt(math.fsum(value * value for value in d))
 
     if q_norm == 0 or d_norm == 0:
         raise ValueError("Zero-norm vectors are not supported.")
 
-    dot_product = math.fsum(
-        a * b for a, b in zip(q, d)
-    )
+    dot_product = math.fsum(a * b for a, b in zip(q, d))
 
     score = dot_product / (q_norm * d_norm)
 

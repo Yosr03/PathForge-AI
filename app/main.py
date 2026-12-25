@@ -1,26 +1,22 @@
 import logging
-
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.exceptions import register_exception_handlers
-
-from app.core.database import (
-    initialize_database,
-    close_database,
-)
 from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.history import router as history_router
-from app.api.sources import router as sources_router
 from app.api.profile import router as profile_router
-from fastapi.middleware.cors import CORSMiddleware
+from app.api.sources import router as sources_router
+from app.core.database import (
+    close_database,
+    initialize_database,
+)
+from app.core.exceptions import register_exception_handlers
 from app.core.settings import settings
-
-from app.services.rag_async_service import AsyncRAGService
 from app.services.llm_async_service import AsyncLLMService
-
+from app.services.rag_async_service import AsyncRAGService
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("pathforge")
@@ -82,9 +78,7 @@ def create_app(
                         app.state.rag_service = None
                         app.state.llm_service = None
 
-                    logger.info(
-                        "PathForge AI Backend stopped."
-                    )
+                    logger.info("PathForge AI Backend stopped.")
 
     application = FastAPI(
         title="PathForge AI API",

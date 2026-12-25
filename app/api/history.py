@@ -1,16 +1,14 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Query
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 
 from app.core.dependencies import DBSessionDep
 from app.models.chat import ChatMessage
-
 from app.schemas.chat import (
     HistoryItem,
     HistoryResponse,
 )
-
 
 router = APIRouter(
     prefix="/api/v1",
@@ -31,12 +29,9 @@ async def get_history(
 
     statement = select(ChatMessage)
 
-    count_statement = select(
-        func.count(ChatMessage.id)
-    )
+    count_statement = select(func.count(ChatMessage.id))
 
     if session_id is not None:
-
         condition = ChatMessage.session_id == session_id
 
         statement = statement.where(condition)
@@ -46,8 +41,7 @@ async def get_history(
     total = await session.scalar(count_statement)
 
     statement = (
-        statement
-        .order_by(
+        statement.order_by(
             ChatMessage.created_at.desc(),
             ChatMessage.id.desc(),
         )
@@ -60,10 +54,7 @@ async def get_history(
     messages = result.scalars().all()
 
     return HistoryResponse(
-        items=[
-            HistoryItem.model_validate(message)
-            for message in messages
-        ],
+        items=[HistoryItem.model_validate(message) for message in messages],
         total=total or 0,
         limit=limit,
         offset=offset,

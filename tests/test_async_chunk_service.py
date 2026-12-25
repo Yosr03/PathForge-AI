@@ -1,7 +1,6 @@
 import asyncio
 import threading
-
-from unittest.mock import MagicMock, AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 import pytest_asyncio
@@ -53,26 +52,17 @@ async def setup_service(mock_native_qdrant):
             return_value=chunk_engine,
         ) as chunk_factory,
     ):
-
         service = AsyncRAGService()
 
         async def search_occupations(_, query):
-            return await asyncio.to_thread(
-                base_engine.search, query
-            )
+            return await asyncio.to_thread(base_engine.search, query)
 
         async def search_chunks(_, query, **kwargs):
-            return await asyncio.to_thread(
-                chunk_engine.search, query, **kwargs
-            )
+            return await asyncio.to_thread(chunk_engine.search, query, **kwargs)
 
         orchestrator = MagicMock()
-        orchestrator.search_occupations = AsyncMock(
-            side_effect=search_occupations
-        )
-        orchestrator.search_chunks = AsyncMock(
-            side_effect=search_chunks
-        )
+        orchestrator.search_occupations = AsyncMock(side_effect=search_occupations)
+        orchestrator.search_chunks = AsyncMock(side_effect=search_chunks)
 
         with patch(
             "app.services.rag_async_service.AsyncHybridOrchestrator",
@@ -110,7 +100,7 @@ async def test_shared_engine_initialization(setup_service):
 @pytest.mark.asyncio
 async def test_initialize_both_only_once(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, _chunk, bf, cf = setup_service
 
     await asyncio.gather(
         service.initialize(),
@@ -125,13 +115,11 @@ async def test_initialize_both_only_once(setup_service):
 @pytest.mark.asyncio
 async def test_async_chunk_search(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
-    result = await service.search_chunks(
-        "Python skills"
-    )
+    result = await service.search_chunks("Python skills")
 
     assert len(result["results"]) == 1
     assert len(result["citations"]) == 1
@@ -140,10 +128,7 @@ async def test_async_chunk_search(setup_service):
 
     assert isinstance(citation, ChunkCitation)
 
-    assert (
-        citation.chunk_id
-        == result["results"][0]["point_id"]
-    )
+    assert citation.chunk_id == result["results"][0]["point_id"]
 
     assert citation.score == 0.031
     assert citation.metadata["rerank_score"] == -3.65
@@ -161,7 +146,7 @@ async def test_async_chunk_search(setup_service):
 @pytest.mark.asyncio
 async def test_top_k_and_filters_forwarded(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -181,7 +166,7 @@ async def test_top_k_and_filters_forwarded(setup_service):
 @pytest.mark.asyncio
 async def test_empty_chunk_results(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -190,9 +175,7 @@ async def test_empty_chunk_results(setup_service):
         "total_ms": 100.0,
     }
 
-    result = await service.search_chunks(
-        "Python skills"
-    )
+    result = await service.search_chunks("Python skills")
 
     assert result["results"] == []
     assert result["citations"] == []
@@ -201,13 +184,10 @@ async def test_empty_chunk_results(setup_service):
 @pytest.mark.asyncio
 async def test_search_before_initialization(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     with pytest.raises(RuntimeError):
-
-        await service.search_chunks(
-            "Python skills"
-        )
+        await service.search_chunks("Python skills")
 
     chunk.search.assert_not_called()
 
@@ -219,7 +199,7 @@ async def test_search_before_initialization(setup_service):
 )
 async def test_invalid_query(setup_service, query):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -236,12 +216,11 @@ async def test_invalid_query(setup_service, query):
 )
 async def test_invalid_top_k(setup_service, top_k):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
     with pytest.raises(ValueError):
-
         await service.search_chunks(
             "Python skills",
             top_k=top_k,
@@ -253,12 +232,11 @@ async def test_invalid_top_k(setup_service, top_k):
 @pytest.mark.asyncio
 async def test_invalid_filters(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
     with pytest.raises(ValueError):
-
         await service.search_chunks(
             "Python skills",
             filters={"country": "France"},
@@ -270,15 +248,13 @@ async def test_invalid_filters(setup_service):
 @pytest.mark.asyncio
 async def test_historical_search_preserved(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
     await service.search("Python skills")
 
-    base.search.assert_called_once_with(
-        "Python skills"
-    )
+    base.search.assert_called_once_with("Python skills")
 
     chunk.search.assert_not_called()
 
@@ -286,7 +262,7 @@ async def test_historical_search_preserved(setup_service):
 @pytest.mark.asyncio
 async def test_shared_client_closed_once(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, _chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -303,32 +279,26 @@ async def test_shared_client_closed_once(setup_service):
 @pytest.mark.asyncio
 async def test_chunk_search_after_close(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, _chunk, _bf, _cf = setup_service
 
     await service.initialize()
     await service.close()
 
     with pytest.raises(RuntimeError):
-
-        await service.search_chunks(
-            "Python skills"
-        )
+        await service.search_chunks("Python skills")
 
 
 @pytest.mark.asyncio
 async def test_chunk_initialization_failure(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, _chunk, _bf, cf = setup_service
 
-    cf.side_effect = RuntimeError(
-        "Chunk initialization failed"
-    )
+    cf.side_effect = RuntimeError("Chunk initialization failed")
 
     with pytest.raises(
         RuntimeError,
         match="Chunk initialization failed",
     ):
-
         await service.initialize()
 
     assert service.ready is False
@@ -341,7 +311,7 @@ async def test_chunk_initialization_failure(setup_service):
 @pytest.mark.asyncio
 async def test_chunk_search_nonblocking(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, _base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -357,22 +327,16 @@ async def test_chunk_search_nonblocking(setup_service):
 
     chunk.search.side_effect = slow_search
 
-    task = asyncio.create_task(
-        service.search_chunks("Python skills")
-    )
+    task = asyncio.create_task(service.search_chunks("Python skills"))
 
     try:
-
-        assert await asyncio.to_thread(
-            started.wait, 2
-        )
+        assert await asyncio.to_thread(started.wait, 2)
 
         await asyncio.sleep(0.01)
 
         assert not task.done()
 
     finally:
-
         release.set()
         await task
 
@@ -380,7 +344,7 @@ async def test_chunk_search_nonblocking(setup_service):
 @pytest.mark.asyncio
 async def test_cancelled_chunk_search_no_overlap(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -404,33 +368,25 @@ async def test_cancelled_chunk_search_no_overlap(setup_service):
     chunk.search.side_effect = slow_chunk_search
     base.search.side_effect = historical_search
 
-    first = asyncio.create_task(
-        service.search_chunks("Python skills")
-    )
+    first = asyncio.create_task(service.search_chunks("Python skills"))
 
     second = None
 
     try:
-
-        assert await asyncio.to_thread(
-            started.wait, 2
-        )
+        assert await asyncio.to_thread(started.wait, 2)
 
         first.cancel()
 
         with pytest.raises(asyncio.CancelledError):
             await first
 
-        second = asyncio.create_task(
-            service.search("SQL skills")
-        )
+        second = asyncio.create_task(service.search("SQL skills"))
 
         await asyncio.sleep(0.05)
 
         assert not historical_started.is_set()
 
     finally:
-
         release.set()
 
         if second is not None:
@@ -440,7 +396,7 @@ async def test_cancelled_chunk_search_no_overlap(setup_service):
 @pytest.mark.asyncio
 async def test_close_waits_for_cancelled_chunk_search(setup_service):
 
-    service, base, chunk, bf, cf = setup_service
+    service, base, chunk, _bf, _cf = setup_service
 
     await service.initialize()
 
@@ -456,33 +412,25 @@ async def test_close_waits_for_cancelled_chunk_search(setup_service):
 
     chunk.search.side_effect = slow_search
 
-    task = asyncio.create_task(
-        service.search_chunks("Python skills")
-    )
+    task = asyncio.create_task(service.search_chunks("Python skills"))
 
     closing = None
 
     try:
-
-        assert await asyncio.to_thread(
-            started.wait, 2
-        )
+        assert await asyncio.to_thread(started.wait, 2)
 
         task.cancel()
 
         with pytest.raises(asyncio.CancelledError):
             await task
 
-        closing = asyncio.create_task(
-            service.close()
-        )
+        closing = asyncio.create_task(service.close())
 
         await asyncio.sleep(0.05)
 
         base.client.close.assert_not_called()
 
     finally:
-
         release.set()
 
         if closing is not None:

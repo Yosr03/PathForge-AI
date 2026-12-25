@@ -1,15 +1,14 @@
 import asyncio
-import threading
 import json
-
+import threading
 from contextlib import aclosing
-from unittest.mock import MagicMock, AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
 
-from app.services.rag_async_service import AsyncRAGService
 from app.services.llm_async_service import AsyncLLMService
+from app.services.rag_async_service import AsyncRAGService
 
 
 @pytest.mark.asyncio
@@ -30,17 +29,12 @@ async def test_cancelled_rag_initialization(mock_native_qdrant):
         "app.services.rag_async_service.RAGEngine",
         side_effect=slow_initialization,
     ) as factory:
-
         service = AsyncRAGService()
 
-        task = asyncio.create_task(
-            service.initialize()
-        )
+        task = asyncio.create_task(service.initialize())
 
         try:
-            assert await asyncio.to_thread(
-                started.wait, 2
-            )
+            assert await asyncio.to_thread(started.wait, 2)
 
             task.cancel()
 
@@ -80,19 +74,14 @@ async def test_cancelled_rag_close(mock_native_qdrant):
         "app.services.rag_async_service.RAGEngine",
         return_value=engine,
     ):
-
         service = AsyncRAGService()
 
         await service.initialize()
 
-        task = asyncio.create_task(
-            service.close()
-        )
+        task = asyncio.create_task(service.close())
 
         try:
-            assert await asyncio.to_thread(
-                started.wait, 2
-            )
+            assert await asyncio.to_thread(started.wait, 2)
 
             task.cancel()
 
@@ -122,7 +111,6 @@ async def test_concurrent_rag_initialization(mock_native_qdrant):
         "app.services.rag_async_service.RAGEngine",
         return_value=engine,
     ) as factory:
-
         service = AsyncRAGService()
 
         try:
@@ -156,13 +144,9 @@ async def test_cancelled_llm_close():
         await release.wait()
         await original_close()
 
-    service._client.aclose = AsyncMock(
-        side_effect=slow_close
-    )
+    service._client.aclose = AsyncMock(side_effect=slow_close)
 
-    task = asyncio.create_task(
-        service.close()
-    )
+    task = asyncio.create_task(service.close())
 
     try:
         await asyncio.wait_for(
@@ -188,7 +172,6 @@ async def test_cancelled_llm_close():
 
 
 class ControlledStream(httpx.AsyncByteStream):
-
     def __init__(self):
         self.waiting = asyncio.Event()
         self.release = asyncio.Event()
@@ -201,9 +184,7 @@ class ControlledStream(httpx.AsyncByteStream):
             "done": False,
         }
 
-        yield (
-            json.dumps(chunk) + "\n"
-        ).encode("utf-8")
+        yield (json.dumps(chunk) + "\n").encode("utf-8")
 
         self.waiting.set()
 
@@ -225,16 +206,12 @@ async def test_cancelled_llm_stream():
         return httpx.Response(
             200,
             stream=controlled_stream,
-            headers={
-                "Content-Type": "application/x-ndjson"
-            },
+            headers={"Content-Type": "application/x-ndjson"},
         )
 
     await service._client.aclose()
 
-    service._client = httpx.AsyncClient(
-        transport=httpx.MockTransport(handler)
-    )
+    service._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
 
     documents = [
         {
@@ -255,7 +232,6 @@ async def test_cancelled_llm_stream():
                 documents,
             )
         ) as stream:
-
             async for event in stream:
                 received.append(event)
 
@@ -277,10 +253,7 @@ async def test_cancelled_llm_stream():
 
         assert controlled_stream.closed is True
 
-        assert not any(
-            event["event"] == "done"
-            for event in received
-        )
+        assert not any(event["event"] == "done" for event in received)
 
         assert service.ready is True
 
@@ -301,10 +274,7 @@ async def test_cancelled_llm_stream():
 @pytest.fixture(autouse=True)
 def mock_chunk_engine():
 
-    with patch(
-        "app.services.rag_async_service.ChunkRAGEngine"
-    ) as factory:
-
+    with patch("app.services.rag_async_service.ChunkRAGEngine") as factory:
         yield factory
 
 

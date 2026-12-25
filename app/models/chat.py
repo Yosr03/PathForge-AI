@@ -2,28 +2,23 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
     String,
     Text,
-    Float,
-    Integer,
-    DateTime,
-    ForeignKey,
     UniqueConstraint,
     func,
 )
-
-from sqlalchemy.dialects.postgresql import (
-    UUID as PG_UUID,
-    JSONB,
-)
-
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
 
 
 class ChatMessage(Base):
-
     __tablename__ = "chat_messages"
 
     id: Mapped[UUID] = mapped_column(
@@ -73,7 +68,6 @@ class ChatMessage(Base):
 
 
 class CitedChunk(Base):
-
     __tablename__ = "cited_chunks"
 
     __table_args__ = (
@@ -152,7 +146,6 @@ class CitedChunk(Base):
 
 
 class AuditLog(Base):
-
     __tablename__ = "audit_logs"
 
     id: Mapped[UUID] = mapped_column(

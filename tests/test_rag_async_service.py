@@ -1,8 +1,7 @@
 import asyncio
 import threading
 import time
-
-from unittest.mock import MagicMock, AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 import pytest_asyncio
@@ -32,18 +31,13 @@ async def rag_service(mock_native_qdrant):
         "app.services.rag_async_service.RAGEngine",
         return_value=engine,
     ) as factory:
-
         service = AsyncRAGService()
 
         async def search_occupations(_, query):
-            return await asyncio.to_thread(
-                engine.search, query
-            )
+            return await asyncio.to_thread(engine.search, query)
 
         orchestrator = MagicMock()
-        orchestrator.search_occupations = AsyncMock(
-            side_effect=search_occupations
-        )
+        orchestrator.search_occupations = AsyncMock(side_effect=search_occupations)
 
         with patch(
             "app.services.rag_async_service.AsyncHybridOrchestrator",
@@ -56,10 +50,9 @@ async def rag_service(mock_native_qdrant):
         return
 
 
-
 @pytest.mark.asyncio
 async def test_initialization(rag_service):
-    service, engine, factory = rag_service
+    service, _engine, factory = rag_service
 
     assert service.ready is False
 
@@ -71,7 +64,7 @@ async def test_initialization(rag_service):
 
 @pytest.mark.asyncio
 async def test_initialize_only_once(rag_service):
-    service, engine, factory = rag_service
+    service, _engine, factory = rag_service
 
     await service.initialize()
     await service.initialize()
@@ -81,7 +74,7 @@ async def test_initialize_only_once(rag_service):
 
 @pytest.mark.asyncio
 async def test_async_search(rag_service):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
 
@@ -95,7 +88,7 @@ async def test_async_search(rag_service):
 
 @pytest.mark.asyncio
 async def test_search_before_initialization(rag_service):
-    service, engine, factory = rag_service
+    service, _engine, _factory = rag_service
 
     with pytest.raises(RuntimeError):
         await service.search("Python skills")
@@ -104,7 +97,7 @@ async def test_search_before_initialization(rag_service):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("query", ["", "   ", None])
 async def test_invalid_query(rag_service, query):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
 
@@ -116,7 +109,7 @@ async def test_invalid_query(rag_service, query):
 
 @pytest.mark.asyncio
 async def test_event_loop_not_blocked(rag_service):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
 
@@ -130,9 +123,7 @@ async def test_event_loop_not_blocked(rag_service):
 
     engine.search.side_effect = slow_search
 
-    task = asyncio.create_task(
-        service.search("Python skills")
-    )
+    task = asyncio.create_task(service.search("Python skills"))
 
     try:
         assert await asyncio.to_thread(started.wait, 2)
@@ -147,7 +138,7 @@ async def test_event_loop_not_blocked(rag_service):
 
 @pytest.mark.asyncio
 async def test_concurrent_searches(rag_service):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
 
@@ -184,7 +175,7 @@ async def test_concurrent_searches(rag_service):
 
 @pytest.mark.asyncio
 async def test_cancelled_search_no_overlap(rag_service):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
 
@@ -203,9 +194,7 @@ async def test_cancelled_search_no_overlap(rag_service):
 
     engine.search.side_effect = controlled_search
 
-    first = asyncio.create_task(
-        service.search("First query")
-    )
+    first = asyncio.create_task(service.search("First query"))
 
     second = None
 
@@ -217,9 +206,7 @@ async def test_cancelled_search_no_overlap(rag_service):
         with pytest.raises(asyncio.CancelledError):
             await first
 
-        second = asyncio.create_task(
-            service.search("Second query")
-        )
+        second = asyncio.create_task(service.search("Second query"))
 
         await asyncio.sleep(0.05)
 
@@ -234,7 +221,7 @@ async def test_cancelled_search_no_overlap(rag_service):
 
 @pytest.mark.asyncio
 async def test_close_service(rag_service):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
     await service.close()
@@ -246,7 +233,7 @@ async def test_close_service(rag_service):
 
 @pytest.mark.asyncio
 async def test_close_only_once(rag_service):
-    service, engine, factory = rag_service
+    service, engine, _factory = rag_service
 
     await service.initialize()
 
@@ -258,7 +245,7 @@ async def test_close_only_once(rag_service):
 
 @pytest.mark.asyncio
 async def test_search_after_close(rag_service):
-    service, engine, factory = rag_service
+    service, _engine, _factory = rag_service
 
     await service.initialize()
     await service.close()
@@ -269,7 +256,7 @@ async def test_search_after_close(rag_service):
 
 @pytest.mark.asyncio
 async def test_initialize_after_close(rag_service):
-    service, engine, factory = rag_service
+    service, _engine, _factory = rag_service
 
     await service.close()
 
@@ -280,10 +267,7 @@ async def test_initialize_after_close(rag_service):
 @pytest.fixture(autouse=True)
 def mock_chunk_engine():
 
-    with patch(
-        "app.services.rag_async_service.ChunkRAGEngine"
-    ) as factory:
-
+    with patch("app.services.rag_async_service.ChunkRAGEngine") as factory:
         yield factory
 
 

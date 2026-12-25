@@ -1,11 +1,10 @@
-﻿import json
+import json
 
 import httpx
 import pytest
 import pytest_asyncio
 
 from app.services.llm_async_service import AsyncLLMService
-
 
 QUERY = "Which career suits my Python and SQL skills?"
 
@@ -32,9 +31,7 @@ async def service():
 async def configure_transport(service, handler):
     await service._client.aclose()
 
-    service._client = httpx.AsyncClient(
-        transport=httpx.MockTransport(handler)
-    )
+    service._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
 
 
 async def collect_events(service):
@@ -48,17 +45,12 @@ async def collect_events(service):
 
 
 def make_response(chunks):
-    content = "\n".join(
-        json.dumps(chunk)
-        for chunk in chunks
-    )
+    content = "\n".join(json.dumps(chunk) for chunk in chunks)
 
     return httpx.Response(
         200,
         content=content + "\n",
-        headers={
-            "Content-Type": "application/x-ndjson"
-        },
+        headers={"Content-Type": "application/x-ndjson"},
     )
 
 
@@ -115,24 +107,26 @@ async def test_successful_stream(service):
         assert request.url.path == "/api/generate"
         assert payload["stream"] is True
 
-        return make_response([
-            {
-                "response": "Data",
-                "done": False,
-            },
-            {
-                "response": " analyst",
-                "done": False,
-            },
-            {
-                "response": "",
-                "done": True,
-                "model": "gemma2:2b",
-                "prompt_eval_count": 120,
-                "eval_count": 2,
-                "done_reason": "stop",
-            },
-        ])
+        return make_response(
+            [
+                {
+                    "response": "Data",
+                    "done": False,
+                },
+                {
+                    "response": " analyst",
+                    "done": False,
+                },
+                {
+                    "response": "",
+                    "done": True,
+                    "model": "gemma2:2b",
+                    "prompt_eval_count": 120,
+                    "eval_count": 2,
+                    "done_reason": "stop",
+                },
+            ]
+        )
 
     await configure_transport(service, handler)
 
@@ -145,9 +139,7 @@ async def test_successful_stream(service):
     assert events[2]["event"] == "done"
 
     answer = "".join(
-        event["data"]["text"]
-        for event in events
-        if event["event"] == "token"
+        event["data"]["text"] for event in events if event["event"] == "token"
     )
 
     assert answer == "Data analyst"
@@ -167,11 +159,13 @@ async def test_successful_stream(service):
 async def test_empty_fragments_are_ignored(service):
 
     def handler(request):
-        return make_response([
-            {"response": "", "done": False},
-            {"response": "Data analyst", "done": False},
-            {"response": "", "done": True},
-        ])
+        return make_response(
+            [
+                {"response": "", "done": False},
+                {"response": "Data analyst", "done": False},
+                {"response": "", "done": True},
+            ]
+        )
 
     await configure_transport(service, handler)
 
@@ -201,9 +195,7 @@ async def test_http_error(service):
 async def test_ollama_error(service):
 
     def handler(request):
-        return make_response([
-            {"error": "Model execution failed."}
-        ])
+        return make_response([{"error": "Model execution failed."}])
 
     await configure_transport(service, handler)
 
@@ -233,12 +225,14 @@ async def test_invalid_json(service):
 async def test_incomplete_stream(service):
 
     def handler(request):
-        return make_response([
-            {
-                "response": "Partial answer",
-                "done": False,
-            }
-        ])
+        return make_response(
+            [
+                {
+                    "response": "Partial answer",
+                    "done": False,
+                }
+            ]
+        )
 
     await configure_transport(service, handler)
 

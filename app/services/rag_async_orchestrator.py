@@ -1,27 +1,23 @@
 import asyncio
 import time
-
 from functools import partial
 
 from app.core.retrieval_filters import validate_filters
-
-from app.services.rag_engine import (
-    COLLECTION,
-    CANDIDATES,
-    RRF_K,
-    RERANK_TOP_N,
-    TOP_K,
-)
-
 from app.services.qdrant_async_search import (
+    retrieve_chunk_vectors,
     search_chunk_vectors,
     search_occupation_vectors,
-    retrieve_chunk_vectors,
+)
+from app.services.rag_engine import (
+    CANDIDATES,
+    COLLECTION,
+    RERANK_TOP_N,
+    RRF_K,
+    TOP_K,
 )
 
 
 class AsyncHybridOrchestrator:
-
     def __init__(self, client, executor):
 
         self.client = client
@@ -47,7 +43,6 @@ class AsyncHybridOrchestrator:
             return await asyncio.gather(*tasks)
 
         except BaseException:
-
             await asyncio.gather(
                 *tasks,
                 return_exceptions=True,
@@ -99,15 +94,9 @@ class AsyncHybridOrchestrator:
 
         dense_details, vector = dense_output
 
-        dense = [
-            row["point_id"]
-            for row in dense_details
-        ]
+        dense = [row["point_id"] for row in dense_details]
 
-        cosine_scores = {
-            row["point_id"]: row["cosine_score"]
-            for row in dense_details
-        }
+        cosine_scores = {row["point_id"]: row["cosine_score"] for row in dense_details}
 
         hybrid = await self.cpu(
             engine.rrf_fusion,
@@ -134,9 +123,7 @@ class AsyncHybridOrchestrator:
         after = [
             {
                 **chunk,
-                "cosine_score": cosine_scores.get(
-                    chunk["point_id"]
-                ),
+                "cosine_score": cosine_scores.get(chunk["point_id"]),
             }
             for chunk in after
         ]
@@ -144,7 +131,6 @@ class AsyncHybridOrchestrator:
         missing_ids = engine.missing_cosine_ids(after)
 
         if missing_ids:
-
             points = await retrieve_chunk_vectors(
                 self.client,
                 missing_ids,
@@ -221,9 +207,7 @@ class AsyncHybridOrchestrator:
                 2,
             )
 
-            return details, (
-                time.perf_counter() - start
-            ) * 1000
+            return details, (time.perf_counter() - start) * 1000
 
         async def sparse_search():
 
@@ -234,9 +218,7 @@ class AsyncHybridOrchestrator:
                 query,
             )
 
-            return result, (
-                time.perf_counter() - start
-            ) * 1000
+            return result, (time.perf_counter() - start) * 1000
 
         start_parallel = time.perf_counter()
 
@@ -248,14 +230,9 @@ class AsyncHybridOrchestrator:
         dense_details, dense_ms = dense_output
         sparse, bm25_ms = sparse_output
 
-        parallel_ms = (
-            time.perf_counter() - start_parallel
-        ) * 1000
+        parallel_ms = (time.perf_counter() - start_parallel) * 1000
 
-        dense = [
-            row["uri"]
-            for row in dense_details
-        ]
+        dense = [row["uri"] for row in dense_details]
 
         start = time.perf_counter()
 

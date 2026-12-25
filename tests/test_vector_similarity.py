@@ -1,4 +1,4 @@
-﻿import math
+import math
 
 import pytest
 
@@ -42,9 +42,7 @@ def test_known_cosine_value():
     assert cosine_similarity(
         [1, 0],
         [1, 1],
-    ) == pytest.approx(
-        1 / math.sqrt(2)
-    )
+    ) == pytest.approx(1 / math.sqrt(2))
 
 
 def test_symmetry():
@@ -52,11 +50,7 @@ def test_symmetry():
     q = [1, 2, 3]
     d = [4, 5, 6]
 
-    assert cosine_similarity(
-        q, d
-    ) == pytest.approx(
-        cosine_similarity(d, q)
-    )
+    assert cosine_similarity(q, d) == pytest.approx(cosine_similarity(d, q))
 
 
 def test_1024_dimensions():
@@ -64,9 +58,7 @@ def test_1024_dimensions():
     q = [0.5] * 1024
     d = [0.25] * 1024
 
-    assert cosine_similarity(
-        q, d
-    ) == pytest.approx(1.0)
+    assert cosine_similarity(q, d) == pytest.approx(1.0)
 
 
 @pytest.mark.parametrize(
