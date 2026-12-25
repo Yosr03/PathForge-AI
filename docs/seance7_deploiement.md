@@ -116,3 +116,28 @@ Pour reproduire le scenario :
 ```powershell
 python -u deploy/validate_production.py
 ```
+
+## Experimentation de prechargement du LLM
+
+Une seconde requete identique a ete executee apres
+prechargement de Gemma2:2b en memoire.
+
+| Metrique | Reference | Modele precharge |
+|---|---:|---:|
+| TTFT E2E (ms) | 123287.98 | 180598.90 |
+| Latence E2E (ms) | 152524.81 | 290065.26 |
+
+Le prechargement a fonctionne mais aucun gain de
+latence n'a ete observe dans cette comparaison.
+
+Les sources ESCO et la persistance sont restees
+fonctionnelles.
+
+L'experience ne permet pas d'isoler la cause de
+la degradation, ni de conclure sur les performances
+generales du prechargement.
+
+Aucune modification permanente du modele ou du
+pipeline RAG n'a ete retenue.
+
+Preuve : data/benchmark/session7_warm_e2e.json
