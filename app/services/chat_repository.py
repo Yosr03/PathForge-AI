@@ -19,13 +19,18 @@ async def save_conversation(
     latency_ms,
     ttft_ms,
     generation,
+    user_id: UUID,
 ):
+
+    if user_id is None:
+        raise ValueError("Conversation owner is required.")
 
     message_id = uuid4()
 
     message = ChatMessage(
         id=message_id,
         session_id=query.session_id,
+        user_id=user_id,
         prompt=query.prompt,
         response=response,
         cited_chunk_ids=[str(doc["point_id"]) for doc in documents],

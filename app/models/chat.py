@@ -33,6 +33,13 @@ class ChatMessage(Base):
         index=True,
     )
 
+    user_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
+
     prompt: Mapped[str] = mapped_column(
         Text,
         nullable=False,

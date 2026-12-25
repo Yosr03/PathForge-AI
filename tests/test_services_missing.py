@@ -3,6 +3,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.models.chat import ChatMessage
 from app.schemas.chat import QueryRequest
 from app.services.chat_repository import save_conversation
 from app.services.citation_builder import build_citations
@@ -67,6 +68,7 @@ async def test_chat_repository_save_conversation():
     mock_session.add = MagicMock()
     mock_session.flush = AsyncMock()
 
+    user_id = uuid4()
     query = QueryRequest(prompt="Test prompt", top_k=3)
     point_id = str(uuid4())
     documents = [
@@ -93,10 +95,21 @@ async def test_chat_repository_save_conversation():
         latency_ms=200.0,
         ttft_ms=50.0,
         generation={"model": "gemma2:2b", "generation_ms": 150.0},
+        user_id=user_id,
     )
 
     assert message_id is not None
     assert mock_session.add.called
+
+    messages = [
+        call.args[0]
+        for call in mock_session.add.call_args_list
+        if isinstance(call.args[0], ChatMessage)
+    ]
+
+    assert len(messages) == 1
+    assert messages[0].user_id == user_id
+    assert messages[0].id == message_id
 
 
 @pytest.mark.asyncio
