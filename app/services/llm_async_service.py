@@ -2,17 +2,16 @@ import asyncio
 import json
 import logging
 import time
-
-from typing import Any, AsyncIterator
+from collections.abc import AsyncGenerator
+from typing import Any
 
 import httpx
 
 from app.services.llm_service import (
-    LLMService,
     MODEL_NAME,
     OLLAMA_URL,
+    LLMService,
 )
-
 
 logger = logging.getLogger("pathforge.llm")
 
@@ -69,7 +68,7 @@ class AsyncLLMService:
         self,
         query: str,
         documents: list[dict[str, Any]],
-    ) -> AsyncIterator[dict[str, Any]]:
+    ) -> AsyncGenerator[dict[str, Any], None]:
         """Stream real response fragments from Ollama."""
 
         if not self.ready:
@@ -90,11 +89,9 @@ class AsyncLLMService:
             OLLAMA_URL,
             json=payload,
         ) as response:
-
             response.raise_for_status()
 
             async for line in response.aiter_lines():
-
                 if not line.strip():
                     continue
 
@@ -107,9 +104,7 @@ class AsyncLLMService:
 
                 if fragment:
                     if first_token_ms is None:
-                        first_token_ms = (
-                            time.perf_counter() - start
-                        ) * 1000
+                        first_token_ms = (time.perf_counter() - start) * 1000
 
                     yield {
                         "event": "token",
@@ -121,9 +116,7 @@ class AsyncLLMService:
                 if chunk.get("done") is True:
                     completed = True
 
-                    generation_ms = (
-                        time.perf_counter() - start
-                    ) * 1000
+                    generation_ms = (time.perf_counter() - start) * 1000
 
                     yield {
                         "event": "done",
@@ -137,27 +130,17 @@ class AsyncLLMService:
                                 if first_token_ms is not None
                                 else None
                             ),
-                            "generation_ms": round(
-                                generation_ms, 2
-                            ),
-                            "prompt_eval_count": chunk.get(
-                                "prompt_eval_count"
-                            ),
-                            "eval_count": chunk.get(
-                                "eval_count"
-                            ),
-                            "done_reason": chunk.get(
-                                "done_reason"
-                            ),
+                            "generation_ms": round(generation_ms, 2),
+                            "prompt_eval_count": chunk.get("prompt_eval_count"),
+                            "eval_count": chunk.get("eval_count"),
+                            "done_reason": chunk.get("done_reason"),
                         },
                     }
 
                     break
 
         if not completed:
-            raise RuntimeError(
-                "Ollama stream ended before completion."
-            )
+            raise RuntimeError("Ollama stream ended before completion.")
 
     async def _close_client(self) -> None:
         await self._client.aclose()
@@ -167,11 +150,8 @@ class AsyncLLMService:
         """Protect HTTP cleanup from caller cancellation."""
 
         if self._close_task is None:
-
             self._closed = True
 
-            self._close_task = asyncio.create_task(
-                self._close_client()
-            )
+            self._close_task = asyncio.create_task(self._close_client())
 
         await asyncio.shield(self._close_task)

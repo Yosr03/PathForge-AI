@@ -5,7 +5,6 @@ from fastapi import APIRouter, HTTPException, status
 from app.core.dependencies import RAGServiceDep
 from app.schemas.sources import SourceChunkResponse
 
-
 router = APIRouter(
     prefix="/api/v1/sources",
     tags=["Sources"],

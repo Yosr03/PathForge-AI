@@ -7,7 +7,6 @@ from app.schemas.profile import (
     SkillMatch,
 )
 
-
 SPELLING_VARIANTS = {
     "visualization": "visualisation",
     "modeling": "modelling",
@@ -31,7 +30,6 @@ def unique_skills(skills: list[str]) -> dict[str, str]:
     result = {}
 
     for skill in skills:
-
         normalized = normalize_skill(skill)
 
         if normalized and normalized not in result:
@@ -49,7 +47,6 @@ def build_skill_group(
     not_declared = []
 
     for key, label in required.items():
-
         if key in declared:
             matched.append(
                 SkillMatch(
@@ -62,11 +59,7 @@ def build_skill_group(
 
     total = len(required)
 
-    coverage = (
-        round(len(matched) / total * 100, 2)
-        if total
-        else None
-    )
+    coverage = round(len(matched) / total * 100, 2) if total else None
 
     return SkillGroup(
         total=total,
@@ -83,27 +76,17 @@ def calculate_skill_gap(
 
     declared = unique_skills(declared_skills)
 
-    essential = unique_skills(
-        occupation["essential_skills"]
-    )
+    essential = unique_skills(occupation["essential_skills"])
 
-    all_optional = unique_skills(
-        occupation["optional_skills"]
-    )
+    all_optional = unique_skills(occupation["optional_skills"])
 
     optional = {
-        key: label
-        for key, label in all_optional.items()
-        if key not in essential
+        key: label for key, label in all_optional.items() if key not in essential
     }
 
     known_keys = set(essential) | set(optional)
 
-    unmatched = [
-        label
-        for key, label in declared.items()
-        if key not in known_keys
-    ]
+    unmatched = [label for key, label in declared.items() if key not in known_keys]
 
     return SkillGapResponse(
         occupation_uri=occupation["id"],

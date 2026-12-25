@@ -1,8 +1,9 @@
+from typing import Any
+
 from app.services.llm_service import (
     LLMService,
     context_excerpt,
 )
-
 
 MAX_PROMPT_BYTES = 9000
 MAX_CONTEXT_CHUNKS = 5
@@ -11,10 +12,9 @@ MAX_CONTEXT_CHUNKS = 5
 def select_context(query, documents):
 
     builder = LLMService()
-    selected = []
+    selected: list[dict[str, Any]] = []
 
     for document in documents:
-
         if len(selected) >= MAX_CONTEXT_CHUNKS:
             break
 

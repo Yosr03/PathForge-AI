@@ -1,11 +1,8 @@
-
 import json
 import time
 import urllib.request
 
-
 from app.core.settings import settings
-
 
 OLLAMA_URL = f"{settings.ollama_base_url}/api/generate"
 MODEL_NAME = "gemma2:2b"
@@ -42,7 +39,6 @@ class LLMService:
 
         context_block = "\n\n".join(contexts)
 
-        
         prompt = f"""
 You are PathForge AI, a career guidance assistant.
 
@@ -93,7 +89,6 @@ ANSWER:
 """
         return prompt.strip()
 
-
     def generate(self, query, documents):
         if not isinstance(query, str) or not query.strip():
             raise ValueError("The query cannot be empty.")
@@ -103,37 +98,28 @@ ANSWER:
 
         prompt = self.build_prompt(query, documents)
 
-        payload = json.dumps({
-            "model": self.model_name,
-            "prompt": prompt,
-            "stream": False,
-            "options": {
-                "temperature": 0,
-                "num_predict": 180,
-                "num_ctx": 4096
+        payload = json.dumps(
+            {
+                "model": self.model_name,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0, "num_predict": 180, "num_ctx": 4096},
             }
-        }).encode("utf-8")
+        ).encode("utf-8")
 
         request = urllib.request.Request(
             OLLAMA_URL,
             data=payload,
-            headers={
-                "Content-Type": "application/json"
-            },
-            method="POST"
+            headers={"Content-Type": "application/json"},
+            method="POST",
         )
 
         start = time.perf_counter()
 
-        with urllib.request.urlopen(
-            request,
-            timeout=240
-        ) as response:
+        with urllib.request.urlopen(request, timeout=240) as response:
             result = json.load(response)
 
-        generation_ms = (
-            time.perf_counter() - start
-        ) * 1000
+        generation_ms = (time.perf_counter() - start) * 1000
 
         return {
             "model": result.get("model", self.model_name),
@@ -142,11 +128,8 @@ ANSWER:
             "prompt_eval_count": result.get("prompt_eval_count"),
             "eval_count": result.get("eval_count"),
             "done_reason": result.get("done_reason"),
-            "prompt_eval_count": result.get("prompt_eval_count"),
             "prompt_eval_ms": round(
                 result.get("prompt_eval_duration", 0) / 1_000_000, 2
             ),
-            "eval_ms": round(
-                result.get("eval_duration", 0) / 1_000_000, 2
-            )
+            "eval_ms": round(result.get("eval_duration", 0) / 1_000_000, 2),
         }

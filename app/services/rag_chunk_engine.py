@@ -3,26 +3,24 @@ from concurrent.futures import ThreadPoolExecutor
 
 from rank_bm25 import BM25Okapi
 
-from app.core.vector_similarity import cosine_similarity
 from app.core.retrieval_filters import (
-    validate_filters,
     build_qdrant_filter,
     matches_filters,
+    validate_filters,
 )
-
+from app.core.vector_similarity import cosine_similarity
 from app.services.rag_engine import (
+    CANDIDATES,
+    COLLECTION,
+    RERANK_TOP_N,
+    RRF_K,
+    TOP_K,
     RAGEngine,
     tokenize,
-    COLLECTION,
-    RRF_K,
-    CANDIDATES,
-    RERANK_TOP_N,
-    TOP_K
 )
 
 
 class ChunkRAGEngine:
-
     def __init__(self, engine=None, points=None):
 
         self.engine = engine if engine is not None else RAGEngine()
@@ -36,16 +34,12 @@ class ChunkRAGEngine:
         self.chunks = {}
 
         if points is None:
-
             if self.client is None:
-                raise RuntimeError(
-                    "Qdrant client or preloaded points required."
-                )
+                raise RuntimeError("Qdrant client or preloaded points required.")
 
             points = self.iter_qdrant_points()
 
         for point in points:
-
             payload = point.payload or {}
 
             if payload.get("type") != "occupation":
@@ -64,9 +58,7 @@ class ChunkRAGEngine:
             }
 
         if not self.chunks:
-            raise ValueError(
-                "No occupation chunks available."
-            )
+            raise ValueError("No occupation chunks available.")
 
         self.ids = sorted(self.chunks)
 
@@ -74,20 +66,17 @@ class ChunkRAGEngine:
 
         print("Construction BM25 sur les chunks...")
 
-        self.bm25 = BM25Okapi([
-            tokenize(self.chunks[pid]["text"])
-            for pid in self.ids
-        ])
+        self.bm25 = BM25Okapi([tokenize(self.chunks[pid]["text"]) for pid in self.ids])
 
         print("CHUNK RAG ENGINE READY")
 
-
     def iter_qdrant_points(self):
+
+        assert self.client is not None
 
         offset = None
 
         while True:
-
             points, offset = self.client.scroll(
                 collection_name=COLLECTION,
                 limit=256,
@@ -103,10 +92,7 @@ class ChunkRAGEngine:
 
     def encode_query(self, query):
 
-        return self.embedding_model.encode(
-            query,
-            normalize_embeddings=True
-        ).tolist()
+        return self.embedding_model.encode(query, normalize_embeddings=True).tolist()
 
     def dense_search_details(
         self,
@@ -115,18 +101,15 @@ class ChunkRAGEngine:
         query_vector=None,
     ):
 
-        vector = (
-            self.encode_query(query)
-            if query_vector is None
-            else query_vector
-        )
+        vector = self.encode_query(query) if query_vector is None else query_vector
 
+        assert self.client is not None
         hits = self.client.search(
             collection_name=COLLECTION,
             query_vector=vector,
             query_filter=build_qdrant_filter(filters),
             limit=CANDIDATES,
-            with_payload=False
+            with_payload=False,
         )
 
         return [
@@ -139,13 +122,7 @@ class ChunkRAGEngine:
 
     def dense_search(self, query, filters=None):
 
-        return [
-            row["point_id"]
-            for row in self.dense_search_details(
-                query, filters
-            )
-        ]
-
+        return [row["point_id"] for row in self.dense_search_details(query, filters)]
 
     def dense_search_with_vector(
         self,
@@ -174,6 +151,7 @@ class ChunkRAGEngine:
         if not missing_ids:
             return chunks
 
+        assert self.client is not None
         points = self.client.retrieve(
             collection_name=COLLECTION,
             ids=missing_ids,
@@ -190,11 +168,11 @@ class ChunkRAGEngine:
     @staticmethod
     def missing_cosine_ids(chunks):
 
-        return list(dict.fromkeys(
-            chunk["point_id"]
-            for chunk in chunks
-            if chunk["cosine_score"] is None
-        ))
+        return list(
+            dict.fromkeys(
+                chunk["point_id"] for chunk in chunks if chunk["cosine_score"] is None
+            )
+        )
 
     def apply_cosine_scores(
         self,
@@ -208,26 +186,18 @@ class ChunkRAGEngine:
         if not missing_ids:
             return chunks
 
-        vectors = {
-            str(point.id): point.vector
-            for point in points
-        }
+        vectors = {str(point.id): point.vector for point in points}
 
         calculated_scores = {}
 
         for pid in missing_ids:
-
             if pid not in vectors:
-                raise RuntimeError(
-                    f"Missing Qdrant vector for chunk {pid}."
-                )
+                raise RuntimeError(f"Missing Qdrant vector for chunk {pid}.")
 
             vector = vectors[pid]
 
             if not isinstance(vector, list):
-                raise ValueError(
-                    f"Invalid vector format for chunk {pid}."
-                )
+                raise ValueError(f"Invalid vector format for chunk {pid}.")  # noqa: TRY004
 
             calculated_scores[pid] = cosine_similarity(
                 query_vector,
@@ -248,130 +218,79 @@ class ChunkRAGEngine:
 
     def bm25_search(self, query, filters=None):
 
-        scores = self.bm25.get_scores(
-            tokenize(query)
-        )
+        scores = self.bm25.get_scores(tokenize(query))
 
         validated = validate_filters(filters)
 
         eligible = [
             i
             for i, pid in enumerate(self.ids)
-            if matches_filters(
-                self.chunks[pid],
-                validated
-            )
+            if matches_filters(self.chunks[pid], validated)
         ]
 
-        indices = sorted(
-            eligible,
-            key=lambda i: (-float(scores[i]), i)
-        )
+        indices = sorted(eligible, key=lambda i: (-float(scores[i]), i))
 
-        return [
-            self.ids[i]
-            for i in indices[:CANDIDATES]
-            if scores[i] > 0
-        ]
-
+        return [self.ids[i] for i in indices[:CANDIDATES] if scores[i] > 0]
 
     def rrf_fusion(self, dense, sparse):
 
-        fused = {}
+        fused: dict[str | int, float] = {}
 
         for ranking in (dense, sparse):
-
             for rank, pid in enumerate(ranking, start=1):
+                fused[pid] = fused.get(pid, 0.0) + 1.0 / (RRF_K + rank)
 
-                fused[pid] = (
-                    fused.get(pid, 0.0)
-                    + 1.0 / (RRF_K + rank)
-                )
-
-        ranked = sorted(
-            fused.items(),
-            key=lambda item: (-item[1], item[0])
-        )
+        ranked = sorted(fused.items(), key=lambda item: (-item[1], item[0]))
 
         return ranked[:RERANK_TOP_N]
-
 
     def rerank(self, query, candidates, top_k=TOP_K):
 
         if not candidates:
             return []
 
-        pairs = [
-            (
-                query,
-                self.chunks[pid]["text"]
-            )
-            for pid, _ in candidates
-        ]
+        pairs = [(query, self.chunks[pid]["text"]) for pid, _ in candidates]
 
-        scores = self.reranker.predict(
-            pairs,
-            batch_size=8,
-            show_progress_bar=False
-        )
+        scores = self.reranker.predict(pairs, batch_size=8, show_progress_bar=False)
 
         ranked = sorted(
-            zip(candidates, scores),
-            key=lambda item: (
-                -float(item[1]),
-                item[0][0]
-            )
+            zip(candidates, scores), key=lambda item: (-float(item[1]), item[0][0])
         )
 
         return [
             {
                 **self.chunks[pid],
                 "rrf_score": float(rrf_score),
-                "rerank_score": float(score)
+                "rerank_score": float(score),
             }
             for (pid, rrf_score), score in ranked[:top_k]
         ]
-
 
     def search(self, query, top_k=TOP_K, filters=None):
 
         if not isinstance(query, str) or not query.strip():
             raise ValueError("Empty query")
 
-        if (
-            type(top_k) is not int
-            or not 1 <= top_k <= RERANK_TOP_N
-        ):
-            raise ValueError(
-                f"top_k must be between 1 and {RERANK_TOP_N}."
-            )
+        if type(top_k) is not int or not 1 <= top_k <= RERANK_TOP_N:
+            raise ValueError(f"top_k must be between 1 and {RERANK_TOP_N}.")
 
         validated_filters = validate_filters(filters)
 
         start = time.perf_counter()
 
         with ThreadPoolExecutor(max_workers=2) as executor:
-
             dense_future = executor.submit(
                 self.dense_search_with_vector, query, validated_filters
             )
 
-            sparse_future = executor.submit(
-                self.bm25_search, query, validated_filters
-            )
+            sparse_future = executor.submit(self.bm25_search, query, validated_filters)
 
             dense_details, query_vector = dense_future.result()
 
-            dense = [
-                row["point_id"]
-                for row in dense_details
-            ]
+            dense = [row["point_id"] for row in dense_details]
             sparse = sparse_future.result()
 
-        cosine_scores = {
-            row["point_id"]: row["cosine_score"]
-            for row in dense_details
-        }
+        cosine_scores = {row["point_id"]: row["cosine_score"] for row in dense_details}
 
         hybrid = self.rrf_fusion(dense, sparse)
 
@@ -379,7 +298,7 @@ class ChunkRAGEngine:
             {
                 **self.chunks[pid],
                 "rrf_score": float(score),
-                "cosine_score": cosine_scores.get(pid)
+                "cosine_score": cosine_scores.get(pid),
             }
             for pid, score in hybrid
         ]
@@ -389,9 +308,7 @@ class ChunkRAGEngine:
         after = [
             {
                 **chunk,
-                "cosine_score": cosine_scores.get(
-                    chunk["point_id"]
-                ),
+                "cosine_score": cosine_scores.get(chunk["point_id"]),
             }
             for chunk in after
         ]
@@ -412,8 +329,5 @@ class ChunkRAGEngine:
             "fusion_count": len(hybrid),
             "before_reranking": before,
             "results": after,
-            "total_ms": round(
-                (time.perf_counter() - start) * 1000,
-                2
-            )
+            "total_ms": round((time.perf_counter() - start) * 1000, 2),
         }

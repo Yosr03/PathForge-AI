@@ -1,10 +1,8 @@
 import os
-
 from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
-
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -29,9 +27,7 @@ def load_settings() -> Settings:
 
     origins = tuple(
         origin.strip()
-        for origin in os.getenv(
-            "CORS_ORIGINS", default_origins
-        ).split(",")
+        for origin in os.getenv("CORS_ORIGINS", default_origins).split(",")
         if origin.strip()
     )
 
