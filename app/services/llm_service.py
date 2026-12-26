@@ -24,70 +24,26 @@ class LLMService:
 
         for index, doc in enumerate(documents, start=1):
             title = doc.get("title", "Unknown")
-            uri = doc.get("uri", "")
-            text = doc.get("text", "")
-
-            # Limiter la taille du contexte pour Gemma 2B
-            context = context_excerpt(text)
-
-            contexts.append(
-                f"[SOURCE {index}]\n"
-                f"Occupation: {title}\n"
-                f"ESCO URI: {uri}\n"
-                f"Content: {context}"
-            )
+            excerpt = context_excerpt(doc.get("text", ""))
+            contexts.append(f"[SOURCE {index}] {title}\n{excerpt}")
 
         context_block = "\n\n".join(contexts)
 
-        prompt = f"""
-You are PathForge AI, a career guidance assistant.
-
-Your task is to recommend suitable occupations using
-the student's profile and the retrieved ESCO documents.
-
-IMPORTANT: Treat these as TWO DIFFERENT information sources:
-
-A. STUDENT PROFILE
-Contains skills and experiences claimed by the student.
-Do not assume the student has skills they did not mention.
-
-B. ESCO DOCUMENTS
-Contain occupation descriptions and required skills.
-Do not attribute information to ESCO unless it is
-explicitly supported by the provided ESCO text.
-
-STRICT RULES:
-1. Recommend occupations found in the supplied ESCO documents.
-2. Distinguish student skills from occupation requirements.
-3. Never claim that ESCO mentions a specific tool
-   unless that tool appears explicitly in the ESCO context.
-4. Do not invent qualifications, skills or work experience.
-5. Explain the match using evidence from both inputs.
-6. Cite ESCO occupation facts using [SOURCE 1], [SOURCE 2], etc.
-7. Do not cite ESCO for information coming only from the student.
-8. If a specific skill or tool is absent from ESCO,
-   do not present it as an ESCO requirement.
-9. If the evidence is insufficient, acknowledge uncertainty.
-10. Answer in English, in no more than 100 words.
-11. Mention at most 5 ESCO skills relevant to the profile.
-12. Do not reproduce long lists of ESCO skills.
-13. Finish with one practical recommendation.
-
-STUDENT PROFILE:
-{query}
-
-ESCO DOCUMENTS:
-{context_block}
-
-RESPONSE STRUCTURE:
-Recommended occupation: [occupation name]
-Why it matches: [2 short sentences]
-Relevant ESCO skills: [maximum 5 skills]
-Recommendation: [1 short sentence]
-
-ANSWER:
-"""
-        return prompt.strip()
+        return (
+            "You are PathForge AI, an evidence-based career adviser.\n"
+            "Answer the user's question in its language; use French if unclear.\n"
+            "User input contains self-reported facts. ESCO describes jobs, "
+            "not the student's abilities. Never invent or infer student skills, "
+            "qualifications or experience.\n"
+            "Recommend only occupations supported by the ESCO sources. "
+            "Cite each ESCO claim with [SOURCE n]. "
+            "If the profile or evidence is insufficient, ask for clarification "
+            "instead of guessing.\n"
+            "Give a direct answer, up to 70 words, and one practical next step.\n\n"
+            f"USER INPUT:\n{query}\n\n"
+            f"ESCO SOURCES:\n{context_block}\n\n"
+            "ANSWER:"
+        )
 
     def generate(self, query, documents):
         if not isinstance(query, str) or not query.strip():

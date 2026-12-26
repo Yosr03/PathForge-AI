@@ -49,6 +49,7 @@ services:
     image: "ollama/ollama:${OLLAMA_IMAGE_TAG:-0.40.22}"
     restart: unless-stopped
     environment:
+      OLLAMA_KEEP_ALIVE: "${OLLAMA_KEEP_ALIVE:-30m}"
       OLLAMA_HOST: 0.0.0.0:11434
       OLLAMA_MODELS: /models
       OLLAMA_NUM_PARALLEL: "1"
@@ -101,6 +102,23 @@ services:
       start_period: 300s
     networks:
       - internal
+
+  frontend:
+    image: pathforge-frontend:session7
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://localhost:8000}"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - internal
+
 
 volumes:
   postgres_data:

@@ -141,3 +141,48 @@ Aucune modification permanente du modele ou du
 pipeline RAG n'a ete retenue.
 
 Preuve : data/benchmark/session7_warm_e2e.json
+
+
+## Optimisation finale de la latence
+
+### Mesures reelles du 26 decembre 2026
+
+| Configuration | TTFT (ms) | Latence totale (ms) |
+|---|---:|---:|
+| Reference historique | 123287.98 | 152524.81 |
+| Prompt optimise, modele a froid | 67068.33 | 75807.72 |
+| Prompt optimise, modele precharge | 28677.73 | 38440.38 |
+
+- Reduction des tokens du prompt : 39.80%.
+- Retrieval mesure a chaud : 1163.42 ms.
+- Calcul direct du Skill Gap : 34.02 ms.
+- Conservation des deux chunks ESCO de reference.
+- Modele Gemma2:2b execute sur CPU.
+- Conservation du modele en memoire pendant 30 minutes par defaut.
+
+### Methode et limites
+
+Les mesures correspondent a une question Data Analyst
+avec deux chunks ESCO et ne constituent pas un test
+general de charge.
+
+Les comparaisons historiques ne sont pas parfaitement
+controlees. Les performances dependent notamment de
+la disponibilite du CPU et de l'etat du modele.
+
+Le Skill Gap utilise les competences ESCO structurees.
+Il ne remplace pas le pipeline Hybrid RAG pour les
+questions complexes.
+
+Une mesure intermediaire a ete realisee sur un ancien
+conteneur et ne doit pas etre presentee comme une
+mesure de la version optimisee.
+
+L'objectif initial de latence de 800 ms reste non atteint.
+Le seuil de trois secondes de la grille de soutenance
+concerne l'execution des tests Pytest.
+
+### Preuves
+
+- data/benchmark/verified_optimization_20261226-224542.json
+- data/benchmark/warm_structured_performance_20261226-225122.json

@@ -16,6 +16,12 @@ from app.services.llm_service import (
 logger = logging.getLogger("pathforge.llm")
 
 
+def duration_ms(value: Any) -> float | None:
+    if isinstance(value, int) and value >= 0:
+        return round(value / 1_000_000, 2)
+    return None
+
+
 class AsyncLLMService:
     """Asynchronous Ollama client with real streaming."""
 
@@ -131,6 +137,15 @@ class AsyncLLMService:
                                 else None
                             ),
                             "generation_ms": round(generation_ms, 2),
+                            "prompt_bytes": len(payload["prompt"].encode("utf-8")),
+                            "ollama_timings_ms": {
+                                "load": duration_ms(chunk.get("load_duration")),
+                                "prompt_eval": duration_ms(
+                                    chunk.get("prompt_eval_duration")
+                                ),
+                                "eval": duration_ms(chunk.get("eval_duration")),
+                                "total": duration_ms(chunk.get("total_duration")),
+                            },
                             "prompt_eval_count": chunk.get("prompt_eval_count"),
                             "eval_count": chunk.get("eval_count"),
                             "done_reason": chunk.get("done_reason"),

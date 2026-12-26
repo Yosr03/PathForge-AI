@@ -196,6 +196,8 @@ async def event_generator(
             retrieval_ms=retrieval["total_ms"],
             llm_ttft_ms=generation.get("ttft_ms"),
             generation_ms=generation.get("generation_ms"),
+            prompt_bytes=generation.get("prompt_bytes"),
+            ollama_timings_ms=generation.get("ollama_timings_ms"),
             model=generation.get("model"),
             prompt_eval_count=generation.get("prompt_eval_count"),
             eval_count=generation.get("eval_count"),

@@ -71,6 +71,9 @@ async def test_build_payload(service):
     assert payload["stream"] is True
     assert QUERY in payload["prompt"]
     assert "data analyst" in payload["prompt"]
+    assert "[SOURCE 1]" in payload["prompt"]
+    assert "USER INPUT:" in payload["prompt"]
+    assert "Answer in English" not in payload["prompt"]
     assert payload["options"]["temperature"] == 0
     assert payload["options"]["num_predict"] == 180
     assert payload["options"]["num_ctx"] == 4096
@@ -122,6 +125,10 @@ async def test_successful_stream(service):
                     "done": True,
                     "model": "gemma2:2b",
                     "prompt_eval_count": 120,
+                    "load_duration": 2_000_000,
+                    "prompt_eval_duration": 15_000_000,
+                    "eval_duration": 4_000_000,
+                    "total_duration": 21_000_000,
                     "eval_count": 2,
                     "done_reason": "stop",
                 },
@@ -148,6 +155,13 @@ async def test_successful_stream(service):
 
     assert metrics["model"] == "gemma2:2b"
     assert metrics["prompt_eval_count"] == 120
+    assert metrics["prompt_bytes"] > 0
+    assert metrics["ollama_timings_ms"] == {
+        "load": 2.0,
+        "prompt_eval": 15.0,
+        "eval": 4.0,
+        "total": 21.0,
+    }
     assert metrics["eval_count"] == 2
     assert metrics["done_reason"] == "stop"
 
