@@ -1070,3 +1070,26 @@ footer{background:var(--ink);color:#c9c3e6;text-align:left;padding:44px max(5%,2
     line-height: 1.4;
 }
 
+
+
+/* Profile identity layout */
+@media (min-width: 640px) {
+  .student-profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .student-profile-form > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .student-profile-form > div:has(#p_lastName) {
+    grid-column: 1;
+  }
+
+  .student-profile-form > div:has(#p_firstName) {
+    grid-column: 2;
+  }
+}

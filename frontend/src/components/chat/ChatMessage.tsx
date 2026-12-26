@@ -3,15 +3,65 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Copy, Check, Activity } from "lucide-react";
-import { useState } from "react";
-import AnalyticsDashboard from "@/components/analytics/AnalyticsDashboard";
+import { Copy, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { getSource } from "@/services/api";
 
 import type {
   ChatMessage as ChatMessageType,
 } from "@/types/chat";
 
 import type { ChunkCitation } from "@/types/source";
+
+const titles = new Map<string, string>();
+
+function HistoricalTitle({ id }: { id: string }) {
+  const anchor = useRef<HTMLSpanElement>(null);
+  const [title, setTitle] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    async function load() {
+      try {
+        let name = titles.get(id);
+        if (!name) {
+          const data = await getSource(id, signal);
+          if (signal.aborted) return;
+          name = data.metadata.title?.trim();
+          if (name) {
+            if (titles.size >= 200) titles.clear();
+            titles.set(id, name);
+          }
+        }
+        if (name && !signal.aborted) setTitle(name);
+      } catch {
+        // Keep the citation usable even if its title is unavailable.
+      }
+    }
+
+    const node = anchor.current;
+    let observer: IntersectionObserver | undefined;
+    if (node && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(entries => {
+        if (!signal.aborted && entries.some(entry => entry.isIntersecting)) {
+          observer?.disconnect();
+          void load();
+        }
+      });
+      observer.observe(node);
+    } else {
+      void load();
+    }
+    return () => {
+      observer?.disconnect();
+      controller.abort();
+    };
+  }, [id]);
+
+  return <span ref={anchor}>{title || "Source ESCO"}</span>;
+}
 
 interface ChatMessageProps {
   message: ChatMessageType;
@@ -102,7 +152,7 @@ export default function ChatMessage({
         !!message.historicalSourceIds?.length && (
           <div className="message-sources">
             <span className="tiny">
-              Sources documentaires historiques
+              Sources documentaires
             </span>
 
             <div>
@@ -113,7 +163,7 @@ export default function ChatMessage({
                   key={id}
                   onClick={() => onHistoricalSourceClick(id)}
                 >
-                  [{index + 1}] Source ESCO
+                  [{index + 1}]{" "}<HistoricalTitle id={id} />
                 </button>
               ))}
             </div>
@@ -149,38 +199,6 @@ export default function ChatMessage({
               {copied ? <Check size={16} /> : <Copy size={16} />}
             </button>
 
-            {message.metrics && (
-              <AnalyticsDashboard
-                metrics={message.metrics}
-                browserTtft={message.browserTtft ?? null}
-              />
-            )}
-
-            {message.historicalMetrics && (
-              <details className="historical-metrics compact-analytics">
-                <summary>
-                  <Activity size={16} />
-                  Performance
-                </summary>
-
-                <div className="historical-metrics-body">
-                  <span className="cite">
-                    Latence : {message.historicalMetrics.latency_ms} ms
-                  </span>
-
-                  <span className="cite">
-                    TTFT : {message.historicalMetrics.ttft_ms === null
-                      ? "N/D"
-                      : `${message.historicalMetrics.ttft_ms} ms`}
-                  </span>
-
-                  <p className="tiny">
-                    Autres métriques historiques non disponibles.
-                  </p>
-                </div>
-              </details>
-            )}
-
             {copyError && (
               <span className="tiny" role="alert">
                 Copie indisponible.
@@ -192,6 +210,4 @@ export default function ChatMessage({
     </article>
   );
 }
-
-
 

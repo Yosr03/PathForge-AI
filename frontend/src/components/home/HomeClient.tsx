@@ -1,11 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useStudentProfile } from "@/hooks/useStudentProfile";
+
+import { useRouter } from "next/navigation";
 
 export default function Home() {
   const router = useRouter();
   const { profile } = useStudentProfile();
+  const greetingName = profile.firstName.trim();
 
   const steps = [
     {
@@ -111,7 +113,7 @@ export default function Home() {
         VOTRE ESPACE PERSONNEL
       </p>
 
-      <h2>Votre prochain chapitre, {profile.name}.</h2>
+      <h2>Bonjour{greetingName ? " " + greetingName : ""} !</h2>
 
       <div className="journey">
         {journey.map(([number, title, description, path]) => (

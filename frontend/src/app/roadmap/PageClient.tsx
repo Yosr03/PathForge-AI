@@ -5,6 +5,7 @@ import { useScopedStorage } from "@/components/auth/StorageProvider";
 import { useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import type { SkillGapResponse } from "@/types/skillGap";
+import { useStudentProfile } from "@/hooks/useStudentProfile";
 import careers from "@/data/careers.json";
 
 function subscribe(callback: () => void) {
@@ -24,6 +25,7 @@ export default function RoadmapPage() {
   const router = useRouter();
   const storage = useScopedStorage();
 
+  const { profile } = useStudentProfile();
   const snapshot = useSyncExternalStore(
     subscribe,
     () => JSON.stringify({
@@ -42,109 +44,85 @@ export default function RoadmapPage() {
   );
 
   let result: SkillGapResponse | null = null;
+  let profileSkillsKey = "";
 
   try {
     const parsed = saved.gap ? JSON.parse(saved.gap) : null;
 
     if (parsed && parsed.occupation_uri === career?.uri) {
       result = parsed;
+      profileSkillsKey = parsed.profileSkillsKey ?? "";
     }
   } catch {
     result = null;
   }
 
-  const essential = result?.essential.not_declared ?? [];
-  const optional = result?.optional.not_declared ?? [];
+  const skills = Array.from(new Set(profile.skills.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean)));
+  if (!career || !result || profileSkillsKey !== JSON.stringify(skills)) {
+    return (
+      <>
+        <h2>Votre parcours professionnel</h2>
+        <div className="panel">
+          <p>{career ? "Actualisez votre analyse pour construire un parcours adapté à votre profil." : "Choisissez un métier pour commencer."}</p>
+          <button className="cta" onClick={() => router.push(career ? "/skills" : "/careers")}>
+            {career ? "Actualiser mon analyse" : "Choisir un métier"}
+          </button>
+        </div>
+      </>
+    );
+  }
 
-  const chapters = [
-    {
-      number: "01",
-      title: "Consolider les bases",
-      description: "Fondamentaux techniques",
-      skills: essential.slice(0, 4),
-    },
-    {
-      number: "02",
-      title: "Se spécialiser",
-      description: "Compétences métier",
-      skills: [...essential.slice(4), ...optional],
-    },
-    {
-      number: "03",
-      title: "Créer",
-      description: career
-        ? `Réaliser un projet en lien avec le métier ${career.title}.`
-        : "Projet et mise en pratique",
-      skills: [],
-    },
-    {
-      number: "04",
-      title: "Se lancer",
-      description: "Portfolio et préparation professionnelle",
-      skills: [],
-    },
-  ];
+  const essential = result.essential.not_declared;
+  const optional = result.optional.not_declared;
+  const title = career.title.charAt(0).toUpperCase() + career.title.slice(1);
+
+  function list(items: string[]) {
+    const badges = (values: string[]) => values.map((item,i) =>
+      <span className="pill" key={i} style={{whiteSpace:"normal"}}>{item}</span>);
+    return (
+      <>
+        {badges(items.slice(0,5))}
+        {items.length > 5 && <details style={{marginTop:10}}>
+          <summary style={{cursor:"pointer",color:"var(--a)"}}>Voir les {items.length-5} autres</summary>
+          {badges(items.slice(5))}
+        </details>}
+      </>
+    );
+  }
 
   return (
     <>
-      <div className="eyebrow">PLAN DE DÉVELOPPEMENT</div>
-
       <h2>Votre parcours professionnel</h2>
-
-      <p>Destination : {career?.title ?? "À définir"}</p>
-
-      {!result && (
-        <p>
-          <button
-            style={{ color: "var(--a)", fontWeight: 700 }}
-            onClick={() => router.push("/skills")}
-          >
-            Analyser mes compétences pour personnaliser mon parcours
-          </button>
-        </p>
-      )}
-
+      <p>Métier ciblé · <strong>{title}</strong>{" · "}
+        <button style={{color:"var(--a)",fontWeight:700}} onClick={() => router.push("/skills")}>Revoir mon analyse</button>
+      </p>
       <div className="panel">
-        {chapters.map(chapter => (
-          <div className="timeline" key={chapter.number}>
-            <span className="pill">
-              CHAPITRE {chapter.number}
-            </span>
-
-            <h3>{chapter.title}</h3>
-
-            <p>{chapter.description}</p>
-
-            {chapter.skills.length > 0 && (
-              <div style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 6,
-                marginTop: 10
-              }}>
-                {chapter.skills.map((skill, index) => (
-                  <span
-                    className="pill"
-                    key={`${skill}-${index}`}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+        <div className="timeline">
+          <span className="pill">01 · L’essentiel</span>
+          <h3>Faire le point sur les compétences du métier</h3>
+          <p>{essential.length ? "Repérez celles que vous maîtrisez déjà, puis choisissez une compétence à travailler." : "Aucune compétence essentielle supplémentaire à vérifier."}</p>
+          {list(essential)}
+        </div>
+        <div className="timeline">
+          <span className="pill">02 · Spécialisation</span>
+          <h3>Explorer les compétences complémentaires</h3>
+          <p>{optional.length ? "Sélectionnez une piste en fonction de vos intérêts et de votre projet." : "Aucune compétence complémentaire supplémentaire à explorer."}</p>
+          {list(optional)}
+        </div>
+        <div className="timeline">
+          <span className="pill">03 · Pratique</span>
+          <h3>Réaliser un projet</h3>
+          <p>Choisissez une mission représentative du métier de {title}. Définissez le résultat attendu et une façon de le mesurer.</p>
+        </div>
+        <div className="timeline">
+          <span className="pill">04 · Portfolio</span>
+          <h3>Présenter votre travail</h3>
+          <p>Rassemblez une démonstration, une explication de vos choix et un résultat mesurable pour votre prochain entretien.</p>
+        </div>
       </div>
-
-      <button
-        className="cta"
-        onClick={() => router.push("/assistant")}
-      >
-        Affiner avec l&apos;assistant
+      <button type="button" className="cta" onClick={() => router.push("/assistant")}>
+        Affiner avec l’assistant
       </button>
-
-      
     </>
   );
 }
-
