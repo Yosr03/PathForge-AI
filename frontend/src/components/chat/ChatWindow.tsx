@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { useAuth } from "@/components/auth/AuthProvider";
+
 import { useEffect, useRef, useState } from "react";
 
 
@@ -26,6 +28,9 @@ const suggestions = [
 
 export default function ChatWindow() {
   const { profile } = useStudentProfile();
+  const { user } = useAuth();
+  const greetingName = user ? profile.firstName?.trim() : "";
+
 
   const {
     activeSessionId,
@@ -213,8 +218,10 @@ export default function ChatWindow() {
               </p>
             ) : messages.length === 0 ? (
               <div className="empty">
+
+
                 <h2>
-                  Que voulez-vous devenir, {profile.name} ?
+                  Que voulez-vous devenir{greetingName ? ", " + greetingName : ""} ?
                 </h2>
 
                 <p>

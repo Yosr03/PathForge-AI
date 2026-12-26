@@ -28,6 +28,8 @@ export function useStudentProfile() {
 
   const initialProfile: StudentProfile = {
     ...DEFAULT_PROFILE,
+    firstName: user?.first_name ?? "",
+    lastName: user?.last_name ?? "",
     name: user
       ? `${user.first_name} ${user.last_name}`
       : "Invité",
@@ -48,6 +50,8 @@ export function useStudentProfile() {
       ...initialProfile,
       ...JSON.parse(snapshot),
     };
+    profile.name = [profile.lastName, profile.firstName]
+      .filter(Boolean).join(" ") || profile.name;
   } catch {
     profile = initialProfile;
   }
@@ -55,7 +59,13 @@ export function useStudentProfile() {
   function saveProfile(updated: StudentProfile) {
     storage.setItem(
       STORAGE_KEY,
-      JSON.stringify(updated)
+      JSON.stringify({
+        ...updated,
+        firstName: updated.firstName.trim(),
+        lastName: updated.lastName.trim(),
+        name: [updated.lastName.trim(), updated.firstName.trim()]
+          .filter(Boolean).join(" "),
+      })
     );
 
     storage.removeItem("pathforge.skill-gap");

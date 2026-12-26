@@ -5,7 +5,8 @@ import { useStudentProfile } from "@/hooks/useStudentProfile";
 import type { StudentProfile } from "@/types/profile";
 
 const fields: [keyof StudentProfile, string, number][] = [
-  ["name", "Nom et prénom", 1],
+  ["lastName", "Nom", 1],
+  ["firstName", "Prénom", 1],
   ["field", "Formation", 1],
   ["skills", "Compétences", 2],
   ["projects", "Projets et stages", 2],
@@ -25,7 +26,7 @@ export default function ProfilePage() {
       <h2>Votre profil professionnel</h2>
 
       <form
-        className="panel"
+        className="panel student-profile-form"
         onSubmit={(event) => {
           event.preventDefault();
           saveProfile(values);
@@ -40,7 +41,7 @@ export default function ProfilePage() {
               id={`p_${key}`}
               rows={rows}
               value={values[key]}
-              required={key === "name" || key === "field"}
+              required={key === "firstName" || key === "lastName" || key === "field"}
               onChange={(event) => {
                 setDraft(previous => ({
                   ...previous,

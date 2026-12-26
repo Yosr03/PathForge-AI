@@ -2,7 +2,7 @@
 
 import { useScopedStorage } from "@/components/auth/StorageProvider";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import careers from "@/data/careers.json";
 
@@ -33,11 +33,29 @@ const featured = [
   },
 ];
 
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("pathforge-storage-updated", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("pathforge-storage-updated", callback);
+  };
+}
+
+function getServerSnapshot() {
+  return "";
+}
+
 export default function CareersPage() {
   const router = useRouter();
   const storage = useScopedStorage();
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
+
+  const selected = useSyncExternalStore(
+    subscribe, () => storage.getItem("pathforge.target-career") ?? "", getServerSnapshot
+  );
+  const target = careers.find(c => c.uri === selected || c.title.toLowerCase() === selected.toLowerCase());
 
   function selectCareer(uri: string) {
     storage.setItem("pathforge.target-career", uri);
@@ -57,7 +75,9 @@ export default function CareersPage() {
     <>
       <div className="eyebrow">EXPLORATION DES MÉTIERS</div>
 
-      <h2>Explorez les métiers</h2>
+      <h2>Métiers à découvrir</h2>
+      <p>Explorez quatre métiers de la data et de l’intelligence artificielle ou recherchez un autre métier dans le catalogue ESCO.</p>
+      {target && <p>Métier ciblé · <strong>{target.title}</strong></p>}
 
       <div className="grid">
         {featured.map(card => {
@@ -71,6 +91,8 @@ export default function CareersPage() {
             <button
               key={card.title}
               className="tile"
+              aria-current={career && target?.uri === career.uri ? "true" : undefined}
+              style={career && target?.uri === career.uri ? {outline: "2px solid var(--a)"} : undefined}
               onClick={() => {
                 if (career) {
                   selectCareer(career.uri);
@@ -78,11 +100,7 @@ export default function CareersPage() {
                   setNotice(
                     `Aucune correspondance ESCO exacte pour ${card.title}. Choisissez un métier dans le catalogue.`
                   );
-                  setQuery(
-                    card.title === "AI Engineer"
-                      ? "artificial intelligence"
-                      : "business intelligence"
-                  );
+                  setQuery(card.names[0]);
                 }
               }}
             >
@@ -100,18 +118,18 @@ export default function CareersPage() {
 
               <h3>{card.title}</h3>
               <p>{card.description}</p>
-              Découvrir
+              {career ? (target?.uri === career.uri ? "Métier ciblé · Revoir mon analyse" : "Analyser mes compétences") : "Rechercher dans le catalogue"}
             </button>
           );
         })}
       </div>
 
       <div className="panel">
-        <h3>Explorer d&apos;autres métiers</h3>
+        <h3>Explorer le catalogue ESCO</h3>
 
         <input
           aria-label="Rechercher un métier"
-          placeholder="Rechercher dans le catalogue ESCO..."
+          placeholder="Rechercher un métier…"
           value={query}
           onChange={event => {
             setQuery(event.target.value);
