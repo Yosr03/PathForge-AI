@@ -2,7 +2,7 @@
 
 <!-- FINAL_VALIDATION_START -->
 
-## Validation finale du projet — 27 décembre 2026
+## Validation finale du projet
 
 ### Périmètre opérationnel
 
