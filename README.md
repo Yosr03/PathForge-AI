@@ -2,8 +2,6 @@
 
 <!-- FINAL_VALIDATION_START -->
 
-## Validation finale du projet
-
 ### Périmètre opérationnel
 
 PathForge AI accompagne les étudiants dans leur orientation
