@@ -1,0 +1,13 @@
+{
+  "configuration": "explicit_required_plugins",
+  "baseline_total_seconds": 8.0595,
+  "candidate_total_seconds": 6.4708,
+  "pytest_reported_seconds": 5.09,
+  "passed": 331,
+  "expected_tests": 331,
+  "return_code": 0,
+  "coverage_enabled": false,
+  "improvement_percent": 19.71,
+  "all_tests_preserved": true,
+  "target_reached": false
+}

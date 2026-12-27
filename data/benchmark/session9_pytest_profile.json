@@ -1,0 +1,146 @@
+{
+  "coverage_enabled": false,
+  "collected": 331,
+  "passed": 331,
+  "failed": 0,
+  "skipped": 0,
+  "pytest_import_seconds": 0.5975,
+  "startup_seconds": 1.7968,
+  "collection_seconds": 2.1204,
+  "execution_seconds": 3.4018,
+  "phase_totals_seconds": {
+    "setup": 1.5715,
+    "call": 1.1513,
+    "teardown": 0.2937
+  },
+  "total_seconds": 8.0595,
+  "target_seconds": 3,
+  "target_reached": false,
+  "slowest_operations": [
+    {
+      "test": "tests/test_rag_async_service.py::test_concurrent_searches",
+      "phase": "call",
+      "seconds": 0.156303
+    },
+    {
+      "test": "tests/test_vector_similarity.py::test_opposite_vectors",
+      "phase": "setup",
+      "seconds": 0.09274
+    },
+    {
+      "test": "tests/test_async_chunk_service.py::test_top_k_and_filters_forwarded",
+      "phase": "setup",
+      "seconds": 0.066339
+    },
+    {
+      "test": "tests/test_main.py::test_openapi_schema",
+      "phase": "call",
+      "seconds": 0.065883
+    },
+    {
+      "test": "tests/test_async_chunk_service.py::test_cancelled_chunk_search_no_overlap",
+      "phase": "call",
+      "seconds": 0.065467
+    },
+    {
+      "test": "tests/test_rag_async_service.py::test_cancelled_search_no_overlap",
+      "phase": "call",
+      "seconds": 0.063056
+    },
+    {
+      "test": "tests/test_async_chunk_service.py::test_close_waits_for_cancelled_chunk_search",
+      "phase": "call",
+      "seconds": 0.062043
+    },
+    {
+      "test": "tests/test_llm_dependencies.py::test_both_dependencies_injected",
+      "phase": "call",
+      "seconds": 0.02518
+    },
+    {
+      "test": "tests/test_auth_security_final.py::test_register_login_logout",
+      "phase": "call",
+      "seconds": 0.025045
+    },
+    {
+      "test": "tests/test_llm_dependencies.py::test_shared_llm_instance",
+      "phase": "call",
+      "seconds": 0.02141
+    },
+    {
+      "test": "tests/test_dependencies.py::test_shared_rag_instance",
+      "phase": "call",
+      "seconds": 0.01977
+    },
+    {
+      "test": "tests/test_llm_dependencies.py::test_unavailable_llm",
+      "phase": "call",
+      "seconds": 0.019522
+    },
+    {
+      "test": "tests/test_dependencies.py::test_dependency_injection",
+      "phase": "call",
+      "seconds": 0.018677
+    },
+    {
+      "test": "tests/test_dependencies.py::test_missing_rag_service",
+      "phase": "call",
+      "seconds": 0.018666
+    },
+    {
+      "test": "tests/test_dependencies.py::test_unavailable_rag_service",
+      "phase": "call",
+      "seconds": 0.018447
+    },
+    {
+      "test": "tests/test_llm_dependencies.py::test_missing_llm",
+      "phase": "call",
+      "seconds": 0.017982
+    },
+    {
+      "test": "tests/test_async_chunk_service.py::test_chunk_search_nonblocking",
+      "phase": "call",
+      "seconds": 0.017552
+    },
+    {
+      "test": "tests/test_rag_async_service.py::test_event_loop_not_blocked",
+      "phase": "call",
+      "seconds": 0.016688
+    },
+    {
+      "test": "tests/test_rag_async_service.py::test_invalid_query[   ]",
+      "phase": "setup",
+      "seconds": 0.016473
+    },
+    {
+      "test": "tests/test_chunk_filters.py::test_dense_filters",
+      "phase": "setup",
+      "seconds": 0.016168
+    },
+    {
+      "test": "tests/test_qdrant_async_loader.py::test_async_scroll_nonblocking",
+      "phase": "call",
+      "seconds": 0.01575
+    },
+    {
+      "test": "tests/test_qdrant_async_search.py::test_search_nonblocking",
+      "phase": "call",
+      "seconds": 0.014802
+    },
+    {
+      "test": "tests/test_rag_async_service.py::test_event_loop_not_blocked",
+      "phase": "setup",
+      "seconds": 0.014742
+    },
+    {
+      "test": "tests/test_async_chunk_service.py::test_close_waits_for_cancelled_chunk_search",
+      "phase": "setup",
+      "seconds": 0.014595
+    },
+    {
+      "test": "tests/test_main.py::test_root_endpoint",
+      "phase": "call",
+      "seconds": 0.013336
+    }
+  ]
+}

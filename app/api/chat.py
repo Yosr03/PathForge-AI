@@ -215,6 +215,14 @@ async def event_generator(
             prompt_eval_count=generation.get("prompt_eval_count"),
             eval_count=generation.get("eval_count"),
             done_reason=generation.get("done_reason"),
+            **(
+                {
+                    "llm_provider": "groq",
+                    "groq_timings_ms": generation.get("groq_timings_ms"),
+                }
+                if generation.get("provider") == "groq"
+                else {}
+            ),
         )
 
     except asyncio.CancelledError:

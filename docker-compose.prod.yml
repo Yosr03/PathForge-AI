@@ -86,6 +86,9 @@ services:
       POSTGRES_PORT: "5432"
       QDRANT_URL: http://qdrant:6333
       OLLAMA_BASE_URL: http://ollama:11434
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
       ESCO_DATA_FILE: /app/data/processed/esco_documents_clean.json
       HF_HUB_CACHE: /home/pathforge/.cache/huggingface/hub
       HF_HUB_OFFLINE: "1"
