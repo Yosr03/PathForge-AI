@@ -1,13 +1,20 @@
 import asyncio
 import json
 import logging
+import os
 import re
 import time
 from collections.abc import AsyncGenerator
+from contextlib import aclosing
 from typing import Any
 
 import httpx
 
+from app.services.groq_service import (
+    GROQ_DEFAULT_MODEL,
+    GROQ_MODELS,
+    GroqLLMClient,
+)
 from app.services.llm_service import (
     MODEL_NAME,
     OLLAMA_URL,
@@ -24,10 +31,36 @@ def duration_ms(value: Any) -> float | None:
 
 
 class AsyncLLMService:
-    """Asynchronous Ollama client with real streaming."""
+    """Asynchronous local or external LLM client."""
 
-    def __init__(self, *, transport: httpx.AsyncBaseTransport | None = None):
+    def __init__(
+        self,
+        *,
+        transport: httpx.AsyncBaseTransport | None = None,
+        provider: str | None = None,
+        api_key: str | None = None,
+    ):
+        self.provider = (
+            (provider or os.getenv("LLM_PROVIDER", "ollama")).strip().lower()
+        )
+
+        if self.provider not in {"ollama", "groq"}:
+            raise ValueError("Unsupported LLM provider.")
+
+        key = (
+            api_key if api_key is not None else os.getenv("GROQ_API_KEY", "")
+        ).strip()
+
         self.model_name = MODEL_NAME
+
+        if self.provider == "groq":
+            if not key:
+                raise ValueError("Groq provider requires an API key.")
+
+            self.model_name = os.getenv("GROQ_MODEL", GROQ_DEFAULT_MODEL).strip()
+
+            if self.model_name not in GROQ_MODELS:
+                raise ValueError("Unsupported Groq model.")
         self.prompt_builder = LLMService()
 
         self._client = httpx.AsyncClient(
@@ -38,12 +71,27 @@ class AsyncLLMService:
             ),
         )
 
+        self._groq = (
+            GroqLLMClient(self._client, key, self.model_name)
+            if self.provider == "groq"
+            else None
+        )
+
         self._closed = False
         self._close_task: asyncio.Task | None = None
 
     @property
     def ready(self) -> bool:
         return not self._closed
+
+    async def check_provider(self) -> bool:
+        if not self.ready:
+            return False
+
+        if self._groq is None:
+            return True
+
+        return await self._groq.available()
 
     def build_payload(
         self,
@@ -83,6 +131,14 @@ class AsyncLLMService:
             "Do not answer, summarize or add information. "
             "Return only the complete English translation.\n\n" + query
         )
+
+        if self._groq is not None:
+            translated = await self._groq.translate(instruction)
+
+            if translated and translated != query.strip():
+                return translated
+
+            return None
 
         payload = {
             "model": self.model_name,
@@ -144,6 +200,12 @@ class AsyncLLMService:
             documents,
             stream=True,
         )
+
+        if self._groq is not None:
+            async with aclosing(self._groq.stream(payload["prompt"])) as events:
+                async for item in events:
+                    yield item
+            return
 
         start = time.perf_counter()
         first_token_ms = None

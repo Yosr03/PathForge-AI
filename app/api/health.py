@@ -94,6 +94,11 @@ async def health(request: Request, response: Response):
         ),
     }
 
+    llm_service = getattr(request.app.state, "llm_service", None)
+
+    if llm_service is not None and getattr(llm_service, "provider", "ollama") == "groq":
+        services["groq"] = await safe_check(llm_service.check_provider)
+
     healthy = all(services.values())
 
     if not healthy:

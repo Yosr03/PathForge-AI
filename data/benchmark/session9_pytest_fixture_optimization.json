@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "seconds": 6.3915,
+    "passed": 331,
+    "valid": true
+  },
+  "candidate": {
+    "seconds": 6.18,
+    "passed": 331,
+    "valid": true
+  },
+  "improvement_percent": 3.31,
+  "lightweight_fixture_retained": true,
+  "langsmith_disabled": true,
+  "target_seconds": 3,
+  "target_reached": false
+}

@@ -1,0 +1,479 @@
+{
+  "configuration": "parent_document_grounded_generation",
+  "model": "openai/gpt-oss-20b",
+  "production_modified": false,
+  "corpus_modified": false,
+  "complete": true,
+  "results": [
+    {
+      "answer": "Le métier le plus adapté est **analyste de données**.  \nCette fonction requiert l’importation, le nettoyage, la transformation et l’interprétation de données pour atteindre des objectifs métier, ainsi que la création de rapports visuels tels que tableaux de bord [1].  \nVotre maîtrise de Python, SQL, Power BI et votre expérience en analyse des ventes et en conception de tableaux de bord correspondent exactement aux compétences essentielles de ce poste.",
+      "ttft_seconds": 0.667,
+      "generation_seconds": 0.8165,
+      "stream_chunks": 91,
+      "stream_completed": true,
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.087309142,
+        "prompt_tokens": 1693,
+        "prompt_time": 0.095645392,
+        "completion_tokens": 106,
+        "completion_time": 0.113311422,
+        "total_tokens": 1799,
+        "total_time": 0.208956814,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6
+        }
+      },
+      "profile": "P01",
+      "expected": "data analyst",
+      "user_input": "Je maîtrise Python, SQL, Power BI et la visualisation de données. J'ai effectué un stage consacré à l'analyse des ventes et à la création de tableaux de bord. Quel métier correspond le mieux à mon profil ?",
+      "response": "Le métier le plus adapté est **analyste de données**.  \nCette fonction requiert l’importation, le nettoyage, la transformation et l’interprétation de données pour atteindre des objectifs métier, ainsi que la création de rapports visuels tels que tableaux de bord [1].  \nVotre maîtrise de Python, SQL, Power BI et votre expérience en analyse des ventes et en conception de tableaux de bord correspondent exactement aux compétences essentielles de ce poste.",
+      "retrieved_contexts": [
+        "[SOURCE 1] data analyst\nOccupation: data analyst\nDescription: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards.\nEssential skills: digital data processing, information structure, business intelligence, data mining, documentation types, visual presentation techniques, data engineering, data visualisation software, information extraction, statistics, information categorisation, business analytics, resource description framework query language, query languages, information confidentiality, unstructured data, data quality assessment, data ethics, data science, data models, normalise data, use data processing techniques, interpret current data, establish data processes, execute analytical mathematical calculations, apply statistical analysis techniques, perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data\nOptional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage, online analytical processing, cloud technologies, LINQ, Hadoop, N1QL, gather data for forensic purposes, use spreadsheets software, manage quantitative data, store digital data and systems, manage data collection systems, make data-driven decisions, deliver visual presentation of data, report analysis results, manage cloud data and storage, create data models",
+        "[SOURCE 2] business intelligence manager\nOccupation: business intelligence manager\nDescription: Business intelligence managers gain knowledge of the industry, the innovative processes therein, and contrast them with the operations of the company in order to improve them. They focus their analysis in the supply chain processes, warehouses, storage, and sales as to facilitate communication and revenue improvement.\nEssential skills: business management principles, organisational policies, business analysis, corporate social responsibility, operational research, statistics, strategic planning, statistical analysis system software, management consulting, company policies, integrate strategic foundation in daily performance, gather technical information, perform business analysis, perform data analysis, apply change management, interpret business information, manage business knowledge, identify undetected organisational needs, monitor company policy, improve business processes, advise on efficiency improvements, track key performance indicators, analyse the context of an organisation, create a work atmosphere of continuous improvement, develop revenue generation strategies, develop company strategies, ensure compliance with policies, make data-driven decisions, manage project metrics, provide improvement strategies, align efforts towards business development, liaise with managers, implement strategic planning\nOptional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on innovations in various business fields, analyse supply chain strategies, implement a management system, advise on tax policy, recommend product improvements, monitor customer behaviour, train employees, analyse production processes for improvement, make strategic business decisions, perform market research",
+        "[SOURCE 3] database integrator\nOccupation: database integrator\nDescription: Database integrators perform integration among different databases. They maintain integration and ensure interoperability.\nEssential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams, manage ICT legacy implication, balance database resources, manage data, execute integration testing, verify formal ICT specifications, implement data warehousing techniques\nOptional skills: systems development life-cycle, Informatica PowerCenter, business intelligence, IBM InfoSphere DataStage, MDX, Oracle Warehouse Builder, digital systems, Oracle Data Integrator, DB2, Microsoft Access, XQuery, Pentaho Data Integration, database, OpenEdge Database, inter-organisational middleware system, data engineering, ObjectStore, MySQL, TripleStore, SPARQL, SQL Server Integration Services, IBM InfoSphere Information Server, IBM Informix, QlikView Expressor, LDAP, PostgreSQL, Filemaker (database management systems), SQL Server, CA Datacom/DB, LINQ, systems theory, Teradata Database, Oracle Relational Database, SAS Data Management, MarkLogic, N1QL, SAP Data Services, system design, create solutions to problems, perform data mining, define data quality criteria, use scripting programming, write database documentation, execute ICT audits, define integration strategy, design application interfaces, apply ICT systems theory, perform project management, manage cloud data and storage, manage ICT semantic integration",
+        "[SOURCE 4] computer vision engineer\nOccupation: computer vision engineer\nDescription: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc.\nEssential skills: computer simulation, computer programming, machine learning, image recognition, data engineering, scientific computing, digital twin technology, statistics, integrated development environment software, digital image processing, Python (computer programming), principles of artificial intelligence, data science, normalise data, conduct literature research, utilise computer-aided software engineering tools, interpret current data, establish data processes, execute analytical mathematical calculations, apply statistical analysis techniques, perform dimensionality reduction, develop computer vision system, handle data samples, perform data cleansing, implement data quality processes, develop software prototype, use software libraries, manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications\nOptional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, define data quality criteria, conduct quantitative research, conduct qualitative research, create data models, design user interface"
+      ],
+      "sources": [
+        {
+          "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+          "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "score": 0.016129032258064516,
+          "content_snippet": "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digita",
+          "metadata": {
+            "title": "data analyst",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.54837865,
+            "rrf_score": 0.016129032258064516,
+            "rerank_score": 0.006384532433003187
+          }
+        },
+        {
+          "chunk_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "document_id": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+          "score": 0.01639344262295082,
+          "content_snippet": ", align efforts towards business development, liaise with managers, implement strategic planning Optional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on inno",
+          "metadata": {
+            "title": "business intelligence manager",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.5506905,
+            "rrf_score": 0.01639344262295082,
+            "rerank_score": 0.005862617399543524
+          }
+        },
+        {
+          "chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "score": 0.015151515151515152,
+          "content_snippet": "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams,",
+          "metadata": {
+            "title": "database integrator",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.53163946,
+            "rrf_score": 0.015151515151515152,
+            "rerank_score": 0.0035052932798862457
+          }
+        },
+        {
+          "chunk_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "score": 0.015384615384615385,
+          "content_snippet": "manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications Optional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, d",
+          "metadata": {
+            "title": "computer vision engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.5371799,
+            "rrf_score": 0.015384615384615385,
+            "rerank_score": 0.0031078706961125135
+          }
+        },
+        {
+          "chunk_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "score": 0.015873015873015872,
+          "content_snippet": ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage",
+          "metadata": {
+            "title": "data analyst",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.5477282,
+            "rrf_score": 0.015873015873015872,
+            "rerank_score": 0.0026927960570901632
+          }
+        }
+      ],
+      "parent_provenance": [
+        {
+          "rank": 1,
+          "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "title": "data analyst",
+          "origin_chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+          "full_document_characters": 1983
+        },
+        {
+          "rank": 2,
+          "document_id": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+          "title": "business intelligence manager",
+          "origin_chunk_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "full_document_characters": 2092
+        },
+        {
+          "rank": 3,
+          "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "title": "database integrator",
+          "origin_chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "full_document_characters": 1717
+        },
+        {
+          "rank": 4,
+          "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "title": "computer vision engineer",
+          "origin_chunk_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "full_document_characters": 1853
+        }
+      ],
+      "expected_ranks": [
+        1,
+        5
+      ],
+      "citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "expected_source_cited": true,
+      "cited_occupations": [
+        "data analyst"
+      ],
+      "word_count": 68,
+      "prompt": "Tu es PathForge AI, conseiller d'orientation professionnelle.\nRéponds exclusivement en français.\nLes documents fournis sont les fiches ESCO complètes des métiers retrouvés par le moteur de recherche.\nPour une question de recommandation, sélectionne le métier le plus adapté parmi ces documents.\nJustifie ton choix par des activités ou compétences explicitement mentionnées dans la fiche du métier choisi.\nNe mélange jamais les compétences de deux métiers pour justifier une seule recommandation.\nNe transforme jamais une compétence facultative en compétence essentielle.\nNe présente pas un logiciel déclaré par l'utilisateur comme une exigence ESCO non documentée.\nNe cite aucun extrait littéral en anglais. Traduis fidèlement les activités et les compétences.\nNe cite aucune certification, entreprise ou formation non documentée.\nUtilise des citations numériques [1], [2], etc., uniquement pour les documents qui soutiennent les faits.\nSi la question demande uniquement quel métier choisir, réponds en deux ou trois phrases, entre 40 et 70 mots : annonce le métier et explique sa pertinence avec les faits documentaires les plus utiles.\nNe répète pas les déclarations du profil comme s'il s'agissait de faits attestés par ESCO.\nN'ajoute pas de conseil non demandé.\nEn cas de preuve insuffisante, indique la limite.\n\nQUESTION:\nJe maîtrise Python, SQL, Power BI et la visualisation de données. J'ai effectué un stage consacré à l'analyse des ventes et à la création de tableaux de bord. Quel métier correspond le mieux à mon profil ?\n\nDOCUMENTS ESCO:\n[SOURCE 1] data analyst\nOccupation: data analyst\nDescription: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards.\nEssential skills: digital data processing, information structure, business intelligence, data mining, documentation types, visual presentation techniques, data engineering, data visualisation software, information extraction, statistics, information categorisation, business analytics, resource description framework query language, query languages, information confidentiality, unstructured data, data quality assessment, data ethics, data science, data models, normalise data, use data processing techniques, interpret current data, establish data processes, execute analytical mathematical calculations, apply statistical analysis techniques, perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data\nOptional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage, online analytical processing, cloud technologies, LINQ, Hadoop, N1QL, gather data for forensic purposes, use spreadsheets software, manage quantitative data, store digital data and systems, manage data collection systems, make data-driven decisions, deliver visual presentation of data, report analysis results, manage cloud data and storage, create data models\n\n[SOURCE 2] business intelligence manager\nOccupation: business intelligence manager\nDescription: Business intelligence managers gain knowledge of the industry, the innovative processes therein, and contrast them with the operations of the company in order to improve them. They focus their analysis in the supply chain processes, warehouses, storage, and sales as to facilitate communication and revenue improvement.\nEssential skills: business management principles, organisational policies, business analysis, corporate social responsibility, operational research, statistics, strategic planning, statistical analysis system software, management consulting, company policies, integrate strategic foundation in daily performance, gather technical information, perform business analysis, perform data analysis, apply change management, interpret business information, manage business knowledge, identify undetected organisational needs, monitor company policy, improve business processes, advise on efficiency improvements, track key performance indicators, analyse the context of an organisation, create a work atmosphere of continuous improvement, develop revenue generation strategies, develop company strategies, ensure compliance with policies, make data-driven decisions, manage project metrics, provide improvement strategies, align efforts towards business development, liaise with managers, implement strategic planning\nOptional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on innovations in various business fields, analyse supply chain strategies, implement a management system, advise on tax policy, recommend product improvements, monitor customer behaviour, train employees, analyse production processes for improvement, make strategic business decisions, perform market research\n\n[SOURCE 3] database integrator\nOccupation: database integrator\nDescription: Database integrators perform integration among different databases. They maintain integration and ensure interoperability.\nEssential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams, manage ICT legacy implication, balance database resources, manage data, execute integration testing, verify formal ICT specifications, implement data warehousing techniques\nOptional skills: systems development life-cycle, Informatica PowerCenter, business intelligence, IBM InfoSphere DataStage, MDX, Oracle Warehouse Builder, digital systems, Oracle Data Integrator, DB2, Microsoft Access, XQuery, Pentaho Data Integration, database, OpenEdge Database, inter-organisational middleware system, data engineering, ObjectStore, MySQL, TripleStore, SPARQL, SQL Server Integration Services, IBM InfoSphere Information Server, IBM Informix, QlikView Expressor, LDAP, PostgreSQL, Filemaker (database management systems), SQL Server, CA Datacom/DB, LINQ, systems theory, Teradata Database, Oracle Relational Database, SAS Data Management, MarkLogic, N1QL, SAP Data Services, system design, create solutions to problems, perform data mining, define data quality criteria, use scripting programming, write database documentation, execute ICT audits, define integration strategy, design application interfaces, apply ICT systems theory, perform project management, manage cloud data and storage, manage ICT semantic integration\n\n[SOURCE 4] computer vision engineer\nOccupation: computer vision engineer\nDescription: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc.\nEssential skills: computer simulation, computer programming, machine learning, image recognition, data engineering, scientific computing, digital twin technology, statistics, integrated development environment software, digital image processing, Python (computer programming), principles of artificial intelligence, data science, normalise data, conduct literature research, utilise computer-aided software engineering tools, interpret current data, establish data processes, execute analytical mathematical calculations, apply statistical analysis techniques, perform dimensionality reduction, develop computer vision system, handle data samples, perform data cleansing, implement data quality processes, develop software prototype, use software libraries, manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications\nOptional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, define data quality criteria, conduct quantitative research, conduct qualitative research, create data models, design user interface\n\nRÉPONSE EN FRANÇAIS:",
+      "passed": true
+    },
+    {
+      "answer": "Le métier le plus adapté est **data scientist**.  \nIl exige la maîtrise de Python, la construction de modèles prédictifs, l’application de méthodes statistiques et l’évaluation d’algorithmes de machine learning, ainsi que l’analyse de données et la communication des résultats, exactement ce que vous décrivez. [5]",
+      "ttft_seconds": 0.7123,
+      "generation_seconds": 0.8156,
+      "stream_chunks": 67,
+      "stream_completed": true,
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.192546972,
+        "prompt_tokens": 2037,
+        "prompt_time": 0.10738731,
+        "completion_tokens": 85,
+        "completion_time": 0.086324315,
+        "total_tokens": 2122,
+        "total_time": 0.193711625,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "profile": "P06",
+      "expected": "data scientist",
+      "user_input": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+      "response": "Le métier le plus adapté est **data scientist**.  \nIl exige la maîtrise de Python, la construction de modèles prédictifs, l’application de méthodes statistiques et l’évaluation d’algorithmes de machine learning, ainsi que l’analyse de données et la communication des résultats, exactement ce que vous décrivez. [5]",
+      "retrieved_contexts": [
+        "[SOURCE 1] computer vision engineer\nOccupation: computer vision engineer\nDescription: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc.\nEssential skills: computer simulation, computer programming, machine learning, image recognition, data engineering, scientific computing, digital twin technology, statistics, integrated development environment software, digital image processing, Python (computer programming), principles of artificial intelligence, data science, normalise data, conduct literature research, utilise computer-aided software engineering tools, interpret current data, establish data processes, execute analytical mathematical calculations, apply statistical analysis techniques, perform dimensionality reduction, develop computer vision system, handle data samples, perform data cleansing, implement data quality processes, develop software prototype, use software libraries, manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications\nOptional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, define data quality criteria, conduct quantitative research, conduct qualitative research, create data models, design user interface",
+        "[SOURCE 2] IoT developer\nOccupation: IoT developer\nDescription: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own.\nEssential skills: digital data processing, machine learning, hardware testing methods, algorithms, task algorithmisation, computer science, ICT software specifications, ICT system programming, mechatronics, computer technology, principles of artificial intelligence, Internet of Things, use data processing techniques, perform dimensionality reduction, analyse big data, develop ICT workflow, utilise machine learning, design information system\nOptional skills: mobile device software frameworks, ICT architectural frameworks, perform online data analysis, establish data processes",
+        "[SOURCE 3] statistical assistant\nOccupation: statistical assistant\nDescription: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys.\nEssential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific methods, conduct quantitative research, write work-related reports, write technical reports, process data\nOptional skills: algorithms, survey techniques, statistical modeling techniques, research design, data quality assessment, scientific research methodology, data science, produce statistical financial records, conduct financial surveys, use spreadsheets software, manage database, analyse big data, develop financial statistics reports, perform scientific research, conduct public surveys, perform clerical duties, carry out statistical forecasts, deliver visual presentation of data, revise questionnaires, assist scientific research, compile statistical data for insurance purposes, tabulate survey results, design questionnaires",
+        "[SOURCE 4] artificial intelligence engineer\nOccupation: artificial intelligence engineer\nDescription: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human expertise or artificial intelligence methods.\nEssential skills: digital data processing, information structure, computer simulation, systems development life-cycle, information architecture, computer programming, data mining, visual presentation techniques, algorithms, artificial neural networks, information extraction, task algorithmisation, information categorisation, business process modelling, resource description framework query language, unstructured data, Python (computer programming), principles of artificial intelligence, data science, data models, creatively use digital technologies, use data processing techniques, design process, analyse big data, develop creative ideas, create data sets, analyse business requirements, develop statistical software, deliver visual presentation of data, apply ICT systems theory, define technical requirements\nOptional skills: Haskell, Erlang, SAS language, Agile project management, Ruby (computer programming), Common Lisp, Lisp, Visual Basic, business intelligence, Java (computer programming), Prolog (computer programming), OpenEdge Advanced Business Language, JavaScript, Perl, Smalltalk (computer programming), PHP, Assembly (computer programming), C#, R, Groovy, SPARQL, operational research, computer vision, Microsoft Visual C++, TypeScript, business analytics, CoffeeScript, Objective-C, database development tools, ML (computer programming), C++, SAP R3, Swift (computer programming), ICT project management methodologies, MATLAB, LINQ, Scratch (computer programming), Process-based management, lean project management, VBScript, COBOL, Pascal (computer programming), deep learning, N1QL, Scala, manage ICT data classification, assess ICT knowledge, build predictive models, perform dimensionality reduction, manage business knowledge, apply systemic design thinking, build recommender systems, identify processes for re-engineering, design database scheme, utilise machine learning, design application interfaces, build business relationships, manage ICT semantic integration",
+        "[SOURCE 5] data scientist\nOccupation: data scientist\nDescription: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data.\nEssential skills: mathematical modelling, data mining, visual presentation techniques, data engineering, quantitative analysis, data visualisation software, statistical modeling techniques, information extraction, scientific literature, statistics, information categorisation, resource description framework query language, query languages, online analytical processing, data ethics, data science, empirical analysis, data models, draft scientific or academic papers and technical documentation, normalise data, manage research data, use data processing techniques, interpret current data, interact professionally in research and professional environments, disseminate results to the scientific community, operate open source software, establish data processes, speak different languages, execute analytical mathematical calculations, evaluate research activities, demonstrate disciplinary expertise, use databases, handle data samples, increase the impact of science on policy and society, manage findable accessible interoperable and reusable data, perform scientific research, build recommender systems, perform data cleansing, manage intellectual property rights, apply for research funding, design database scheme, implement data quality processes, collect ICT data, apply research ethics and scientific integrity principles in research activities, promote open innovation in research, publish academic research, promote the transfer of knowledge, think abstractly, mentor individuals, manage data collection systems, manage personal professional development, write scientific publications, deliver visual presentation of data, report analysis results, develop professional network with researchers and scientists, integrate gender dimension in research, perform project management, manage open publications, synthesise information, conduct research across disciplines, develop data processing applications, promote the participation of citizens in scientific and research activities, communicate with a non-scientific audience\nOptional skills: computer simulation, marketing analytics, business intelligence, MDX, social network analysis, XQuery, image recognition, scientific computing, SPARQL, research design, digital curation, business analytics, multidisciplinary research, healthcare analytics, LDAP, unstructured data, LINQ, data quality assessment, state estimation, Hadoop, computational biology, N1QL, manage ICT data classification, use spreadsheets software, perform data mining, integrate ICT data, teach in academic or vocational contexts, manage ICT data architecture, define data quality criteria, design database in the cloud, manage data, apply blended learning, make data-driven decisions, create data models"
+      ],
+      "sources": [
+        {
+          "chunk_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "score": 0.02804284323271665,
+          "content_snippet": "Occupation: computer vision engineer Description: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc. Essential skills: computer simulatio",
+          "metadata": {
+            "title": "computer vision engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.57063377,
+            "rrf_score": 0.02804284323271665,
+            "rerank_score": 0.33147040009498596
+          }
+        },
+        {
+          "chunk_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "document_id": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "score": 0.015873015873015872,
+          "content_snippet": "Occupation: IoT developer Description: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own. Essential skills: digital data processing, machine ",
+          "metadata": {
+            "title": "IoT developer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.554199881391676,
+            "rrf_score": 0.015873015873015872,
+            "rerank_score": 0.14676299691200256
+          }
+        },
+        {
+          "chunk_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "document_id": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+          "score": 0.028594771241830064,
+          "content_snippet": "Occupation: statistical assistant Description: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys. Essential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific",
+          "metadata": {
+            "title": "statistical assistant",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.58052814,
+            "rrf_score": 0.028594771241830064,
+            "rerank_score": 0.12142198532819748
+          }
+        },
+        {
+          "chunk_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "document_id": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "score": 0.0304147465437788,
+          "content_snippet": "Occupation: artificial intelligence engineer Description: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human ex",
+          "metadata": {
+            "title": "artificial intelligence engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5767046,
+            "rrf_score": 0.0304147465437788,
+            "rerank_score": 0.07229498773813248
+          }
+        },
+        {
+          "chunk_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "document_id": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+          "score": 0.028484848484848488,
+          "content_snippet": "Occupation: data scientist Description: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data. Essential skills: mathematical modelling, data m",
+          "metadata": {
+            "title": "data scientist",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5718756,
+            "rrf_score": 0.028484848484848488,
+            "rerank_score": 0.06662219762802124
+          }
+        }
+      ],
+      "parent_provenance": [
+        {
+          "rank": 1,
+          "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "title": "computer vision engineer",
+          "origin_chunk_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "full_document_characters": 1853
+        },
+        {
+          "rank": 2,
+          "document_id": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "title": "IoT developer",
+          "origin_chunk_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "full_document_characters": 1030
+        },
+        {
+          "rank": 3,
+          "document_id": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+          "title": "statistical assistant",
+          "origin_chunk_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "full_document_characters": 1237
+        },
+        {
+          "rank": 4,
+          "document_id": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "title": "artificial intelligence engineer",
+          "origin_chunk_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "full_document_characters": 2539
+        },
+        {
+          "rank": 5,
+          "document_id": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+          "title": "data scientist",
+          "origin_chunk_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "full_document_characters": 3185
+        }
+      ],
+      "expected_ranks": [
+        5
+      ],
+      "citations": [
+        5
+      ],
+      "invalid_citations": [],
+      "expected_source_cited": true,
+      "cited_occupations": [
+        "data scientist"
+      ],
+      "word_count": 45,
+      "prompt": "Tu es PathForge AI, conseiller d'orientation professionnelle.\nRéponds exclusivement en français.\nLes documents fournis sont les fiches ESCO complètes des métiers retrouvés par le moteur de recherche.\nPour une question de recommandation, sélectionne le métier le plus adapté parmi ces documents.\nJustifie ton choix par des activités ou compétences explicitement mentionnées dans la fiche du métier choisi.\nNe mélange jamais les compétences de deux métiers pour justifier une seule recommandation.\nNe transforme jamais une compétence facultative en compétence essentielle.\nNe présente pas un logiciel déclaré par l'utilisateur comme une exigence ESCO non documentée.\nNe cite aucun extrait littéral en anglais. Traduis fidèlement les activités et les compétences.\nNe cite aucune certification, entreprise ou formation non documentée.\nUtilise des citations numériques [1], [2], etc., uniquement pour les documents qui soutiennent les faits.\nSi la question demande uniquement quel métier choisir, réponds en deux ou trois phrases, entre 40 et 70 mots : annonce le métier et explique sa pertinence avec les faits documentaires les plus utiles.\nNe répète pas les déclarations du profil comme s'il s'agissait de faits attestés par ESCO.\nN'ajoute pas de conseil non demandé.\nEn cas de preuve insuffisante, indique la limite.\n\nQUESTION:\nJ'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?\n\nDOCUMENTS ESCO:\n[SOURCE 1] computer vision engineer\nOccupation: computer vision engineer\nDescription: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc.\nEssential skills: computer simulation, computer programming, machine learning, image recognition, data engineering, scientific computing, digital twin technology, statistics, integrated development environment software, digital image processing, Python (computer programming), principles of artificial intelligence, data science, normalise data, conduct literature research, utilise computer-aided software engineering tools, interpret current data, establish data processes, execute analytical mathematical calculations, apply statistical analysis techniques, perform dimensionality reduction, develop computer vision system, handle data samples, perform data cleansing, implement data quality processes, develop software prototype, use software libraries, manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications\nOptional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, define data quality criteria, conduct quantitative research, conduct qualitative research, create data models, design user interface\n\n[SOURCE 2] IoT developer\nOccupation: IoT developer\nDescription: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own.\nEssential skills: digital data processing, machine learning, hardware testing methods, algorithms, task algorithmisation, computer science, ICT software specifications, ICT system programming, mechatronics, computer technology, principles of artificial intelligence, Internet of Things, use data processing techniques, perform dimensionality reduction, analyse big data, develop ICT workflow, utilise machine learning, design information system\nOptional skills: mobile device software frameworks, ICT architectural frameworks, perform online data analysis, establish data processes\n\n[SOURCE 3] statistical assistant\nOccupation: statistical assistant\nDescription: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys.\nEssential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific methods, conduct quantitative research, write work-related reports, write technical reports, process data\nOptional skills: algorithms, survey techniques, statistical modeling techniques, research design, data quality assessment, scientific research methodology, data science, produce statistical financial records, conduct financial surveys, use spreadsheets software, manage database, analyse big data, develop financial statistics reports, perform scientific research, conduct public surveys, perform clerical duties, carry out statistical forecasts, deliver visual presentation of data, revise questionnaires, assist scientific research, compile statistical data for insurance purposes, tabulate survey results, design questionnaires\n\n[SOURCE 4] artificial intelligence engineer\nOccupation: artificial intelligence engineer\nDescription: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human expertise or artificial intelligence methods.\nEssential skills: digital data processing, information structure, computer simulation, systems development life-cycle, information architecture, computer programming, data mining, visual presentation techniques, algorithms, artificial neural networks, information extraction, task algorithmisation, information categorisation, business process modelling, resource description framework query language, unstructured data, Python (computer programming), principles of artificial intelligence, data science, data models, creatively use digital technologies, use data processing techniques, design process, analyse big data, develop creative ideas, create data sets, analyse business requirements, develop statistical software, deliver visual presentation of data, apply ICT systems theory, define technical requirements\nOptional skills: Haskell, Erlang, SAS language, Agile project management, Ruby (computer programming), Common Lisp, Lisp, Visual Basic, business intelligence, Java (computer programming), Prolog (computer programming), OpenEdge Advanced Business Language, JavaScript, Perl, Smalltalk (computer programming), PHP, Assembly (computer programming), C#, R, Groovy, SPARQL, operational research, computer vision, Microsoft Visual C++, TypeScript, business analytics, CoffeeScript, Objective-C, database development tools, ML (computer programming), C++, SAP R3, Swift (computer programming), ICT project management methodologies, MATLAB, LINQ, Scratch (computer programming), Process-based management, lean project management, VBScript, COBOL, Pascal (computer programming), deep learning, N1QL, Scala, manage ICT data classification, assess ICT knowledge, build predictive models, perform dimensionality reduction, manage business knowledge, apply systemic design thinking, build recommender systems, identify processes for re-engineering, design database scheme, utilise machine learning, design application interfaces, build business relationships, manage ICT semantic integration\n\n[SOURCE 5] data scientist\nOccupation: data scientist\nDescription: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data.\nEssential skills: mathematical modelling, data mining, visual presentation techniques, data engineering, quantitative analysis, data visualisation software, statistical modeling techniques, information extraction, scientific literature, statistics, information categorisation, resource description framework query language, query languages, online analytical processing, data ethics, data science, empirical analysis, data models, draft scientific or academic papers and technical documentation, normalise data, manage research data, use data processing techniques, interpret current data, interact professionally in research and professional environments, disseminate results to the scientific community, operate open source software, establish data processes, speak different languages, execute analytical mathematical calculations, evaluate research activities, demonstrate disciplinary expertise, use databases, handle data samples, increase the impact of science on policy and society, manage findable accessible interoperable and reusable data, perform scientific research, build recommender systems, perform data cleansing, manage intellectual property rights, apply for research funding, design database scheme, implement data quality processes, collect ICT data, apply research ethics and scientific integrity principles in research activities, promote open innovation in research, publish academic research, promote the transfer of knowledge, think abstractly, mentor individuals, manage data collection systems, manage personal professional development, write scientific publications, deliver visual presentation of data, report analysis results, develop professional network with researchers and scientists, integrate gender dimension in research, perform project management, manage open publications, synthesise information, conduct research across disciplines, develop data processing applications, promote the participation of citizens in scientific and research activities, communicate with a non-scientific audience\nOptional skills: computer simulation, marketing analytics, business intelligence, MDX, social network analysis, XQuery, image recognition, scientific computing, SPARQL, research design, digital curation, business analytics, multidisciplinary research, healthcare analytics, LDAP, unstructured data, LINQ, data quality assessment, state estimation, Hadoop, computational biology, N1QL, manage ICT data classification, use spreadsheets software, perform data mining, integrate ICT data, teach in academic or vocational contexts, manage ICT data architecture, define data quality criteria, design database in the cloud, manage data, apply blended learning, make data-driven decisions, create data models\n\nRÉPONSE EN FRANÇAIS:",
+      "passed": true
+    },
+    {
+      "answer": "Le métier le plus adapté est **« gestionnaire de risques cybersécurité »**.  \nIl identifie, analyse et évalue les risques liés aux infrastructures ICT, élabore des plans d’atténuation, met en œuvre des politiques de sécurité et rédige des rapports de risques, ce qui correspond exactement à vos activités décrites. [1]",
+      "ttft_seconds": 0.5515,
+      "generation_seconds": 0.6338,
+      "stream_chunks": 74,
+      "stream_completed": true,
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.046469423,
+        "prompt_tokens": 2194,
+        "prompt_time": 0.117566507,
+        "completion_tokens": 93,
+        "completion_time": 0.095895138,
+        "total_tokens": 2287,
+        "total_time": 0.213461645,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "profile": "P13",
+      "expected": "cybersecurity risk manager",
+      "user_input": "J'évalue les risques liés à la cybersécurité, j'identifie les vulnérabilités et j'élabore des plans d'atténuation des risques. Je travaille également sur les politiques de sécurité, la conformité et les rapports de risques. Quel métier correspond le mieux à mon profil ?",
+      "response": "Le métier le plus adapté est **« gestionnaire de risques cybersécurité »**.  \nIl identifie, analyse et évalue les risques liés aux infrastructures ICT, élabore des plans d’atténuation, met en œuvre des politiques de sécurité et rédige des rapports de risques, ce qui correspond exactement à vos activités décrites. [1]",
+      "retrieved_contexts": [
+        "[SOURCE 1] cybersecurity risk manager\nOccupation: cybersecurity risk manager\nDescription: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and controls.\nEssential skills: ICT safety, internal risk management policy, ethical hacking principles, information security strategy, ICT network security risks, ICT security standards, attack vectors, cyber attack counter-measures, security threats, risk management, security engineering, assessment of risks and threats, cyber security, ICT performance analysis methods, establish an ICT security prevention plan, manage system security, communicate with stakeholders, establish an Information Security Management System, implement ICT risk management, engage with stakeholders, ensure adherence to organisational ICT standards, advice on security risk management\nOptional skills: domain name service, systems development life-cycle, computer forensics, cloud security and compliance, ICT quality policy, decision support systems, internet governance, Outsourcing model, hybrid model, audit techniques, tools for ICT test automation, ICT security legislation, organisational resilience, service-oriented modelling, levels of software testing, cloud monitoring and reporting, web application security threats, ICT project management, ICT problem management techniques, information confidentiality, legal requirements of ICT products, Open source model, investment analysis, ICT recovery techniques, ICT system user requirements, mobile device management, ICT encryption, Internet of Things, ICT process quality models, use an application-specific interface, implement ICT security policies, define technology strategy, develop information security strategy, define security policies, use ICT ticketing system, manage disaster recovery plans, develop with cloud services, execute ICT audits, use back-up and recovery tools, remove computer virus or malware from a computer, solve ICT system problems, implement a virtual private network, implement anti-virus software, implement cloud security and compliance, implement spam protection, lead disaster recovery exercises, design for organisational complexity, implement a firewall, manage keys for data protection, identify ICT security risks",
+        "[SOURCE 2] cyber incident responder\nOccupation: cyber incident responder\nDescription: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken.\nEssential skills: ICT safety, building systems monitoring technology, ethical hacking principles, ICT network security risks, ICT security standards, operational tactics for emergency responses, attack vectors, cyber attack counter-measures, security threats, risk management, security engineering, ICT security legislation, cyber security, GDPR, incidents and accidents recording, operating systems, create incident reports, provide ICT consulting advice, communicate with stakeholders, handle cybersecurity incidents, engage with stakeholders, protect ICT devices, collect cyber defence data\nOptional skills: information security strategy, business intelligence, defence standard procedures, cloud security and compliance, embedded systems, safety engineering, internet governance, project management, cloud monitoring and reporting, web application security threats, C++, cloud technologies, ICT project management methodologies, Python (computer programming), ICT encryption, leadership principles, Process-based management, lean project management, copyright legislation, Internet of Things, ICT process quality models, manage IT security compliances, manage ICT change request process, implement ICT security policies, perform risk analysis, manage changes in ICT system, create project specifications, troubleshoot, protect personal data and privacy, develop information security strategy, provide user documentation, optimise choice of ICT solution, perform scientific research, define quality standards, ensure information security, implement ICT risk management, provide information, remove computer virus or malware from a computer, track key performance indicators, monitor system performance, consult with business clients, implement a virtual private network, implement anti-virus software, manage digital identity, ensure proper document management, implement spam protection, give live presentation, manage a team, perform project management, lead disaster recovery exercises, implement a firewall, manage keys for data protection",
+        "[SOURCE 3] security consultant\nOccupation: security consultant\nDescription: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development.\nEssential skills: consultation methods, security threats, security engineering, assessment of risks and threats, security of assets legislation, international security studies, surveillance methods, create solutions to problems, ensure compliance with legal requirements, maintain relationship with customers, advise on strengthening security, assess risks of clients' assets, use consulting techniques, ensure public safety and security, maintain customer service, identify terrorism threats, identify security threats, write security reports, advice on security risk management, liaise with security authorities, ensure law application\nOptional skills: cryptocurrency, security in industrial buildings, fire safety regulations, legal requirements related to ammunition, criminal law, security in commercial buildings, security panels, apply conflict management, undertake inspections, train security officers, maintain facility security systems, provide emergency training, handle surveillance equipment, advise on security staff selection, check official documents, provide emergency advice, build business relationships, coordinate security",
+        "[SOURCE 4] ICT resilience manager\nOccupation: ICT resilience manager\nDescription: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery.\nEssential skills: internal risk management policy, system backup best practice, security engineering, organisational resilience, cyber security, ICT recovery techniques, manage IT security compliances, manage system security, develop information security strategy, comply with legal regulations, analyse business processes, manage disaster recovery plans, implement ICT risk management, execute ICT audits, analyse the context of an organisation, lead disaster recovery exercises, perform ICT security testing, develop contingency plans for emergencies, implement ICT recovery system, identify ICT security risks\nOptional skills: ICT safety, ethical hacking principles, cloud security and compliance, ICT network security risks, core banking software, human-computer interaction, business process modelling, ICT system user requirements, ICT process quality models, manage budgets, advise on strengthening security, define security policies, respond to incidents in cloud, provide cost benefit analysis reports, perform procurement processes, coordinate technological activities, analyse business requirements, implement a management system, perform project management, build business relationships, train employees, manage keys for data protection",
+        "[SOURCE 5] chief ICT security officer\nOccupation: chief ICT security officer\nDescription: Chief ICT security officers protect company and employee information against unauthorized access. They also define the Information System security policy, manage security deployment across all Information Systems and ensure the provision of information availability.\nEssential skills: ICT safety, internal risk management policy, ethical hacking principles, information security strategy, ICT network security risks, decision support systems, ICT security standards, attack vectors, cyber attack counter-measures, audit techniques, risk management, security engineering, ICT security legislation, organisational resilience, assessment of risks and threats, cyber security, ICT project management, data protection, information confidentiality, ICT project management methodologies, ethics, ICT process quality models, manage IT security compliances, establish an ICT security prevention plan, implement ICT security policies, forecast organisational risks, ensure compliance with legal requirements, monitor developments in field of expertise, manage system security, develop information security strategy, comply with legal regulations, communicate with stakeholders, establish an Information Security Management System, manage disaster recovery plans, implement ICT risk management, educate on data confidentiality, ensure information privacy, monitor technology trends, maintain plan for continuity of operations, engage with stakeholders, ensure cross-department cooperation, ensure adherence to organisational ICT standards, lead disaster recovery exercises, utilise decision support system, advice on security risk management, implement corporate governance, identify ICT security risks\nOptional skills: computer forensics, cloud security and compliance, computer programming, software anomalies, internet governance, ICT communications protocols, World Wide Web Consortium standards, cloud monitoring and reporting, web application security threats, control objectives for information and related technology, cloud technologies, ICT recovery techniques, ICT system user requirements, ICT infrastructure, ICT encryption, Internet of Things, create solutions to problems, assess ICT knowledge, conduct impact evaluation of ICT processes on business, manage staff, protect personal data and privacy, optimise choice of ICT solution, use different communication channels, execute ICT audits, implement a virtual private network, coordinate technological activities, identify legal requirements, implement anti-virus software, manage digital identity, implement cloud security and compliance, apply operations for an ITIL-based environment, train employees, implement a firewall, manage keys for data protection"
+      ],
+      "sources": [
+        {
+          "chunk_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "document_id": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+          "score": 0.03278688524590164,
+          "content_snippet": "Occupation: cybersecurity risk manager Description: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and ",
+          "metadata": {
+            "title": "cybersecurity risk manager",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.68608075,
+            "rrf_score": 0.03278688524590164,
+            "rerank_score": 0.9964255690574646
+          }
+        },
+        {
+          "chunk_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+          "document_id": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+          "score": 0.031754032258064516,
+          "content_snippet": "Occupation: cyber incident responder Description: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken. Essential skills: ICT safety, building syste",
+          "metadata": {
+            "title": "cyber incident responder",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.622406,
+            "rrf_score": 0.031754032258064516,
+            "rerank_score": 0.9375526309013367
+          }
+        },
+        {
+          "chunk_id": "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "document_id": "http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d",
+          "score": 0.028370221327967807,
+          "content_snippet": "Occupation: security consultant Description: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development. Essent",
+          "metadata": {
+            "title": "security consultant",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.60710144,
+            "rrf_score": 0.028370221327967807,
+            "rerank_score": 0.686797559261322
+          }
+        },
+        {
+          "chunk_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+          "document_id": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+          "score": 0.031009615384615385,
+          "content_snippet": "Occupation: ICT resilience manager Description: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery. Essential skills: internal risk management policy, system backup best practice, security engineering, organisational resilience, cyber security, ICT recovery techniques, manage IT security compliances, manage system security, develop information security strategy, comply ",
+          "metadata": {
+            "title": "ICT resilience manager",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.6162496,
+            "rrf_score": 0.031009615384615385,
+            "rerank_score": 0.6337279677391052
+          }
+        },
+        {
+          "chunk_id": "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54",
+          "document_id": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+          "score": 0.014925373134328358,
+          "content_snippet": "s, establish an Information Security Management System, manage disaster recovery plans, implement ICT risk management, educate on data confidentiality, ensure information privacy, monitor technology trends, maintain plan for continuity of operations, engage with stakeholders, ensure cross-department cooperation, ensure adherence to organisational ICT standards, lead disaster recovery exercises, utilise decision support system, advice on security risk management, implement corporate governance, i",
+          "metadata": {
+            "title": "chief ICT security officer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.5825015600391906,
+            "rrf_score": 0.014925373134328358,
+            "rerank_score": 0.4088590145111084
+          }
+        }
+      ],
+      "parent_provenance": [
+        {
+          "rank": 1,
+          "document_id": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+          "title": "cybersecurity risk manager",
+          "origin_chunk_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "full_document_characters": 2589
+        },
+        {
+          "rank": 2,
+          "document_id": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+          "title": "cyber incident responder",
+          "origin_chunk_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+          "full_document_characters": 2502
+        },
+        {
+          "rank": 3,
+          "document_id": "http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d",
+          "title": "security consultant",
+          "origin_chunk_id": "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "full_document_characters": 1638
+        },
+        {
+          "rank": 4,
+          "document_id": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+          "title": "ICT resilience manager",
+          "origin_chunk_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+          "full_document_characters": 1476
+        },
+        {
+          "rank": 5,
+          "document_id": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+          "title": "chief ICT security officer",
+          "origin_chunk_id": "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54",
+          "full_document_characters": 2764
+        }
+      ],
+      "expected_ranks": [
+        1
+      ],
+      "citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "expected_source_cited": true,
+      "cited_occupations": [
+        "cybersecurity risk manager"
+      ],
+      "word_count": 49,
+      "prompt": "Tu es PathForge AI, conseiller d'orientation professionnelle.\nRéponds exclusivement en français.\nLes documents fournis sont les fiches ESCO complètes des métiers retrouvés par le moteur de recherche.\nPour une question de recommandation, sélectionne le métier le plus adapté parmi ces documents.\nJustifie ton choix par des activités ou compétences explicitement mentionnées dans la fiche du métier choisi.\nNe mélange jamais les compétences de deux métiers pour justifier une seule recommandation.\nNe transforme jamais une compétence facultative en compétence essentielle.\nNe présente pas un logiciel déclaré par l'utilisateur comme une exigence ESCO non documentée.\nNe cite aucun extrait littéral en anglais. Traduis fidèlement les activités et les compétences.\nNe cite aucune certification, entreprise ou formation non documentée.\nUtilise des citations numériques [1], [2], etc., uniquement pour les documents qui soutiennent les faits.\nSi la question demande uniquement quel métier choisir, réponds en deux ou trois phrases, entre 40 et 70 mots : annonce le métier et explique sa pertinence avec les faits documentaires les plus utiles.\nNe répète pas les déclarations du profil comme s'il s'agissait de faits attestés par ESCO.\nN'ajoute pas de conseil non demandé.\nEn cas de preuve insuffisante, indique la limite.\n\nQUESTION:\nJ'évalue les risques liés à la cybersécurité, j'identifie les vulnérabilités et j'élabore des plans d'atténuation des risques. Je travaille également sur les politiques de sécurité, la conformité et les rapports de risques. Quel métier correspond le mieux à mon profil ?\n\nDOCUMENTS ESCO:\n[SOURCE 1] cybersecurity risk manager\nOccupation: cybersecurity risk manager\nDescription: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and controls.\nEssential skills: ICT safety, internal risk management policy, ethical hacking principles, information security strategy, ICT network security risks, ICT security standards, attack vectors, cyber attack counter-measures, security threats, risk management, security engineering, assessment of risks and threats, cyber security, ICT performance analysis methods, establish an ICT security prevention plan, manage system security, communicate with stakeholders, establish an Information Security Management System, implement ICT risk management, engage with stakeholders, ensure adherence to organisational ICT standards, advice on security risk management\nOptional skills: domain name service, systems development life-cycle, computer forensics, cloud security and compliance, ICT quality policy, decision support systems, internet governance, Outsourcing model, hybrid model, audit techniques, tools for ICT test automation, ICT security legislation, organisational resilience, service-oriented modelling, levels of software testing, cloud monitoring and reporting, web application security threats, ICT project management, ICT problem management techniques, information confidentiality, legal requirements of ICT products, Open source model, investment analysis, ICT recovery techniques, ICT system user requirements, mobile device management, ICT encryption, Internet of Things, ICT process quality models, use an application-specific interface, implement ICT security policies, define technology strategy, develop information security strategy, define security policies, use ICT ticketing system, manage disaster recovery plans, develop with cloud services, execute ICT audits, use back-up and recovery tools, remove computer virus or malware from a computer, solve ICT system problems, implement a virtual private network, implement anti-virus software, implement cloud security and compliance, implement spam protection, lead disaster recovery exercises, design for organisational complexity, implement a firewall, manage keys for data protection, identify ICT security risks\n\n[SOURCE 2] cyber incident responder\nOccupation: cyber incident responder\nDescription: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken.\nEssential skills: ICT safety, building systems monitoring technology, ethical hacking principles, ICT network security risks, ICT security standards, operational tactics for emergency responses, attack vectors, cyber attack counter-measures, security threats, risk management, security engineering, ICT security legislation, cyber security, GDPR, incidents and accidents recording, operating systems, create incident reports, provide ICT consulting advice, communicate with stakeholders, handle cybersecurity incidents, engage with stakeholders, protect ICT devices, collect cyber defence data\nOptional skills: information security strategy, business intelligence, defence standard procedures, cloud security and compliance, embedded systems, safety engineering, internet governance, project management, cloud monitoring and reporting, web application security threats, C++, cloud technologies, ICT project management methodologies, Python (computer programming), ICT encryption, leadership principles, Process-based management, lean project management, copyright legislation, Internet of Things, ICT process quality models, manage IT security compliances, manage ICT change request process, implement ICT security policies, perform risk analysis, manage changes in ICT system, create project specifications, troubleshoot, protect personal data and privacy, develop information security strategy, provide user documentation, optimise choice of ICT solution, perform scientific research, define quality standards, ensure information security, implement ICT risk management, provide information, remove computer virus or malware from a computer, track key performance indicators, monitor system performance, consult with business clients, implement a virtual private network, implement anti-virus software, manage digital identity, ensure proper document management, implement spam protection, give live presentation, manage a team, perform project management, lead disaster recovery exercises, implement a firewall, manage keys for data protection\n\n[SOURCE 3] security consultant\nOccupation: security consultant\nDescription: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development.\nEssential skills: consultation methods, security threats, security engineering, assessment of risks and threats, security of assets legislation, international security studies, surveillance methods, create solutions to problems, ensure compliance with legal requirements, maintain relationship with customers, advise on strengthening security, assess risks of clients' assets, use consulting techniques, ensure public safety and security, maintain customer service, identify terrorism threats, identify security threats, write security reports, advice on security risk management, liaise with security authorities, ensure law application\nOptional skills: cryptocurrency, security in industrial buildings, fire safety regulations, legal requirements related to ammunition, criminal law, security in commercial buildings, security panels, apply conflict management, undertake inspections, train security officers, maintain facility security systems, provide emergency training, handle surveillance equipment, advise on security staff selection, check official documents, provide emergency advice, build business relationships, coordinate security\n\n[SOURCE 4] ICT resilience manager\nOccupation: ICT resilience manager\nDescription: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery.\nEssential skills: internal risk management policy, system backup best practice, security engineering, organisational resilience, cyber security, ICT recovery techniques, manage IT security compliances, manage system security, develop information security strategy, comply with legal regulations, analyse business processes, manage disaster recovery plans, implement ICT risk management, execute ICT audits, analyse the context of an organisation, lead disaster recovery exercises, perform ICT security testing, develop contingency plans for emergencies, implement ICT recovery system, identify ICT security risks\nOptional skills: ICT safety, ethical hacking principles, cloud security and compliance, ICT network security risks, core banking software, human-computer interaction, business process modelling, ICT system user requirements, ICT process quality models, manage budgets, advise on strengthening security, define security policies, respond to incidents in cloud, provide cost benefit analysis reports, perform procurement processes, coordinate technological activities, analyse business requirements, implement a management system, perform project management, build business relationships, train employees, manage keys for data protection\n\n[SOURCE 5] chief ICT security officer\nOccupation: chief ICT security officer\nDescription: Chief ICT security officers protect company and employee information against unauthorized access. They also define the Information System security policy, manage security deployment across all Information Systems and ensure the provision of information availability.\nEssential skills: ICT safety, internal risk management policy, ethical hacking principles, information security strategy, ICT network security risks, decision support systems, ICT security standards, attack vectors, cyber attack counter-measures, audit techniques, risk management, security engineering, ICT security legislation, organisational resilience, assessment of risks and threats, cyber security, ICT project management, data protection, information confidentiality, ICT project management methodologies, ethics, ICT process quality models, manage IT security compliances, establish an ICT security prevention plan, implement ICT security policies, forecast organisational risks, ensure compliance with legal requirements, monitor developments in field of expertise, manage system security, develop information security strategy, comply with legal regulations, communicate with stakeholders, establish an Information Security Management System, manage disaster recovery plans, implement ICT risk management, educate on data confidentiality, ensure information privacy, monitor technology trends, maintain plan for continuity of operations, engage with stakeholders, ensure cross-department cooperation, ensure adherence to organisational ICT standards, lead disaster recovery exercises, utilise decision support system, advice on security risk management, implement corporate governance, identify ICT security risks\nOptional skills: computer forensics, cloud security and compliance, computer programming, software anomalies, internet governance, ICT communications protocols, World Wide Web Consortium standards, cloud monitoring and reporting, web application security threats, control objectives for information and related technology, cloud technologies, ICT recovery techniques, ICT system user requirements, ICT infrastructure, ICT encryption, Internet of Things, create solutions to problems, assess ICT knowledge, conduct impact evaluation of ICT processes on business, manage staff, protect personal data and privacy, optimise choice of ICT solution, use different communication channels, execute ICT audits, implement a virtual private network, coordinate technological activities, identify legal requirements, implement anti-virus software, manage digital identity, implement cloud security and compliance, apply operations for an ITIL-based environment, train employees, implement a firewall, manage keys for data protection\n\nRÉPONSE EN FRANÇAIS:",
+      "passed": true
+    }
+  ]
+}
