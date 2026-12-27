@@ -1,0 +1,801 @@
+[
+  {
+    "configuration": "baseline_512",
+    "queries": 17,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5882352941176471,
+    "mrr_at_5": 0.7392156862745098,
+    "mean_retrieval_ms": 1633.92,
+    "under_800_ms": 0,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1786.9,
+        "titles": [
+          "data analyst",
+          "data analyst",
+          "database integrator",
+          "computer vision engineer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1700.76,
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "battery simulation engineer",
+          "military engineer",
+          "ICT system analyst"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          3
+        ],
+        "retrieval_ms": 1584.89,
+        "titles": [
+          "database designer",
+          "database administrator",
+          "database designer",
+          "data warehouse designer",
+          "data warehouse designer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1713.94,
+        "titles": [
+          "web developer",
+          "software developer",
+          "mobile application developer",
+          "ICT application developer",
+          "software tester"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1396.76,
+        "titles": [
+          "computer vision engineer",
+          "3D modeller",
+          "artificial intelligence engineer",
+          "IoT developer",
+          "motion picture film developer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1945.41,
+        "titles": [
+          "computer vision engineer",
+          "data scientist",
+          "statistical assistant",
+          "IoT developer",
+          "predictive maintenance expert"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1624.47,
+        "titles": [
+          "data engineer",
+          "database developer",
+          "database integrator",
+          "computer vision engineer",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1639.14,
+        "titles": [
+          "software analyst",
+          "ICT business analysis manager",
+          "ICT business analyst",
+          "technical communicator",
+          "enterprise architect"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1576.96,
+        "titles": [
+          "software tester",
+          "ICT test analyst",
+          "ICT system tester",
+          "ICT integration tester",
+          "ICT usability tester"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1661.13,
+        "titles": [
+          "database administrator",
+          "data centre operator",
+          "big data archive librarian",
+          "database designer",
+          "data warehouse designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1867.0,
+        "titles": [
+          "user interface developer",
+          "web developer",
+          "web designer",
+          "webmaster",
+          "web content manager"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1410.93,
+        "titles": [
+          "ICT network technician",
+          "communication infrastructure maintainer",
+          "ICT network architect",
+          "ICT network administrator",
+          "ICT network engineer"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1511.61,
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "security consultant",
+          "ICT resilience manager",
+          "chief ICT security officer"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1318.12,
+        "titles": [
+          "robotics engineering technician",
+          "automation engineering technician",
+          "robotics engineer",
+          "automation engineering technician",
+          "industrial robot controller"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1974.4,
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "embedded systems software developer",
+          "industrial mobile devices software developer",
+          "electronics engineering technician"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1621.88,
+        "titles": [
+          "computer vision engineer",
+          "IoT developer",
+          "statistical assistant",
+          "artificial intelligence engineer",
+          "data scientist"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1442.37,
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "security consultant",
+          "ICT disaster recovery analyst"
+        ]
+      }
+    ]
+  },
+  {
+    "configuration": "focused_96",
+    "queries": 17,
+    "hit_at_5": 0.8235294117647058,
+    "hit_at_1": 0.5294117647058824,
+    "mrr_at_5": 0.6215686274509804,
+    "mean_retrieval_ms": 826.28,
+    "under_800_ms": 10,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1600.84,
+        "titles": [
+          "business intelligence manager",
+          "computer science lecturer",
+          "database developer",
+          "computer vision engineer",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 872.86,
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "military engineer",
+          "battery system engineer",
+          "battery simulation engineer"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          2,
+          5
+        ],
+        "retrieval_ms": 476.91,
+        "titles": [
+          "database designer",
+          "database designer",
+          "database administrator",
+          "data warehouse designer",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [],
+        "retrieval_ms": 514.0,
+        "titles": [
+          "web developer",
+          "user interface developer",
+          "user interface designer",
+          "web designer",
+          "ICT application developer"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 492.52,
+        "titles": [
+          "computer vision engineer",
+          "microelectronics designer",
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "microelectronics materials engineer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 591.32,
+        "titles": [
+          "data scientist",
+          "statistician",
+          "predictive maintenance expert",
+          "computer vision engineer",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 780.79,
+        "titles": [
+          "data engineer",
+          "database developer",
+          "computer vision engineer",
+          "data analyst",
+          "computer vision engineer"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [],
+        "retrieval_ms": 896.43,
+        "titles": [
+          "software analyst",
+          "ICT business analysis manager",
+          "user interface designer",
+          "document management officer",
+          "technical communicator"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 627.53,
+        "titles": [
+          "digital games tester",
+          "software tester",
+          "ICT integration tester",
+          "ICT system tester",
+          "ICT test analyst"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1711.23,
+        "titles": [
+          "database administrator",
+          "cloud software developer",
+          "big data archive librarian",
+          "data centre operator",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 640.89,
+        "titles": [
+          "user interface developer",
+          "web content manager",
+          "software analyst",
+          "enterprise architect",
+          "web developer"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 555.82,
+        "titles": [
+          "ICT network technician",
+          "ICT network architect",
+          "ICT network engineer",
+          "digital forensics expert",
+          "communication infrastructure maintainer"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 572.18,
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "credit risk analyst",
+          "ICT resilience manager",
+          "security consultant"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 734.76,
+        "titles": [
+          "electromechanical engineer",
+          "robotics engineering technician",
+          "robotics engineer",
+          "automation engineer",
+          "automation engineering technician"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1174.71,
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "embedded systems software developer",
+          "cyber incident responder",
+          "microelectronics engineering technician"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [],
+        "retrieval_ms": 800.79,
+        "titles": [
+          "statistician",
+          "computer vision engineer",
+          "IoT developer",
+          "statistician",
+          "predictive maintenance expert"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1003.16,
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "credit risk analyst",
+          "security consultant"
+        ]
+      }
+    ]
+  },
+  {
+    "configuration": "focused_128",
+    "queries": 17,
+    "hit_at_5": 0.9411764705882353,
+    "hit_at_1": 0.5294117647058824,
+    "mrr_at_5": 0.6509803921568628,
+    "mean_retrieval_ms": 801.94,
+    "under_800_ms": 9,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1280.1,
+        "titles": [
+          "business intelligence manager",
+          "computer science lecturer",
+          "database developer",
+          "computer vision engineer",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 729.79,
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "military engineer",
+          "battery system engineer",
+          "battery simulation engineer"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          2,
+          5
+        ],
+        "retrieval_ms": 594.43,
+        "titles": [
+          "database designer",
+          "database designer",
+          "database administrator",
+          "data warehouse designer",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [],
+        "retrieval_ms": 820.96,
+        "titles": [
+          "web developer",
+          "user interface designer",
+          "user interface developer",
+          "web designer",
+          "ICT application developer"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 900.71,
+        "titles": [
+          "computer vision engineer",
+          "artificial intelligence engineer",
+          "microelectronics designer",
+          "3D modeller",
+          "artificial intelligence engineer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1056.29,
+        "titles": [
+          "data scientist",
+          "statistician",
+          "computer vision engineer",
+          "predictive maintenance expert",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 711.93,
+        "titles": [
+          "data engineer",
+          "database developer",
+          "computer vision engineer",
+          "computer vision engineer",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 619.8,
+        "titles": [
+          "ICT business analysis manager",
+          "software analyst",
+          "ICT business analyst",
+          "user interface designer",
+          "document management officer"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 835.96,
+        "titles": [
+          "ICT integration tester",
+          "digital games tester",
+          "software tester",
+          "ICT system tester",
+          "ICT test analyst"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 581.48,
+        "titles": [
+          "database administrator",
+          "big data archive librarian",
+          "cloud software developer",
+          "data centre operator",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          4
+        ],
+        "retrieval_ms": 594.68,
+        "titles": [
+          "user interface developer",
+          "web content manager",
+          "software analyst",
+          "web developer",
+          "enterprise architect"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          4
+        ],
+        "retrieval_ms": 646.29,
+        "titles": [
+          "ICT network technician",
+          "ICT network administrator",
+          "ICT network architect",
+          "ICT network engineer",
+          "digital forensics expert"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 953.37,
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "credit risk analyst",
+          "security consultant"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1094.38,
+        "titles": [
+          "electromechanical engineer",
+          "robotics engineer",
+          "robotics engineering technician",
+          "robotics engineering technician",
+          "automation engineer"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 717.08,
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "ICT environmental manager",
+          "embedded systems software developer",
+          "cyber incident responder"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 848.38,
+        "titles": [
+          "statistician",
+          "computer vision engineer",
+          "IoT developer",
+          "statistician",
+          "data scientist"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 647.38,
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "credit risk analyst",
+          "security consultant"
+        ]
+      }
+    ]
+  }
+]

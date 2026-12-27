@@ -18,6 +18,18 @@ RUN find /opt/venv -type d -name __pycache__ \
         -type d -name tests -prune -exec rm -rf {} + \
     && /opt/venv/bin/python -m pip check
 
+
+# Builder-only tools: never copied into the runtime image.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends binutils \
+    && rm -rf /var/lib/apt/lists/* \
+    && find /opt/venv -type f \
+       \( -name '*.so' -o -name '*.so.*' \) \
+       -exec strip --strip-unneeded {} + \
+    && /usr/local/bin/python -m pip --python /opt/venv \
+       uninstall -y pip setuptools \
+    && /usr/local/bin/python -m pip --python /opt/venv check
+
 FROM python:3.11-slim AS runtime
 
 ENV PATH="/opt/venv/bin:$PATH"
@@ -49,7 +61,7 @@ FROM runtime AS qa
 
 USER root
 
-RUN python -m pip install pytest==9.2.0 pytest-asyncio==1.5.0
+RUN /usr/local/bin/python -m pip --python /opt/venv install pip==24.0 setuptools==79.0.1 pytest==9.2.0 pytest-asyncio==1.5.0
 
 COPY --chown=10001:10001 tests/ ./tests/
 COPY pytest.ini pyproject.toml ./

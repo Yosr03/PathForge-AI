@@ -1,0 +1,50 @@
+{
+  "benchmark_type": "real_controlled_generator_comparison",
+  "question": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+  "source_ids": [
+    "723c76f5-3e98-56d5-b160-0174b9046ae7",
+    "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+    "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+    "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+    "26be0c6f-8edc-5901-acb5-265ac2e24314"
+  ],
+  "prompt_sha256": "1cf2d880d38a15468c1490d19f833964b359876b71b7921cd3abdc7490bb1c68",
+  "expected_ranks": [
+    5
+  ],
+  "baseline": {
+    "model": "gemma2:2b",
+    "preload_seconds": 41.271,
+    "ttft_seconds": 101.81865037700118,
+    "generation_seconds": 124.309,
+    "prompt_tokens": 1294,
+    "generated_tokens": 73,
+    "prompt_eval_ms": 101657.283,
+    "eval_ms": 22468.401,
+    "done_reason": "stop",
+    "answer": "Votre profil correspond le mieux à celui d'un **Data Scientist**. Vous utilisez Python pour construire des modèles prédictifs et vous analysez des données. [5]  \n \n  **Action:**  Développez vos compétences en data science en explorant des cours en ligne ou en participant à des projets de data science open source.",
+    "citations": [
+      5
+    ],
+    "invalid_citations": [],
+    "expected_source_cited": true
+  },
+  "candidate": {
+    "model": "qwen2.5:1.5b",
+    "preload_seconds": 23.17,
+    "ttft_seconds": 53.42659985299906,
+    "generation_seconds": 65.812,
+    "prompt_tokens": 1350,
+    "generated_tokens": 113,
+    "prompt_eval_ms": 53341.48,
+    "eval_ms": 12369.066,
+    "done_reason": "stop",
+    "answer": "Le métier qui correspond le mieux à votre profil est un **artificial intelligence engineer**. Vous utilisez Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. Vous analysez également des données et communiquez les résultats. L'occupation d'artificial intelligence engineer nécessite une connaissance approfondie des techniques de machine learning, de la programmation en Python et de l'analyse statistique, ce qui correspond parfaitement à vos compétences.",
+    "citations": [],
+    "invalid_citations": [],
+    "expected_source_cited": false
+  },
+  "generation_gain_percent": 47.06,
+  "candidate_citation_check": false,
+  "production_modified": false
+}

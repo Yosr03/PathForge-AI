@@ -1,0 +1,1560 @@
+[
+  {
+    "configuration": "baseline_512",
+    "queries": 17,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5882352941176471,
+    "mrr_at_5": 0.7392156862745098,
+    "mean_retrieval_ms": 1614.03,
+    "under_800_ms": 0,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1804.71,
+        "source_ids": [
+          "cad0425a-f24c-5fef-be66-c506e448f799",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        ],
+        "titles": [
+          "data analyst",
+          "data analyst",
+          "database integrator",
+          "computer vision engineer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1369.65,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "932d4ae5-455d-536e-8821-4a1193694210",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "84ddf868-c5d9-5d03-973b-a41161b969be"
+        ],
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "battery simulation engineer",
+          "military engineer",
+          "ICT system analyst"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          3
+        ],
+        "retrieval_ms": 1266.99,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "3ce64201-94e9-5919-80e8-5e4c10361328",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25"
+        ],
+        "titles": [
+          "database designer",
+          "database administrator",
+          "database designer",
+          "data warehouse designer",
+          "data warehouse designer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1497.96,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        ],
+        "titles": [
+          "web developer",
+          "software developer",
+          "mobile application developer",
+          "ICT application developer",
+          "software tester"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1546.4,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "3D modeller",
+          "artificial intelligence engineer",
+          "IoT developer",
+          "motion picture film developer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1738.57,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "8a889767-fe4c-5c35-875c-c5739c79d10a"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "data scientist",
+          "statistical assistant",
+          "IoT developer",
+          "predictive maintenance expert"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1672.65,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd"
+        ],
+        "titles": [
+          "data engineer",
+          "database developer",
+          "database integrator",
+          "computer vision engineer",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1610.54,
+        "source_ids": [
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "6100feab-1c13-5e6e-888b-fb53c7e6cf0e"
+        ],
+        "titles": [
+          "software analyst",
+          "ICT business analysis manager",
+          "ICT business analyst",
+          "technical communicator",
+          "enterprise architect"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1426.28,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        ],
+        "titles": [
+          "software tester",
+          "ICT test analyst",
+          "ICT system tester",
+          "ICT integration tester",
+          "ICT usability tester"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1603.41,
+        "source_ids": [
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25"
+        ],
+        "titles": [
+          "database administrator",
+          "data centre operator",
+          "big data archive librarian",
+          "database designer",
+          "data warehouse designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1399.85,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc"
+        ],
+        "titles": [
+          "user interface developer",
+          "web developer",
+          "web designer",
+          "webmaster",
+          "web content manager"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 2008.91,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        ],
+        "titles": [
+          "ICT network technician",
+          "communication infrastructure maintainer",
+          "ICT network architect",
+          "ICT network administrator",
+          "ICT network engineer"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1715.15,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "security consultant",
+          "ICT resilience manager",
+          "chief ICT security officer"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1584.16,
+        "source_ids": [
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "c9575433-5c2d-5439-aaf7-fd506f5b69f7"
+        ],
+        "titles": [
+          "robotics engineering technician",
+          "automation engineering technician",
+          "robotics engineer",
+          "automation engineering technician",
+          "industrial robot controller"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1651.29,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "da069146-0580-5374-847e-3e37b300e6c0"
+        ],
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "embedded systems software developer",
+          "industrial mobile devices software developer",
+          "electronics engineering technician"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1494.23,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "IoT developer",
+          "statistical assistant",
+          "artificial intelligence engineer",
+          "data scientist"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 2047.76,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "db495f92-a256-5249-ae87-af8150c147e3"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "security consultant",
+          "ICT disaster recovery analyst"
+        ]
+      }
+    ]
+  },
+  {
+    "configuration": "sorted_batch_4",
+    "queries": 17,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5882352941176471,
+    "mrr_at_5": 0.7294117647058823,
+    "mean_retrieval_ms": 1608.81,
+    "under_800_ms": 0,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1714.29,
+        "source_ids": [
+          "cad0425a-f24c-5fef-be66-c506e448f799",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        ],
+        "titles": [
+          "data analyst",
+          "data analyst",
+          "database integrator",
+          "computer vision engineer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1404.86,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "932d4ae5-455d-536e-8821-4a1193694210",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "84ddf868-c5d9-5d03-973b-a41161b969be"
+        ],
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "battery simulation engineer",
+          "military engineer",
+          "ICT system analyst"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          4
+        ],
+        "retrieval_ms": 1292.59,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "3ce64201-94e9-5919-80e8-5e4c10361328",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd"
+        ],
+        "titles": [
+          "database designer",
+          "database administrator",
+          "data warehouse designer",
+          "database designer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1668.49,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        ],
+        "titles": [
+          "web developer",
+          "software developer",
+          "mobile application developer",
+          "ICT application developer",
+          "software tester"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1278.47,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "3D modeller",
+          "artificial intelligence engineer",
+          "IoT developer",
+          "motion picture film developer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1509.58,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "statistical assistant",
+          "data scientist",
+          "IoT developer",
+          "artificial intelligence engineer"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1766.26,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "bbd2b203-a812-59dd-b0cb-e3cee8a9c1bc"
+        ],
+        "titles": [
+          "data engineer",
+          "database developer",
+          "database integrator",
+          "computer vision engineer",
+          "chief data officer"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1623.86,
+        "source_ids": [
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "6100feab-1c13-5e6e-888b-fb53c7e6cf0e"
+        ],
+        "titles": [
+          "software analyst",
+          "ICT business analysis manager",
+          "ICT business analyst",
+          "technical communicator",
+          "enterprise architect"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1843.34,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        ],
+        "titles": [
+          "software tester",
+          "ICT test analyst",
+          "ICT system tester",
+          "ICT integration tester",
+          "ICT usability tester"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1894.69,
+        "source_ids": [
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc",
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055"
+        ],
+        "titles": [
+          "database administrator",
+          "big data archive librarian",
+          "data centre operator",
+          "data warehouse designer",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1628.28,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc"
+        ],
+        "titles": [
+          "user interface developer",
+          "web developer",
+          "webmaster",
+          "web designer",
+          "web content manager"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1840.06,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        ],
+        "titles": [
+          "ICT network technician",
+          "communication infrastructure maintainer",
+          "ICT network architect",
+          "ICT network administrator",
+          "ICT network engineer"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1651.81,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "security consultant",
+          "chief ICT security officer"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1221.29,
+        "source_ids": [
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "c9575433-5c2d-5439-aaf7-fd506f5b69f7"
+        ],
+        "titles": [
+          "robotics engineering technician",
+          "automation engineering technician",
+          "robotics engineer",
+          "automation engineering technician",
+          "industrial robot controller"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 2357.58,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "da069146-0580-5374-847e-3e37b300e6c0"
+        ],
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "embedded systems software developer",
+          "industrial mobile devices software developer",
+          "electronics engineering technician"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1381.2,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "IoT developer",
+          "statistical assistant",
+          "artificial intelligence engineer",
+          "data scientist"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1273.15,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "db495f92-a256-5249-ae87-af8150c147e3"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "security consultant",
+          "ICT disaster recovery analyst"
+        ]
+      }
+    ],
+    "identical_rankings": 11,
+    "improvement_percent": 0.32
+  },
+  {
+    "configuration": "sorted_batch_8",
+    "queries": 17,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5882352941176471,
+    "mrr_at_5": 0.7392156862745098,
+    "mean_retrieval_ms": 2005.37,
+    "under_800_ms": 0,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1760.87,
+        "source_ids": [
+          "cad0425a-f24c-5fef-be66-c506e448f799",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        ],
+        "titles": [
+          "data analyst",
+          "data analyst",
+          "database integrator",
+          "computer vision engineer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1294.29,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "932d4ae5-455d-536e-8821-4a1193694210",
+          "281ea5aa-7f20-5734-a30f-20a6c54d3a2d",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a"
+        ],
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "battery simulation engineer",
+          "e-learning developer",
+          "military engineer"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          3
+        ],
+        "retrieval_ms": 1804.05,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "3ce64201-94e9-5919-80e8-5e4c10361328",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd"
+        ],
+        "titles": [
+          "database designer",
+          "database administrator",
+          "database designer",
+          "data warehouse designer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 2464.0,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        ],
+        "titles": [
+          "web developer",
+          "software developer",
+          "mobile application developer",
+          "ICT application developer",
+          "software tester"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 2083.62,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "3D modeller",
+          "artificial intelligence engineer",
+          "IoT developer",
+          "motion picture film developer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 2477.29,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "data scientist",
+          "IoT developer",
+          "statistical assistant",
+          "artificial intelligence engineer"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 2121.96,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "bbd2b203-a812-59dd-b0cb-e3cee8a9c1bc"
+        ],
+        "titles": [
+          "data engineer",
+          "database developer",
+          "database integrator",
+          "computer vision engineer",
+          "chief data officer"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1876.4,
+        "source_ids": [
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "d040298e-5973-55e7-9322-0591c193972e"
+        ],
+        "titles": [
+          "software analyst",
+          "ICT business analysis manager",
+          "ICT business analyst",
+          "technical communicator",
+          "system configurator"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 2068.34,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        ],
+        "titles": [
+          "software tester",
+          "ICT test analyst",
+          "ICT system tester",
+          "ICT integration tester",
+          "ICT usability tester"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 3006.47,
+        "source_ids": [
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055"
+        ],
+        "titles": [
+          "database administrator",
+          "data centre operator",
+          "big data archive librarian",
+          "data warehouse designer",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1633.05,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc"
+        ],
+        "titles": [
+          "user interface developer",
+          "web developer",
+          "webmaster",
+          "web designer",
+          "web content manager"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1814.26,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        ],
+        "titles": [
+          "ICT network technician",
+          "communication infrastructure maintainer",
+          "ICT network architect",
+          "ICT network administrator",
+          "ICT network engineer"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1445.57,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "security consultant",
+          "chief ICT security officer"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1647.44,
+        "source_ids": [
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "c9575433-5c2d-5439-aaf7-fd506f5b69f7"
+        ],
+        "titles": [
+          "robotics engineering technician",
+          "automation engineering technician",
+          "robotics engineer",
+          "automation engineering technician",
+          "industrial robot controller"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 2149.43,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "da069146-0580-5374-847e-3e37b300e6c0"
+        ],
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "embedded systems software developer",
+          "industrial mobile devices software developer",
+          "electronics engineering technician"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 2467.49,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "IoT developer",
+          "statistical assistant",
+          "artificial intelligence engineer",
+          "data scientist"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1976.7,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "db495f92-a256-5249-ae87-af8150c147e3"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "ICT resilience manager",
+          "security consultant",
+          "ICT disaster recovery analyst"
+        ]
+      }
+    ],
+    "identical_rankings": 9,
+    "improvement_percent": -24.25
+  },
+  {
+    "configuration": "sorted_batch_20",
+    "queries": 17,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5294117647058824,
+    "mrr_at_5": 0.7049019607843138,
+    "mean_retrieval_ms": 1776.23,
+    "under_800_ms": 0,
+    "measurements": [
+      {
+        "id": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 2264.5,
+        "source_ids": [
+          "cad0425a-f24c-5fef-be66-c506e448f799",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "afe43048-4c32-56dd-bfad-f746385b72c4"
+        ],
+        "titles": [
+          "data analyst",
+          "data analyst",
+          "database integrator",
+          "database developer",
+          "computer vision engineer"
+        ]
+      },
+      {
+        "id": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "retrieval_ms": 1807.56,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "932d4ae5-455d-536e-8821-4a1193694210",
+          "281ea5aa-7f20-5734-a30f-20a6c54d3a2d",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a"
+        ],
+        "titles": [
+          "artificial intelligence engineer",
+          "artificial intelligence engineer",
+          "battery simulation engineer",
+          "e-learning developer",
+          "military engineer"
+        ]
+      },
+      {
+        "id": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          3
+        ],
+        "retrieval_ms": 1705.81,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "3ce64201-94e9-5919-80e8-5e4c10361328",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd"
+        ],
+        "titles": [
+          "database designer",
+          "database administrator",
+          "database designer",
+          "data warehouse designer",
+          "database developer"
+        ]
+      },
+      {
+        "id": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 2074.9,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        ],
+        "titles": [
+          "web developer",
+          "software developer",
+          "ICT application developer",
+          "mobile application developer",
+          "software tester"
+        ]
+      },
+      {
+        "id": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1768.05,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "3D modeller",
+          "artificial intelligence engineer",
+          "IoT developer",
+          "motion picture film developer"
+        ]
+      },
+      {
+        "id": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1999.59,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "data scientist",
+          "statistical assistant",
+          "IoT developer",
+          "artificial intelligence engineer"
+        ]
+      },
+      {
+        "id": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1882.59,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "bbd2b203-a812-59dd-b0cb-e3cee8a9c1bc",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7"
+        ],
+        "titles": [
+          "data engineer",
+          "database developer",
+          "database integrator",
+          "chief data officer",
+          "computer vision engineer"
+        ]
+      },
+      {
+        "id": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "retrieval_ms": 1540.54,
+        "source_ids": [
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "6100feab-1c13-5e6e-888b-fb53c7e6cf0e"
+        ],
+        "titles": [
+          "software analyst",
+          "ICT business analysis manager",
+          "ICT business analyst",
+          "technical communicator",
+          "enterprise architect"
+        ]
+      },
+      {
+        "id": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1679.03,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        ],
+        "titles": [
+          "software tester",
+          "ICT test analyst",
+          "ICT system tester",
+          "ICT integration tester",
+          "ICT usability tester"
+        ]
+      },
+      {
+        "id": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 1772.43,
+        "source_ids": [
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055"
+        ],
+        "titles": [
+          "data centre operator",
+          "database administrator",
+          "big data archive librarian",
+          "data warehouse designer",
+          "database designer"
+        ]
+      },
+      {
+        "id": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "retrieval_ms": 2038.13,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc"
+        ],
+        "titles": [
+          "user interface developer",
+          "web developer",
+          "webmaster",
+          "web designer",
+          "web content manager"
+        ]
+      },
+      {
+        "id": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1412.17,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        ],
+        "titles": [
+          "ICT network technician",
+          "communication infrastructure maintainer",
+          "ICT network architect",
+          "ICT network administrator",
+          "ICT network engineer"
+        ]
+      },
+      {
+        "id": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1750.78,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "security consultant",
+          "ICT resilience manager",
+          "chief ICT security officer"
+        ]
+      },
+      {
+        "id": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          4
+        ],
+        "retrieval_ms": 1956.18,
+        "source_ids": [
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "c9575433-5c2d-5439-aaf7-fd506f5b69f7"
+        ],
+        "titles": [
+          "robotics engineering technician",
+          "automation engineering technician",
+          "automation engineering technician",
+          "robotics engineer",
+          "industrial robot controller"
+        ]
+      },
+      {
+        "id": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1562.22,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "da069146-0580-5374-847e-3e37b300e6c0"
+        ],
+        "titles": [
+          "embedded systems security engineer",
+          "ethical hacker",
+          "embedded systems software developer",
+          "industrial mobile devices software developer",
+          "electronics engineering technician"
+        ]
+      },
+      {
+        "id": "P06-translated",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "retrieval_ms": 1484.15,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314"
+        ],
+        "titles": [
+          "computer vision engineer",
+          "IoT developer",
+          "statistical assistant",
+          "artificial intelligence engineer",
+          "data scientist"
+        ]
+      },
+      {
+        "id": "P13-translated",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "retrieval_ms": 1497.34,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "db495f92-a256-5249-ae87-af8150c147e3"
+        ],
+        "titles": [
+          "cybersecurity risk manager",
+          "cyber incident responder",
+          "security consultant",
+          "ICT resilience manager",
+          "ICT disaster recovery analyst"
+        ]
+      }
+    ],
+    "identical_rankings": 7,
+    "improvement_percent": -10.05
+  }
+]

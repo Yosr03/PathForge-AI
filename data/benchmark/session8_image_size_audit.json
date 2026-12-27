@@ -1,0 +1,47 @@
+{
+  "export_tar_mb": 121.69,
+  "stored_layers_mb": 121.66,
+  "uncompressed_layers_mb": 376.39,
+  "layers": [
+    {
+      "encoding": "gzip",
+      "stored_bytes": 29842182,
+      "uncompressed_bytes": 81254400
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 1290241,
+      "uncompressed_bytes": 4119040
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 14471100,
+      "uncompressed_bytes": 44288512
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 248,
+      "uncompressed_bytes": 5120
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 240648,
+      "uncompressed_bytes": 776192
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 75783691,
+      "uncompressed_bytes": 245783040
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 93,
+      "uncompressed_bytes": 1536
+    },
+    {
+      "encoding": "gzip",
+      "stored_bytes": 29465,
+      "uncompressed_bytes": 158720
+    }
+  ]
+}
