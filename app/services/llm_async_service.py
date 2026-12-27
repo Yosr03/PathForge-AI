@@ -26,15 +26,16 @@ def duration_ms(value: Any) -> float | None:
 class AsyncLLMService:
     """Asynchronous Ollama client with real streaming."""
 
-    def __init__(self):
+    def __init__(self, *, transport: httpx.AsyncBaseTransport | None = None):
         self.model_name = MODEL_NAME
         self.prompt_builder = LLMService()
 
         self._client = httpx.AsyncClient(
+            transport=transport,
             timeout=httpx.Timeout(
                 240.0,
                 connect=10.0,
-            )
+            ),
         )
 
         self._closed = False

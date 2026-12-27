@@ -69,6 +69,51 @@ def restore():
         print("Snapshot upload status:", response.status)
 
 
+
+def ensure_hnsw():
+    info = get_collection()
+    config = info["config"]
+
+    if (
+        config["optimizer_config"]["indexing_threshold"] != 100
+        or config["hnsw_config"]["full_scan_threshold"] != 100
+    ):
+        request = Request(
+            BASE + PATH,
+            data=json.dumps({
+                "optimizers_config": {
+                    "indexing_threshold": 100
+                },
+                "hnsw_config": {
+                    "full_scan_threshold": 100
+                }
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="PATCH",
+        )
+
+        with urlopen(request, timeout=60) as response:
+            result = json.load(response)
+            if result.get("status") != "ok":
+                raise RuntimeError("HNSW configuration rejected.")
+
+    for _ in range(90):
+        info = get_collection()
+
+        if (
+            info
+            and info["status"] == "green"
+            and info.get("indexed_vectors_count") == EXPECTED_POINTS
+        ):
+            validate(info)
+            print("HNSW indexed vectors:", EXPECTED_POINTS)
+            return
+
+        time.sleep(2)
+
+    raise RuntimeError("HNSW index not ready.")
+
+
 if __name__ == "__main__":
     info = get_collection()
 
@@ -93,5 +138,7 @@ if __name__ == "__main__":
             time.sleep(2)
 
         validate(info)
+
+    ensure_hnsw()
 
     print("QDRANT PRODUCTION READY")

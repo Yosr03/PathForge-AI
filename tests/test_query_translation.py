@@ -83,7 +83,7 @@ async def test_fallback_preserves_query():
     ],
 )
 async def test_ollama_translation_response(status, body, expected):
-    service = AsyncLLMService()
+    service = AsyncLLMService(transport=httpx.MockTransport(_unexpected_request))
 
     try:
         await service._client.aclose()
@@ -100,3 +100,7 @@ async def test_ollama_translation_response(status, body, expected):
 
     finally:
         await service.close()
+
+
+def _unexpected_request(request):
+    raise AssertionError(f"Unexpected external HTTP request: {request.url}")

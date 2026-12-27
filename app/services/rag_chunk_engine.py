@@ -1,7 +1,7 @@
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from rank_bm25 import BM25Okapi
+import numpy as np
 
 from app.core.retrieval_filters import (
     build_qdrant_filter,
@@ -9,6 +9,7 @@ from app.core.retrieval_filters import (
     validate_filters,
 )
 from app.core.vector_similarity import cosine_similarity
+from app.services.fast_bm25 import FastBM25 as BM25Okapi
 from app.services.rag_engine import (
     CANDIDATES,
     COLLECTION,
@@ -217,10 +218,12 @@ class ChunkRAGEngine:
         ]
 
     def bm25_search(self, query, filters=None):
-
-        scores = self.bm25.get_scores(tokenize(query))
-
+        scores = np.asarray(self.bm25.get_scores(tokenize(query)))
         validated = validate_filters(filters)
+
+        if not validated:
+            indices = np.argsort(-scores, kind="stable")
+            return [self.ids[i] for i in indices[:CANDIDATES] if scores[i] > 0]
 
         eligible = [
             i
@@ -228,9 +231,12 @@ class ChunkRAGEngine:
             if matches_filters(self.chunks[pid], validated)
         ]
 
-        indices = sorted(eligible, key=lambda i: (-float(scores[i]), i))
+        filtered_indices = sorted(
+            eligible,
+            key=lambda i: (-float(scores[i]), i),
+        )
 
-        return [self.ids[i] for i in indices[:CANDIDATES] if scores[i] > 0]
+        return [self.ids[i] for i in filtered_indices[:CANDIDATES] if scores[i] > 0]
 
     def rrf_fusion(self, dense, sparse):
 

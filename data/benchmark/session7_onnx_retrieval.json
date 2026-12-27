@@ -1,0 +1,1006 @@
+{
+  "timestamp": "2026-12-27T15:34:55.404915+00:00",
+  "runtime": "onnxruntime",
+  "quantization": "int8",
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "BAAI/bge-reranker-base",
+  "qdrant_points": 5182,
+  "model_load_seconds": 16.05,
+  "english_golden15": {
+    "samples": 15,
+    "hit_at_5": 0.9333333333333333,
+    "hit_at_1": 0.6666666666666666,
+    "mrr_at_5": 0.7722222222222223,
+    "mean_retrieval_ms": 16584.25,
+    "mean_stage_ms": {
+      "bm25_ms": 36.13,
+      "embedding_ms": 403.18,
+      "qdrant_ms": 23.93,
+      "rrf_ms": 0.19,
+      "reranking_ms": 16149.86,
+      "cosine_completion_ms": 4.26
+    }
+  },
+  "english_comparable3": {
+    "samples": 3,
+    "hit_at_5": 1,
+    "hit_at_1": 0.6666666666666666,
+    "mrr_at_5": 0.75,
+    "mean_retrieval_ms": 15263.6,
+    "mean_stage_ms": {
+      "bm25_ms": 27.44,
+      "embedding_ms": 356.44,
+      "qdrant_ms": 27.4,
+      "rrf_ms": 0.33,
+      "reranking_ms": 14872.51,
+      "cosine_completion_ms": 2.74
+    }
+  },
+  "direct_french3": {
+    "samples": 3,
+    "hit_at_5": 0.3333333333333333,
+    "hit_at_1": 0.3333333333333333,
+    "mrr_at_5": 0.3333333333333333,
+    "mean_retrieval_ms": 16859.69,
+    "mean_stage_ms": {
+      "bm25_ms": 39.63,
+      "embedding_ms": 751.92,
+      "qdrant_ms": 19.07,
+      "rrf_ms": 0.08,
+      "reranking_ms": 16080.27,
+      "cosine_completion_ms": 5.24
+    }
+  },
+  "results": [
+    {
+      "id": "P01",
+      "language": "en",
+      "question": "I am a student skilled in Python, SQL, Power BI and data visualization. I completed an internship analyzing sales data and creating dashboards. Which occupation best matches my profile?",
+      "expected_occupation": "data analyst",
+      "expected_ranks": [
+        1,
+        5
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 12606.85,
+      "stage_ms": {
+        "bm25_ms": 20.07,
+        "embedding_ms": 303.05,
+        "qdrant_ms": 20.28,
+        "rrf_ms": 0.11,
+        "reranking_ms": 12281.91,
+        "cosine_completion_ms": 0.1
+      },
+      "top5": [
+        {
+          "title": "data analyst",
+          "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "point_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+          "rerank_score": 0.14115074276924133
+        },
+        {
+          "title": "business intelligence manager",
+          "uri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+          "point_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "rerank_score": 0.0417473167181015
+        },
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "rerank_score": 0.035435520112514496
+        },
+        {
+          "title": "warehouse manager",
+          "uri": "http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea",
+          "point_id": "afe6b732-2dbc-5d17-a4c8-aab903842586",
+          "rerank_score": 0.024556327611207962
+        },
+        {
+          "title": "data analyst",
+          "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "point_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "rerank_score": 0.01528379786759615
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "language": "en",
+      "question": "I developed machine learning models using Python, PyTorch and TensorFlow. My projects include predictive modeling and intelligent systems. Which career suits my skills?",
+      "expected_occupation": "artificial intelligence engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 14693.33,
+      "stage_ms": {
+        "bm25_ms": 56.24,
+        "embedding_ms": 582.85,
+        "qdrant_ms": 25.72,
+        "rrf_ms": 0.09,
+        "reranking_ms": 14071.48,
+        "cosine_completion_ms": 10.89
+      },
+      "top5": [
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "rerank_score": 0.523187518119812
+        },
+        {
+          "title": "mechatronics engineer",
+          "uri": "http://data.europa.eu/esco/occupation/ab360abd-32e2-4e03-967d-a10758efffa7",
+          "point_id": "6575f572-6e79-56c8-8bae-8ba82e5c4960",
+          "rerank_score": 0.1278473436832428
+        },
+        {
+          "title": "smart home engineer",
+          "uri": "http://data.europa.eu/esco/occupation/716df735-77eb-47c8-8c06-d86e46903989",
+          "point_id": "b9aa0991-3ee2-5d2d-97d7-02ca1e1532dd",
+          "rerank_score": 0.08525748550891876
+        },
+        {
+          "title": "microelectronics designer",
+          "uri": "http://data.europa.eu/esco/occupation/7b4744a8-a4e3-4104-9b74-4ec54108af7b",
+          "point_id": "8f5eea81-694f-598c-8818-31db13f90d8a",
+          "rerank_score": 0.0797874927520752
+        },
+        {
+          "title": "military engineer",
+          "uri": "http://data.europa.eu/esco/occupation/555235ce-8c45-409b-a6c9-83e69c2d2bce",
+          "point_id": "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "rerank_score": 0.07520385831594467
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "language": "en",
+      "question": "I have experience designing relational database schemas, defining data models and optimizing database structures. What occupation fits my profile?",
+      "expected_occupation": "database designer",
+      "expected_ranks": [
+        1,
+        5
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 12111.03,
+      "stage_ms": {
+        "bm25_ms": 25.34,
+        "embedding_ms": 220.76,
+        "qdrant_ms": 15.59,
+        "rrf_ms": 0.07,
+        "reranking_ms": 11872.4,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "database designer",
+          "uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "point_id": "182a03d0-dede-5991-a925-ca0be65febb1",
+          "rerank_score": 0.8999017477035522
+        },
+        {
+          "title": "database administrator",
+          "uri": "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "point_id": "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "rerank_score": 0.5147665739059448
+        },
+        {
+          "title": "data warehouse designer",
+          "uri": "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84",
+          "point_id": "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "rerank_score": 0.3722333610057831
+        },
+        {
+          "title": "data engineer",
+          "uri": "http://data.europa.eu/esco/occupation/2079755f-d809-49e6-8037-4de6180e54c0",
+          "point_id": "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "rerank_score": 0.2964929938316345
+        },
+        {
+          "title": "database designer",
+          "uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "point_id": "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "rerank_score": 0.2312946915626526
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "language": "en",
+      "question": "I build web applications using JavaScript, Python and APIs. I use Git, write tests and develop software features. Which occupation corresponds to my experience?",
+      "expected_occupation": "software developer",
+      "expected_ranks": [
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.5,
+      "retrieval_ms": 12209.25,
+      "stage_ms": {
+        "bm25_ms": 20.49,
+        "embedding_ms": 254.32,
+        "qdrant_ms": 21.86,
+        "rrf_ms": 0.1,
+        "reranking_ms": 11923.53,
+        "cosine_completion_ms": 7.12
+      },
+      "top5": [
+        {
+          "title": "ICT application developer",
+          "uri": "http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7",
+          "point_id": "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "rerank_score": 0.5451499223709106
+        },
+        {
+          "title": "software developer",
+          "uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+          "point_id": "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "rerank_score": 0.3945345878601074
+        },
+        {
+          "title": "software tester",
+          "uri": "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b",
+          "point_id": "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "rerank_score": 0.22970223426818848
+        },
+        {
+          "title": "web developer",
+          "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+          "point_id": "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "rerank_score": 0.19630448520183563
+        },
+        {
+          "title": "cloud software developer",
+          "uri": "http://data.europa.eu/esco/occupation/781a6350-e686-45b9-b075-e4c8d5a05ff7",
+          "point_id": "1920305b-d040-55c7-a3b2-de56ec7ae98f",
+          "rerank_score": 0.10584952682256699
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "language": "en",
+      "question": "I developed image classification and object detection projects using convolutional neural networks and OpenCV. Which occupation is most suitable?",
+      "expected_occupation": "computer vision engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 14023.87,
+      "stage_ms": {
+        "bm25_ms": 25.62,
+        "embedding_ms": 220.63,
+        "qdrant_ms": 13.11,
+        "rrf_ms": 0.07,
+        "reranking_ms": 13776.92,
+        "cosine_completion_ms": 10.95
+      },
+      "top5": [
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "rerank_score": 0.06579183042049408
+        },
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "rerank_score": 0.017985688522458076
+        },
+        {
+          "title": "3D modeller",
+          "uri": "http://data.europa.eu/esco/occupation/bab5fa79-7f96-4e21-87b6-1eba560b8d9a",
+          "point_id": "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "rerank_score": 0.012658165767788887
+        },
+        {
+          "title": "microelectronics materials engineer",
+          "uri": "http://data.europa.eu/esco/occupation/e6dfc67e-331e-4468-a249-347a08decbdb",
+          "point_id": "22c28749-2dfc-5af0-b774-9986c886d331",
+          "rerank_score": 0.010843225754797459
+        },
+        {
+          "title": "microelectronics designer",
+          "uri": "http://data.europa.eu/esco/occupation/7b4744a8-a4e3-4104-9b74-4ec54108af7b",
+          "point_id": "78680a1c-c927-5f11-9958-be55f69cf678",
+          "rerank_score": 0.00883417297154665
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "language": "en",
+      "question": "I use Python to build predictive models, apply statistical methods and evaluate machine learning algorithms. I also analyze datasets and communicate findings. Which occupation best matches my profile?",
+      "expected_occupation": "data scientist",
+      "expected_ranks": [
+        4
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.25,
+      "retrieval_ms": 13735.91,
+      "stage_ms": {
+        "bm25_ms": 38.0,
+        "embedding_ms": 375.16,
+        "qdrant_ms": 21.05,
+        "rrf_ms": 0.07,
+        "reranking_ms": 13327.57,
+        "cosine_completion_ms": 8.12
+      },
+      "top5": [
+        {
+          "title": "statistician",
+          "uri": "http://data.europa.eu/esco/occupation/ac8b3cd1-a127-4e6a-8208-5cfcf7111955",
+          "point_id": "d5fb0c74-1405-591c-9ecb-38cf33553146",
+          "rerank_score": 0.1640317589044571
+        },
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "rerank_score": 0.15293335914611816
+        },
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "rerank_score": 0.12450480461120605
+        },
+        {
+          "title": "data scientist",
+          "uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+          "point_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "rerank_score": 0.11563297361135483
+        },
+        {
+          "title": "statistician",
+          "uri": "http://data.europa.eu/esco/occupation/ac8b3cd1-a127-4e6a-8208-5cfcf7111955",
+          "point_id": "0b8df9c0-2c43-5005-a2ee-c919f620ea5c",
+          "rerank_score": 0.062174517661333084
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "language": "en",
+      "question": "I develop ETL pipelines, transform large datasets and automate data ingestion using Python and SQL. I have experience with distributed data processing. Which career fits my profile?",
+      "expected_occupation": "data engineer",
+      "expected_ranks": [
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.5,
+      "retrieval_ms": 16364.23,
+      "stage_ms": {
+        "bm25_ms": 32.68,
+        "embedding_ms": 489.39,
+        "qdrant_ms": 26.19,
+        "rrf_ms": 1.02,
+        "reranking_ms": 15840.18,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "rerank_score": 0.3312802016735077
+        },
+        {
+          "title": "data engineer",
+          "uri": "http://data.europa.eu/esco/occupation/2079755f-d809-49e6-8037-4de6180e54c0",
+          "point_id": "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "rerank_score": 0.11511979252099991
+        },
+        {
+          "title": "power distribution engineer",
+          "uri": "http://data.europa.eu/esco/occupation/ac37627c-a999-4779-997e-9795cc4f9a3d",
+          "point_id": "1aeba470-07ec-5e3c-a999-5b31e1933744",
+          "rerank_score": 0.07767723500728607
+        },
+        {
+          "title": "data analyst",
+          "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "point_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "rerank_score": 0.06181470677256584
+        },
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "rerank_score": 0.04777873307466507
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "language": "en",
+      "question": "I gather business requirements, communicate with stakeholders and translate business needs into technical specifications for information systems. Which occupation suits my experience?",
+      "expected_occupation": "ICT business analyst",
+      "expected_ranks": [
+        3
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.3333333333333333,
+      "retrieval_ms": 25270.18,
+      "stage_ms": {
+        "bm25_ms": 28.03,
+        "embedding_ms": 407.23,
+        "qdrant_ms": 44.04,
+        "rrf_ms": 0.08,
+        "reranking_ms": 24808.05,
+        "cosine_completion_ms": 8.88
+      },
+      "top5": [
+        {
+          "title": "software analyst",
+          "uri": "http://data.europa.eu/esco/occupation/04ba4d6c-957d-417f-bf63-5b9e015a9f86",
+          "point_id": "5ada997b-f404-5db7-a49c-f4544647b996",
+          "rerank_score": 0.6181017756462097
+        },
+        {
+          "title": "digital transformation manager",
+          "uri": "http://data.europa.eu/esco/occupation/719f101d-1866-49d3-8d5c-2256f606a8b9",
+          "point_id": "48f8954e-c2ea-5cdf-a438-8cdf3b15876f",
+          "rerank_score": 0.44465431571006775
+        },
+        {
+          "title": "ICT business analyst",
+          "uri": "http://data.europa.eu/esco/occupation/fe0fa514-b48d-4a53-9757-a283c0baacf0",
+          "point_id": "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "rerank_score": 0.3469482660293579
+        },
+        {
+          "title": "ICT business analysis manager",
+          "uri": "http://data.europa.eu/esco/occupation/4b3201cb-ffc5-4f61-9fc3-5c0f0038fa5f",
+          "point_id": "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "rerank_score": 0.25571951270103455
+        },
+        {
+          "title": "document management officer",
+          "uri": "http://data.europa.eu/esco/occupation/ef5b17a5-3ca8-4965-bd3d-61c4aca490d1",
+          "point_id": "67bc6ca6-aaca-564b-867e-55558de437c7",
+          "rerank_score": 0.12694936990737915
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "language": "en",
+      "question": "I design test cases, execute automated tests and report software defects. I use testing frameworks and verify application quality before releases. Which occupation matches my skills?",
+      "expected_occupation": "software tester",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 13661.61,
+      "stage_ms": {
+        "bm25_ms": 24.07,
+        "embedding_ms": 443.95,
+        "qdrant_ms": 33.08,
+        "rrf_ms": 0.07,
+        "reranking_ms": 13182.91,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "software tester",
+          "uri": "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b",
+          "point_id": "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "rerank_score": 0.8815938830375671
+        },
+        {
+          "title": "ICT system tester",
+          "uri": "http://data.europa.eu/esco/occupation/52d5edc9-7902-4cd3-8b06-6bd77c98d440",
+          "point_id": "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "rerank_score": 0.7869068384170532
+        },
+        {
+          "title": "software developer",
+          "uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+          "point_id": "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "rerank_score": 0.5216761231422424
+        },
+        {
+          "title": "digital games tester",
+          "uri": "http://data.europa.eu/esco/occupation/33e4f026-a823-4ffc-99e4-60d3fe597a1e",
+          "point_id": "bb9e8ef6-47a9-5a3c-82b9-cab2e5bc983e",
+          "rerank_score": 0.5148819088935852
+        },
+        {
+          "title": "ICT test analyst",
+          "uri": "http://data.europa.eu/esco/occupation/0ab5c12c-c1c1-4772-8345-aa287d0e391d",
+          "point_id": "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "rerank_score": 0.4402550756931305
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "language": "en",
+      "question": "I manage database servers, monitor database performance, configure backups and restore data after failures. I also manage user access and database security. Which occupation best fits my profile?",
+      "expected_occupation": "database administrator",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 19541.41,
+      "stage_ms": {
+        "bm25_ms": 25.57,
+        "embedding_ms": 530.16,
+        "qdrant_ms": 27.26,
+        "rrf_ms": 0.07,
+        "reranking_ms": 18981.15,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "database administrator",
+          "uri": "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "point_id": "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "rerank_score": 0.8654493093490601
+        },
+        {
+          "title": "big data archive librarian",
+          "uri": "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed",
+          "point_id": "072315df-af2d-5f94-8a06-d5c0c46cb075",
+          "rerank_score": 0.3516198694705963
+        },
+        {
+          "title": "data centre operator",
+          "uri": "http://data.europa.eu/esco/occupation/9729c0f3-c9bc-482e-ac59-a82ec3b67ba3",
+          "point_id": "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "rerank_score": 0.3068884015083313
+        },
+        {
+          "title": "ICT security administrator",
+          "uri": "http://data.europa.eu/esco/occupation/0464b062-cea6-4164-b10d-956c61956ae7",
+          "point_id": "7c0d78ee-17c3-53a9-9265-babc883dbe6c",
+          "rerank_score": 0.2728714942932129
+        },
+        {
+          "title": "chief data officer",
+          "uri": "http://data.europa.eu/esco/occupation/e297ec12-4712-40a4-ad98-ba004cacb205",
+          "point_id": "4f30d7bf-a00d-5305-bdbd-b1ecbd3ea048",
+          "rerank_score": 0.11642717570066452
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "language": "en",
+      "question": "I develop responsive websites using HTML, CSS and JavaScript. I integrate frontend interfaces with backend APIs and optimize web application performance. Which occupation suits me?",
+      "expected_occupation": "web developer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 19976.96,
+      "stage_ms": {
+        "bm25_ms": 111.94,
+        "embedding_ms": 765.58,
+        "qdrant_ms": 15.82,
+        "rrf_ms": 0.12,
+        "reranking_ms": 19192.98,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "web developer",
+          "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+          "point_id": "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "rerank_score": 0.6854557394981384
+        },
+        {
+          "title": "user interface developer",
+          "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+          "point_id": "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "rerank_score": 0.3668648600578308
+        },
+        {
+          "title": "web designer",
+          "uri": "http://data.europa.eu/esco/occupation/30ed83ba-cc89-4d9f-a59d-5c783c1da56e",
+          "point_id": "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "rerank_score": 0.18995967507362366
+        },
+        {
+          "title": "web content manager",
+          "uri": "http://data.europa.eu/esco/occupation/a74f6c51-37e5-423e-aa5b-044e98663027",
+          "point_id": "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc",
+          "rerank_score": 0.1387433260679245
+        },
+        {
+          "title": "webmaster",
+          "uri": "http://data.europa.eu/esco/occupation/dc8ef7da-d2c0-4474-96a0-6d0385eeec1e",
+          "point_id": "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "rerank_score": 0.12168323993682861
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "language": "en",
+      "question": "I configure routers and switches, design computer networks and troubleshoot connectivity issues. I also work with network protocols and infrastructure monitoring. Which career matches my experience?",
+      "expected_occupation": "ICT network engineer",
+      "expected_ranks": [],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "reciprocal_rank": 0,
+      "retrieval_ms": 17319.02,
+      "stage_ms": {
+        "bm25_ms": 20.78,
+        "embedding_ms": 282.82,
+        "qdrant_ms": 21.21,
+        "rrf_ms": 0.07,
+        "reranking_ms": 17013.26,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "ICT network administrator",
+          "uri": "http://data.europa.eu/esco/occupation/81480b40-a318-47f3-9b2c-56b69ed67d95",
+          "point_id": "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "rerank_score": 0.22440804541110992
+        },
+        {
+          "title": "ICT network technician",
+          "uri": "http://data.europa.eu/esco/occupation/64c7d461-152c-477f-a8e2-c2c537e9d617",
+          "point_id": "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "rerank_score": 0.19543425738811493
+        },
+        {
+          "title": "ICT network architect",
+          "uri": "http://data.europa.eu/esco/occupation/e0b544dd-b621-4126-a55e-054af25c6ea0",
+          "point_id": "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "rerank_score": 0.1338408887386322
+        },
+        {
+          "title": "communication infrastructure maintainer",
+          "uri": "http://data.europa.eu/esco/occupation/2ef000b1-8058-4e5a-9646-c5d4e7dbfdae",
+          "point_id": "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "rerank_score": 0.13207748532295227
+        },
+        {
+          "title": "digital forensics expert",
+          "uri": "http://data.europa.eu/esco/occupation/0c448a27-10ec-43ba-b880-d9938bade424",
+          "point_id": "09d8a755-9f54-5987-959d-d83b47cd6944",
+          "rerank_score": 0.13063493371009827
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "language": "en",
+      "question": "I assess cybersecurity risks, identify vulnerabilities and develop risk mitigation plans. I also work on security policies, compliance and risk reporting. Which occupation best matches my profile?",
+      "expected_occupation": "cybersecurity risk manager",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 19448.05,
+      "stage_ms": {
+        "bm25_ms": 24.25,
+        "embedding_ms": 391.12,
+        "qdrant_ms": 40.86,
+        "rrf_ms": 0.81,
+        "reranking_ms": 19008.05,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "cybersecurity risk manager",
+          "uri": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+          "point_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "rerank_score": 0.9285550117492676
+        },
+        {
+          "title": "cyber incident responder",
+          "uri": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+          "point_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+          "rerank_score": 0.4164147973060608
+        },
+        {
+          "title": "ICT resilience manager",
+          "uri": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+          "point_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+          "rerank_score": 0.2949003577232361
+        },
+        {
+          "title": "ICT security technician",
+          "uri": "http://data.europa.eu/esco/occupation/a44a1dc5-be08-4840-8bd5-770c4ac1ca6d",
+          "point_id": "e84dd628-cc9f-5500-bbd7-a8aeee7b15a7",
+          "rerank_score": 0.13250136375427246
+        },
+        {
+          "title": "chief ICT security officer",
+          "uri": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+          "point_id": "48cbde7a-ce30-52fb-843b-2c7b3b7acef8",
+          "rerank_score": 0.0736999362707138
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "language": "en",
+      "question": "I design robotic systems, program sensors and actuators and integrate control algorithms. I have worked on robot navigation and automation projects. Which occupation suits my skills?",
+      "expected_occupation": "robotics engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 14356.29,
+      "stage_ms": {
+        "bm25_ms": 49.11,
+        "embedding_ms": 425.72,
+        "qdrant_ms": 17.65,
+        "rrf_ms": 0.1,
+        "reranking_ms": 13903.59,
+        "cosine_completion_ms": 7.52
+      },
+      "top5": [
+        {
+          "title": "robotics engineer",
+          "uri": "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+          "point_id": "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "rerank_score": 0.811417281627655
+        },
+        {
+          "title": "automation engineer",
+          "uri": "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827",
+          "point_id": "589d4ec2-e830-523a-8802-b4426d51f6e3",
+          "rerank_score": 0.7549231648445129
+        },
+        {
+          "title": "automation engineer",
+          "uri": "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827",
+          "point_id": "9f8a8b70-99bb-5800-82b1-84eb92d93d96",
+          "rerank_score": 0.7181958556175232
+        },
+        {
+          "title": "automation engineering technician",
+          "uri": "http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04",
+          "point_id": "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "rerank_score": 0.6685174703598022
+        },
+        {
+          "title": "mechatronics engineer",
+          "uri": "http://data.europa.eu/esco/occupation/ab360abd-32e2-4e03-967d-a10758efffa7",
+          "point_id": "6575f572-6e79-56c8-8bae-8ba82e5c4960",
+          "rerank_score": 0.631949245929718
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "language": "en",
+      "question": "I develop firmware for embedded devices and analyze security vulnerabilities in connected hardware. I work with microcontrollers, secure communication and embedded system protection. Which occupation best fits my profile?",
+      "expected_occupation": "embedded systems security engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 23445.77,
+      "stage_ms": {
+        "bm25_ms": 39.76,
+        "embedding_ms": 354.97,
+        "qdrant_ms": 15.23,
+        "rrf_ms": 0.07,
+        "reranking_ms": 23063.98,
+        "cosine_completion_ms": 10.3
+      },
+      "top5": [
+        {
+          "title": "embedded systems security engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a896a-e010-4217-a29a-c44db26e25da",
+          "point_id": "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "rerank_score": 0.5132487416267395
+        },
+        {
+          "title": "embedded systems software developer",
+          "uri": "http://data.europa.eu/esco/occupation/57af9090-55b4-4911-b2d0-86db01c00b02",
+          "point_id": "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "rerank_score": 0.17510730028152466
+        },
+        {
+          "title": "ethical hacker",
+          "uri": "http://data.europa.eu/esco/occupation/76ef0a87-6afe-4560-b5d0-9a086abe45c5",
+          "point_id": "648afa2c-f934-5eed-bc10-3161a678756b",
+          "rerank_score": 0.09232407063245773
+        },
+        {
+          "title": "embedded system designer",
+          "uri": "http://data.europa.eu/esco/occupation/10469d70-78a3-4650-9e29-d04de13c62c1",
+          "point_id": "3f5516c5-a420-5799-a315-f52b7f22c28e",
+          "rerank_score": 0.07766859978437424
+        },
+        {
+          "title": "industrial mobile devices software developer",
+          "uri": "http://data.europa.eu/esco/occupation/bb6198c4-1d3e-40b9-9cc4-ad2dd9d7c74b",
+          "point_id": "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "rerank_score": 0.06394094228744507
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "language": "fr",
+      "question": "Je maîtrise Python, SQL, Power BI et la visualisation de données. J'ai effectué un stage consacré à l'analyse des ventes et à la création de tableaux de bord. Quel métier correspond le mieux à mon profil ?",
+      "expected_occupation": "data analyst",
+      "expected_ranks": [],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "reciprocal_rank": 0,
+      "retrieval_ms": 17914.8,
+      "stage_ms": {
+        "bm25_ms": 35.38,
+        "embedding_ms": 466.31,
+        "qdrant_ms": 20.66,
+        "rrf_ms": 0.07,
+        "reranking_ms": 17425.17,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "rerank_score": 0.4768029451370239
+        },
+        {
+          "title": "business intelligence manager",
+          "uri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+          "point_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "rerank_score": 0.05571139231324196
+        },
+        {
+          "title": "database integrator",
+          "uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "point_id": "00b9a6c3-e243-5c57-9485-ab8de8e7d1e2",
+          "rerank_score": 0.01249636523425579
+        },
+        {
+          "title": "warehouse manager",
+          "uri": "http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea",
+          "point_id": "afe6b732-2dbc-5d17-a4c8-aab903842586",
+          "rerank_score": 0.010551768355071545
+        },
+        {
+          "title": "beverage filtration technician",
+          "uri": "http://data.europa.eu/esco/occupation/7dbb116c-a4e7-41e8-9f28-c8a738d93e28",
+          "point_id": "6d45c4b1-8022-5226-a2f6-28b784c6f180",
+          "rerank_score": 0.0019030437106266618
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "language": "fr",
+      "question": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+      "expected_occupation": "data scientist",
+      "expected_ranks": [],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "reciprocal_rank": 0,
+      "retrieval_ms": 16226.38,
+      "stage_ms": {
+        "bm25_ms": 59.23,
+        "embedding_ms": 1269.83,
+        "qdrant_ms": 21.9,
+        "rrf_ms": 0.09,
+        "reranking_ms": 14913.98,
+        "cosine_completion_ms": 15.71
+      },
+      "top5": [
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "rerank_score": 0.3534526526927948
+        },
+        {
+          "title": "naval architect",
+          "uri": "http://data.europa.eu/esco/occupation/5a58da2b-2fa0-40d4-a9f5-fead48e7de88",
+          "point_id": "f498cac4-5d41-5660-bb92-af539958e582",
+          "rerank_score": 0.2685779631137848
+        },
+        {
+          "title": "power distribution engineer",
+          "uri": "http://data.europa.eu/esco/occupation/ac37627c-a999-4779-997e-9795cc4f9a3d",
+          "point_id": "803bdc58-670d-5a34-b840-81587c2e9e50",
+          "rerank_score": 0.08076092600822449
+        },
+        {
+          "title": "renewable energy engineer",
+          "uri": "http://data.europa.eu/esco/occupation/0e99c929-364f-4b0a-8a64-2aab42420f00",
+          "point_id": "711e0f2b-5b38-5362-8ade-b2427ee5df2c",
+          "rerank_score": 0.04496902972459793
+        },
+        {
+          "title": "instrumentation engineer",
+          "uri": "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+          "point_id": "f89b9769-ffd8-5845-92fb-98ccbb677064",
+          "rerank_score": 0.04381255805492401
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "language": "fr",
+      "question": "J'évalue les risques liés à la cybersécurité, j'identifie les vulnérabilités et j'élabore des plans d'atténuation des risques. Je travaille également sur les politiques de sécurité, la conformité et les rapports de risques. Quel métier correspond le mieux à mon profil ?",
+      "expected_occupation": "cybersecurity risk manager",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "retrieval_ms": 16437.88,
+      "stage_ms": {
+        "bm25_ms": 24.28,
+        "embedding_ms": 519.63,
+        "qdrant_ms": 14.65,
+        "rrf_ms": 0.07,
+        "reranking_ms": 15901.65,
+        "cosine_completion_ms": 0.01
+      },
+      "top5": [
+        {
+          "title": "cybersecurity risk manager",
+          "uri": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+          "point_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "rerank_score": 0.24034710228443146
+        },
+        {
+          "title": "cloud engineer",
+          "uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+          "point_id": "496c647b-fb72-507a-ad51-9986defaec29",
+          "rerank_score": 0.06984534114599228
+        },
+        {
+          "title": "data protection officer",
+          "uri": "http://data.europa.eu/esco/occupation/1619d7f3-7d95-407c-a20e-47745bfcde73",
+          "point_id": "142062cc-ee28-53bd-be15-1ca61886b6ba",
+          "rerank_score": 0.05022268742322922
+        },
+        {
+          "title": "ICT resilience manager",
+          "uri": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+          "point_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+          "rerank_score": 0.044841568917036057
+        },
+        {
+          "title": "security manager",
+          "uri": "http://data.europa.eu/esco/occupation/e9507d34-c70f-474f-a4a3-d2cbfe50f6e9",
+          "point_id": "08720f52-a885-5f99-b48a-bdfd170973ea",
+          "rerank_score": 0.044341202825307846
+        }
+      ]
+    }
+  ]
+}

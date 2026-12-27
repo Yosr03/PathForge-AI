@@ -1,0 +1,13 @@
+**
+!Dockerfile.backend.onnx
+!requirements-runtime-onnx.txt
+!app/
+!app/**
+!tests/
+!tests/**
+!pytest.ini
+!pyproject.toml
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

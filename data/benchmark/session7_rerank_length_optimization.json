@@ -1,0 +1,1198 @@
+[
+  {
+    "max_tokens": 96,
+    "profiles": 15,
+    "hit_at_5": 1,
+    "hit_at_1": 0.4666666666666667,
+    "mrr_at_5": 0.6633333333333333,
+    "mean_retrieval_ms": 790.24,
+    "mean_reranking_ms": 513.67,
+    "under_800ms": 9,
+    "results": [
+      {
+        "profile": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.3333333333333333,
+        "retrieval_ms": 809.84,
+        "reranking_ms": 523.87,
+        "source_ids": [
+          "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "95f79d42-e716-56f1-93eb-f16af9d0a838"
+        ]
+      },
+      {
+        "profile": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 824.25,
+        "reranking_ms": 554.5,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "b9aa0991-3ee2-5d2d-97d7-02ca1e1532dd",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "281ea5aa-7f20-5734-a30f-20a6c54d3a2d"
+        ]
+      },
+      {
+        "profile": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 639.05,
+        "reranking_ms": 413.24,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "3ce64201-94e9-5919-80e8-5e4c10361328"
+        ]
+      },
+      {
+        "profile": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 575.98,
+        "reranking_ms": 369.18,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476"
+        ]
+      },
+      {
+        "profile": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1404.83,
+        "reranking_ms": 1057.22,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "366d1b34-566c-5699-8f1e-448aaf29bb57",
+          "1b994cc0-6ebc-5940-9c5c-9c375029bceb"
+        ]
+      },
+      {
+        "profile": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          4
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.25,
+        "retrieval_ms": 1242.76,
+        "reranking_ms": 653.36,
+        "source_ids": [
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "d5fb0c74-1405-591c-9ecb-38cf33553146",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "8a889767-fe4c-5c35-875c-c5739c79d10a"
+        ]
+      },
+      {
+        "profile": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 618.57,
+        "reranking_ms": 424.7,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "bbd2b203-a812-59dd-b0cb-e3cee8a9c1bc",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd"
+        ]
+      },
+      {
+        "profile": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          5
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.2,
+        "retrieval_ms": 801.69,
+        "reranking_ms": 535.07,
+        "source_ids": [
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "6100feab-1c13-5e6e-888b-fb53c7e6cf0e",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a"
+        ]
+      },
+      {
+        "profile": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 670.83,
+        "reranking_ms": 404.86,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "9184a198-c2c7-5508-ab97-8b803f04304e",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "912d65a8-e51f-57db-a177-26d57a87dc88"
+        ]
+      },
+      {
+        "profile": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 597.93,
+        "reranking_ms": 398.56,
+        "source_ids": [
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd",
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc"
+        ]
+      },
+      {
+        "profile": "P11",
+        "expected": "web developer",
+        "ranks": [
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.3333333333333333,
+        "retrieval_ms": 771.21,
+        "reranking_ms": 510.21,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "139d87b6-3c09-5b07-84b9-24c6997255d6",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc",
+          "822195ec-11af-57d9-bd04-161f385f4c8e"
+        ]
+      },
+      {
+        "profile": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.3333333333333333,
+        "retrieval_ms": 946.67,
+        "reranking_ms": 666.23,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "09d8a755-9f54-5987-959d-d83b47cd6944"
+        ]
+      },
+      {
+        "profile": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 708.93,
+        "reranking_ms": 441.6,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "9f33d6af-ce1a-5798-80ee-8f0df46044f2",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "e84dd628-cc9f-5500-bbd7-a8aeee7b15a7"
+        ]
+      },
+      {
+        "profile": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 590.76,
+        "reranking_ms": 367.36,
+        "source_ids": [
+          "6575f572-6e79-56c8-8bae-8ba82e5c4960",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "589d4ec2-e830-523a-8802-b4426d51f6e3",
+          "c9575433-5c2d-5439-aaf7-fd506f5b69f7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816"
+        ]
+      },
+      {
+        "profile": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 650.37,
+        "reranking_ms": 385.04,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "da069146-0580-5374-847e-3e37b300e6c0",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "613f1889-ce32-5d8a-a8bb-14aba5e7606a"
+        ]
+      }
+    ]
+  },
+  {
+    "max_tokens": 128,
+    "profiles": 15,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5333333333333333,
+    "mrr_at_5": 0.6966666666666667,
+    "mean_retrieval_ms": 876.58,
+    "mean_reranking_ms": 628.87,
+    "under_800ms": 8,
+    "results": [
+      {
+        "profile": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          4
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.25,
+        "retrieval_ms": 1342.0,
+        "reranking_ms": 1100.02,
+        "source_ids": [
+          "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "221047a0-0a39-52ad-a8d1-a1a891772be6"
+        ]
+      },
+      {
+        "profile": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 838.74,
+        "reranking_ms": 534.19,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "b9aa0991-3ee2-5d2d-97d7-02ca1e1532dd",
+          "281ea5aa-7f20-5734-a30f-20a6c54d3a2d",
+          "afe43048-4c32-56dd-bfad-f746385b72c4"
+        ]
+      },
+      {
+        "profile": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 678.87,
+        "reranking_ms": 485.75,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd"
+        ]
+      },
+      {
+        "profile": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 798.19,
+        "reranking_ms": 586.89,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        ]
+      },
+      {
+        "profile": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 954.04,
+        "reranking_ms": 729.08,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "366d1b34-566c-5699-8f1e-448aaf29bb57",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ]
+      },
+      {
+        "profile": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          5
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.2,
+        "retrieval_ms": 1013.35,
+        "reranking_ms": 683.71,
+        "source_ids": [
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "d5fb0c74-1405-591c-9ecb-38cf33553146",
+          "8a889767-fe4c-5c35-875c-c5739c79d10a",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314"
+        ]
+      },
+      {
+        "profile": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 820.47,
+        "reranking_ms": 532.54,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "bbd2b203-a812-59dd-b0cb-e3cee8a9c1bc",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd"
+        ]
+      },
+      {
+        "profile": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          4
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.25,
+        "retrieval_ms": 697.02,
+        "reranking_ms": 518.66,
+        "source_ids": [
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "d040298e-5973-55e7-9322-0591c193972e"
+        ]
+      },
+      {
+        "profile": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 827.31,
+        "reranking_ms": 554.78,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "9184a198-c2c7-5508-ab97-8b803f04304e"
+        ]
+      },
+      {
+        "profile": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 784.32,
+        "reranking_ms": 552.76,
+        "source_ids": [
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc"
+        ]
+      },
+      {
+        "profile": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 762.94,
+        "reranking_ms": 534.41,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "139d87b6-3c09-5b07-84b9-24c6997255d6"
+        ]
+      },
+      {
+        "profile": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          4
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.25,
+        "retrieval_ms": 796.12,
+        "reranking_ms": 595.31,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f",
+          "09d8a755-9f54-5987-959d-d83b47cd6944"
+        ]
+      },
+      {
+        "profile": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1331.98,
+        "reranking_ms": 927.38,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "9f33d6af-ce1a-5798-80ee-8f0df46044f2",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598"
+        ]
+      },
+      {
+        "profile": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 744.92,
+        "reranking_ms": 551.79,
+        "source_ids": [
+          "6575f572-6e79-56c8-8bae-8ba82e5c4960",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "68c30006-6d57-592f-baa3-954469c0fb1e"
+        ]
+      },
+      {
+        "profile": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 758.44,
+        "reranking_ms": 545.75,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "da069146-0580-5374-847e-3e37b300e6c0",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e"
+        ]
+      }
+    ]
+  },
+  {
+    "max_tokens": 192,
+    "profiles": 15,
+    "hit_at_5": 1,
+    "hit_at_1": 0.5333333333333333,
+    "mrr_at_5": 0.7355555555555555,
+    "mean_retrieval_ms": 1291.11,
+    "mean_reranking_ms": 1019.29,
+    "under_800ms": 0,
+    "results": [
+      {
+        "profile": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 949.88,
+        "reranking_ms": 742.14,
+        "source_ids": [
+          "cad0425a-f24c-5fef-be66-c506e448f799",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "221047a0-0a39-52ad-a8d1-a1a891772be6",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        ]
+      },
+      {
+        "profile": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1311.61,
+        "reranking_ms": 1068.18,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "932d4ae5-455d-536e-8821-4a1193694210",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "84ddf868-c5d9-5d03-973b-a41161b969be"
+        ]
+      },
+      {
+        "profile": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1332.5,
+        "reranking_ms": 1106.33,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "3ce64201-94e9-5919-80e8-5e4c10361328",
+          "2b9d24e4-87b1-565a-8945-ed513e1902dd"
+        ]
+      },
+      {
+        "profile": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 1233.66,
+        "reranking_ms": 957.43,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6"
+        ]
+      },
+      {
+        "profile": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1800.75,
+        "reranking_ms": 1523.53,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ]
+      },
+      {
+        "profile": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 1659.58,
+        "reranking_ms": 920.14,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "8a889767-fe4c-5c35-875c-c5739c79d10a",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033"
+        ]
+      },
+      {
+        "profile": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1169.3,
+        "reranking_ms": 955.62,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "bbd2b203-a812-59dd-b0cb-e3cee8a9c1bc"
+        ]
+      },
+      {
+        "profile": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.3333333333333333,
+        "retrieval_ms": 1306.39,
+        "reranking_ms": 1042.41,
+        "source_ids": [
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "2a98eebe-6574-5064-9e98-4359f1b22b3b"
+        ]
+      },
+      {
+        "profile": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1274.31,
+        "reranking_ms": 1000.62,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        ]
+      },
+      {
+        "profile": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 1111.76,
+        "reranking_ms": 885.83,
+        "source_ids": [
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc"
+        ]
+      },
+      {
+        "profile": "P11",
+        "expected": "web developer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 1111.23,
+        "reranking_ms": 851.14,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40"
+        ]
+      },
+      {
+        "profile": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.2,
+        "retrieval_ms": 1106.22,
+        "reranking_ms": 890.45,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        ]
+      },
+      {
+        "profile": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1736.85,
+        "reranking_ms": 1540.43,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "9f33d6af-ce1a-5798-80ee-8f0df46044f2"
+        ]
+      },
+      {
+        "profile": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 1079.52,
+        "reranking_ms": 858.56,
+        "source_ids": [
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "6575f572-6e79-56c8-8bae-8ba82e5c4960"
+        ]
+      },
+      {
+        "profile": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1183.1,
+        "reranking_ms": 946.49,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "da069146-0580-5374-847e-3e37b300e6c0",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e"
+        ]
+      }
+    ]
+  },
+  {
+    "max_tokens": 256,
+    "profiles": 15,
+    "hit_at_5": 1,
+    "hit_at_1": 0.6,
+    "mrr_at_5": 0.741111111111111,
+    "mean_retrieval_ms": 1732.74,
+    "mean_reranking_ms": 1440.14,
+    "under_800ms": 0,
+    "results": [
+      {
+        "profile": "P01",
+        "expected": "data analyst",
+        "ranks": [
+          1,
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1579.18,
+        "reranking_ms": 1280.46,
+        "source_ids": [
+          "cad0425a-f24c-5fef-be66-c506e448f799",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        ]
+      },
+      {
+        "profile": "P02",
+        "expected": "artificial intelligence engineer",
+        "ranks": [
+          1,
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1467.48,
+        "reranking_ms": 1273.91,
+        "source_ids": [
+          "dd342777-6286-551b-bffe-0ffd43e8ad43",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "932d4ae5-455d-536e-8821-4a1193694210",
+          "fe684e7b-4eee-59a3-8213-e99604c37d3a",
+          "281ea5aa-7f20-5734-a30f-20a6c54d3a2d"
+        ]
+      },
+      {
+        "profile": "P03",
+        "expected": "database designer",
+        "ranks": [
+          1,
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1978.49,
+        "reranking_ms": 1696.6,
+        "source_ids": [
+          "182a03d0-dede-5991-a925-ca0be65febb1",
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "3ce64201-94e9-5919-80e8-5e4c10361328",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25"
+        ]
+      },
+      {
+        "profile": "P04",
+        "expected": "software developer",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 2058.11,
+        "reranking_ms": 1571.97,
+        "source_ids": [
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "438db98b-19ca-51b5-b0a9-bcabb5dfa288",
+          "72ec8a8a-4d3b-50ac-bbe2-df993a850476",
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "a234b13a-7d74-5409-b81a-cb45bf6ddee6"
+        ]
+      },
+      {
+        "profile": "P05",
+        "expected": "computer vision engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1486.32,
+        "reranking_ms": 1322.59,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        ]
+      },
+      {
+        "profile": "P06",
+        "expected": "data scientist",
+        "ranks": [
+          2
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.5,
+        "retrieval_ms": 1800.77,
+        "reranking_ms": 1423.99,
+        "source_ids": [
+          "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "f23d3fa2-dcdf-57e2-9a72-eda47384631b"
+        ]
+      },
+      {
+        "profile": "P07",
+        "expected": "data engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1374.04,
+        "reranking_ms": 1172.44,
+        "source_ids": [
+          "2fea8604-e711-543a-ab2e-5675381bf2ae",
+          "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+          "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "723c76f5-3e98-56d5-b160-0174b9046ae7"
+        ]
+      },
+      {
+        "profile": "P08",
+        "expected": "ICT business analyst",
+        "ranks": [
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.3333333333333333,
+        "retrieval_ms": 1361.0,
+        "reranking_ms": 1135.75,
+        "source_ids": [
+          "ea7e1218-0527-5236-a456-7f908cba5cc9",
+          "5ada997b-f404-5db7-a49c-f4544647b996",
+          "c0631423-dd9b-523f-9050-3b3f9733b33a",
+          "7752f056-9367-58b1-8620-ef6002b19e8c",
+          "6100feab-1c13-5e6e-888b-fb53c7e6cf0e"
+        ]
+      },
+      {
+        "profile": "P09",
+        "expected": "software tester",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1790.47,
+        "reranking_ms": 1536.49,
+        "source_ids": [
+          "12bed2ad-5499-58a5-9f98-da96a9f2594d",
+          "d35af665-4fb8-52cc-8eb8-f6c881e425e5",
+          "912d65a8-e51f-57db-a177-26d57a87dc88",
+          "91c36839-997c-5680-afc8-03ec00a48eeb",
+          "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        ]
+      },
+      {
+        "profile": "P10",
+        "expected": "database administrator",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 2903.79,
+        "reranking_ms": 2164.34,
+        "source_ids": [
+          "404797c3-dc9b-59a5-a764-8da3ac3e4c7b",
+          "2922786a-65ed-569d-a567-ef007c9ea45c",
+          "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc",
+          "0a521963-9c91-5a5d-882c-8f9e46e92055",
+          "6fe80239-ac0c-54b7-b3e0-b00b1004fb25"
+        ]
+      },
+      {
+        "profile": "P11",
+        "expected": "web developer",
+        "ranks": [
+          3
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.3333333333333333,
+        "retrieval_ms": 1556.17,
+        "reranking_ms": 1349.61,
+        "source_ids": [
+          "e6105132-d8d1-5390-a032-0fed3af7232b",
+          "de940062-f053-59ed-a095-a7a81f1e7e37",
+          "2c2a181d-da63-5630-ae5d-7547d2f7663e",
+          "13b9576d-98e7-5366-a4fb-46079c89ba40",
+          "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc"
+        ]
+      },
+      {
+        "profile": "P12",
+        "expected": "ICT network engineer",
+        "ranks": [
+          5
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.2,
+        "retrieval_ms": 1458.98,
+        "reranking_ms": 1271.17,
+        "source_ids": [
+          "a01cbe0d-65ee-5246-a4ea-41eda6e098a3",
+          "663070b8-5d6c-5b4e-8bed-0a466ae24ea1",
+          "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826",
+          "77598b44-b604-5de8-b1ea-abe7fa4e6ee3",
+          "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        ]
+      },
+      {
+        "profile": "P13",
+        "expected": "cybersecurity risk manager",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1787.15,
+        "reranking_ms": 1498.63,
+        "source_ids": [
+          "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "b79177a1-dc0f-5000-8015-e557af02296c",
+          "1715bdc7-38de-5406-8035-c2479df678fb",
+          "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "48cbde7a-ce30-52fb-843b-2c7b3b7acef8"
+        ]
+      },
+      {
+        "profile": "P14",
+        "expected": "robotics engineer",
+        "ranks": [
+          4
+        ],
+        "hit_at_5": true,
+        "hit_at_1": false,
+        "rr": 0.25,
+        "retrieval_ms": 1417.69,
+        "reranking_ms": 1198.84,
+        "source_ids": [
+          "9781884c-bb1f-5d35-923e-8ee722cb48b7",
+          "119d09d1-fc60-5fe9-9ae7-7882a28f9816",
+          "68c30006-6d57-592f-baa3-954469c0fb1e",
+          "c0332cb5-4790-51ad-a369-cd549bcb78fe",
+          "c9575433-5c2d-5439-aaf7-fd506f5b69f7"
+        ]
+      },
+      {
+        "profile": "P15",
+        "expected": "embedded systems security engineer",
+        "ranks": [
+          1
+        ],
+        "hit_at_5": true,
+        "hit_at_1": true,
+        "rr": 1.0,
+        "retrieval_ms": 1971.45,
+        "reranking_ms": 1705.33,
+        "source_ids": [
+          "411b3a4f-deb9-5698-a7f2-b8c6aded73ce",
+          "648afa2c-f934-5eed-bc10-3161a678756b",
+          "a90d0431-2009-550a-9e6f-a4d8ca972408",
+          "f2dc3b15-670a-53e0-b10e-b310f038854e",
+          "da069146-0580-5374-847e-3e37b300e6c0"
+        ]
+      }
+    ]
+  }
+]

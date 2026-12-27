@@ -1,0 +1,320 @@
+{
+  "512/64": {
+    "collection": "pathforge_esco",
+    "questions": 10,
+    "hit_at_5": 1.0,
+    "mrr_at_5": 0.9,
+    "mean_search_latency_ms": 2210.566679999465,
+    "details": [
+      {
+        "id": "Q01",
+        "expected_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "rank": 2,
+        "hit_at_5": 1,
+        "reciprocal_rank": 0.5,
+        "latency_ms": 2911.35,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/ac8b3cd1-a127-4e6a-8208-5cfcf7111955",
+          "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "http://data.europa.eu/esco/occupation/12ff7f9c-c5b5-4d4a-b585-c350dd1400eb",
+          "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+          "http://data.europa.eu/esco/occupation/99492920-e5a5-4dba-9e5a-93193147198c"
+        ]
+      },
+      {
+        "id": "Q02",
+        "expected_uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2129.79,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+          "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827"
+        ]
+      },
+      {
+        "id": "Q03",
+        "expected_uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2156.77,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84"
+        ]
+      },
+      {
+        "id": "Q04",
+        "expected_uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2097.74,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+          "http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7",
+          "http://data.europa.eu/esco/occupation/2ed56c3f-61d6-4f7e-9ef8-8849eb102e4c",
+          "http://data.europa.eu/esco/occupation/781a6350-e686-45b9-b075-e4c8d5a05ff7",
+          "http://data.europa.eu/esco/occupation/bb6198c4-1d3e-40b9-9cc4-ad2dd9d7c74b"
+        ]
+      },
+      {
+        "id": "Q05",
+        "expected_uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2092.63,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "http://data.europa.eu/esco/occupation/778c1d37-69f2-4184-ac98-03b7dbfba332",
+          "http://data.europa.eu/esco/occupation/b0f3f595-4965-4f13-ba5c-f6049b62469f",
+          "http://data.europa.eu/esco/occupation/771244bf-b204-4e7f-8b25-ee523ae7b791"
+        ]
+      },
+      {
+        "id": "Q06",
+        "expected_uri": "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2094.68,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed",
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/9729c0f3-c9bc-482e-ac59-a82ec3b67ba3",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d"
+        ]
+      },
+      {
+        "id": "Q07",
+        "expected_uri": "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2200.67,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+          "http://data.europa.eu/esco/occupation/7833d5cd-873d-4fdd-b2f8-9762d68494a7",
+          "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827",
+          "http://data.europa.eu/esco/occupation/ab360abd-32e2-4e03-967d-a10758efffa7",
+          "http://data.europa.eu/esco/occupation/579254cf-6d69-4889-9000-9c79dc568644"
+        ]
+      },
+      {
+        "id": "Q08",
+        "expected_uri": "http://data.europa.eu/esco/occupation/7639a601-6db0-41ed-9fb0-813d9b8beb05",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2169.98,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/7639a601-6db0-41ed-9fb0-813d9b8beb05",
+          "http://data.europa.eu/esco/occupation/7d092380-1c2e-48fe-81de-0d191b4e96d6",
+          "http://data.europa.eu/esco/occupation/5efb4fff-8c5f-4697-9587-034d9f6af094",
+          "http://data.europa.eu/esco/occupation/0c7c9606-fde3-4658-8136-8fe0c9b8bd09",
+          "http://data.europa.eu/esco/occupation/771244bf-b204-4e7f-8b25-ee523ae7b791"
+        ]
+      },
+      {
+        "id": "Q09",
+        "expected_uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2163.86,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed",
+          "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427"
+        ]
+      },
+      {
+        "id": "Q10",
+        "expected_uri": "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+        "rank": 2,
+        "hit_at_5": 1,
+        "reciprocal_rank": 0.5,
+        "latency_ms": 2088.2,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed"
+        ]
+      }
+    ]
+  },
+  "256/32": {
+    "collection": "pathforge_esco_256",
+    "questions": 10,
+    "hit_at_5": 1.0,
+    "mrr_at_5": 0.95,
+    "mean_search_latency_ms": 2151.4559099974576,
+    "details": [
+      {
+        "id": "Q01",
+        "expected_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2634.03,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "http://data.europa.eu/esco/occupation/ac8b3cd1-a127-4e6a-8208-5cfcf7111955",
+          "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+          "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+          "http://data.europa.eu/esco/occupation/99492920-e5a5-4dba-9e5a-93193147198c"
+        ]
+      },
+      {
+        "id": "Q02",
+        "expected_uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2082.29,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827",
+          "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6"
+        ]
+      },
+      {
+        "id": "Q03",
+        "expected_uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2098.69,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84"
+        ]
+      },
+      {
+        "id": "Q04",
+        "expected_uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2089.33,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+          "http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7",
+          "http://data.europa.eu/esco/occupation/2ed56c3f-61d6-4f7e-9ef8-8849eb102e4c",
+          "http://data.europa.eu/esco/occupation/781a6350-e686-45b9-b075-e4c8d5a05ff7",
+          "http://data.europa.eu/esco/occupation/bb6198c4-1d3e-40b9-9cc4-ad2dd9d7c74b"
+        ]
+      },
+      {
+        "id": "Q05",
+        "expected_uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2090.96,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "http://data.europa.eu/esco/occupation/771244bf-b204-4e7f-8b25-ee523ae7b791",
+          "http://data.europa.eu/esco/occupation/778c1d37-69f2-4184-ac98-03b7dbfba332",
+          "http://data.europa.eu/esco/occupation/62979364-6fac-41f2-87ca-202bca19a6ab"
+        ]
+      },
+      {
+        "id": "Q06",
+        "expected_uri": "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2108.76,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed",
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/9729c0f3-c9bc-482e-ac59-a82ec3b67ba3",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d"
+        ]
+      },
+      {
+        "id": "Q07",
+        "expected_uri": "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2135.62,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+          "http://data.europa.eu/esco/occupation/7833d5cd-873d-4fdd-b2f8-9762d68494a7",
+          "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827",
+          "http://data.europa.eu/esco/occupation/ab360abd-32e2-4e03-967d-a10758efffa7",
+          "http://data.europa.eu/esco/occupation/5001506f-dd7d-4801-92ac-6f7e93b45133"
+        ]
+      },
+      {
+        "id": "Q08",
+        "expected_uri": "http://data.europa.eu/esco/occupation/7639a601-6db0-41ed-9fb0-813d9b8beb05",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2119.44,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/7639a601-6db0-41ed-9fb0-813d9b8beb05",
+          "http://data.europa.eu/esco/occupation/5efb4fff-8c5f-4697-9587-034d9f6af094",
+          "http://data.europa.eu/esco/occupation/7d092380-1c2e-48fe-81de-0d191b4e96d6",
+          "http://data.europa.eu/esco/occupation/9b889f07-c39c-464d-b9d9-b2daa650f9ac",
+          "http://data.europa.eu/esco/occupation/771244bf-b204-4e7f-8b25-ee523ae7b791"
+        ]
+      },
+      {
+        "id": "Q09",
+        "expected_uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+        "rank": 1,
+        "hit_at_5": 1,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 2096.61,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed",
+          "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427"
+        ]
+      },
+      {
+        "id": "Q10",
+        "expected_uri": "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+        "rank": 2,
+        "hit_at_5": 1,
+        "reciprocal_rank": 0.5,
+        "latency_ms": 2058.84,
+        "top_5_uris": [
+          "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "http://data.europa.eu/esco/occupation/68d973df-bf10-4bf7-9a1b-fbd9f604b9db"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "embedding_model": "BAAI/bge-m3",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "runtime": "onnx",
+  "golden_15": {
+    "profiles": 15,
+    "hit_at_5": 1,
+    "hit_at_1": 0.6,
+    "mrr_at_5": 0.7577777777777778,
+    "mean_retrieval_ms": 2043.72,
+    "mean_stages_ms": {
+      "bm25_ms": 2.65,
+      "embedding_ms": 294.33,
+      "qdrant_ms": 13.86,
+      "rrf_ms": 0.08,
+      "reranking_ms": 1728.91,
+      "cosine_completion_ms": 4.27
+    },
+    "under_800ms_count": 0
+  },
+  "comparable_3": {
+    "profiles": 3,
+    "hit_at_5": 1,
+    "hit_at_1": 0.6666666666666666,
+    "mrr_at_5": 0.8333333333333334,
+    "mean_retrieval_ms": 1838.78,
+    "mean_stages_ms": {
+      "bm25_ms": 3.32,
+      "embedding_ms": 396.35,
+      "qdrant_ms": 17.01,
+      "rrf_ms": 0.09,
+      "reranking_ms": 1416.72,
+      "cosine_completion_ms": 6.53
+    },
+    "under_800ms_count": 0
+  },
+  "results": [
+    {
+      "profile": "P01",
+      "expected": "data analyst",
+      "expected_ranks": [
+        1,
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 1788.35,
+      "stages": {
+        "bm25_ms": 1.75,
+        "embedding_ms": 368.9,
+        "qdrant_ms": 28.79,
+        "rrf_ms": 0.12,
+        "reranking_ms": 1387.2,
+        "cosine_completion_ms": 0.01
+      },
+      "sources": [
+        {
+          "title": "data analyst",
+          "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "point_id": "cad0425a-f24c-5fef-be66-c506e448f799"
+        },
+        {
+          "title": "data analyst",
+          "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "point_id": "2ba05784-165b-5394-b92b-8c992cabb5fd"
+        },
+        {
+          "title": "database integrator",
+          "uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "point_id": "7c435f26-57aa-558e-8437-40722ddedbb7"
+        },
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "afe43048-4c32-56dd-bfad-f746385b72c4"
+        },
+        {
+          "title": "database developer",
+          "uri": "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "point_id": "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        }
+      ]
+    },
+    {
+      "profile": "P02",
+      "expected": "artificial intelligence engineer",
+      "expected_ranks": [
+        1,
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 2348.1,
+      "stages": {
+        "bm25_ms": 3.07,
+        "embedding_ms": 290.28,
+        "qdrant_ms": 18.57,
+        "rrf_ms": 0.1,
+        "reranking_ms": 2028.59,
+        "cosine_completion_ms": 8.01
+      },
+      "sources": [
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "dd342777-6286-551b-bffe-0ffd43e8ad43"
+        },
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b"
+        },
+        {
+          "title": "battery simulation engineer",
+          "uri": "http://data.europa.eu/esco/occupation/c2d36adb-ecf4-4823-980b-d84b0f11b2c8",
+          "point_id": "932d4ae5-455d-536e-8821-4a1193694210"
+        },
+        {
+          "title": "military engineer",
+          "uri": "http://data.europa.eu/esco/occupation/555235ce-8c45-409b-a6c9-83e69c2d2bce",
+          "point_id": "fe684e7b-4eee-59a3-8213-e99604c37d3a"
+        },
+        {
+          "title": "ICT system analyst",
+          "uri": "http://data.europa.eu/esco/occupation/a6a0b60f-08da-4faa-bf54-942987efb471",
+          "point_id": "84ddf868-c5d9-5d03-973b-a41161b969be"
+        }
+      ]
+    },
+    {
+      "profile": "P03",
+      "expected": "database designer",
+      "expected_ranks": [
+        1,
+        3
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 1542.94,
+      "stages": {
+        "bm25_ms": 1.56,
+        "embedding_ms": 166.53,
+        "qdrant_ms": 11.24,
+        "rrf_ms": 0.08,
+        "reranking_ms": 1363.73,
+        "cosine_completion_ms": 0.01
+      },
+      "sources": [
+        {
+          "title": "database designer",
+          "uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "point_id": "182a03d0-dede-5991-a925-ca0be65febb1"
+        },
+        {
+          "title": "database administrator",
+          "uri": "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "point_id": "404797c3-dc9b-59a5-a764-8da3ac3e4c7b"
+        },
+        {
+          "title": "database designer",
+          "uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "point_id": "0a521963-9c91-5a5d-882c-8f9e46e92055"
+        },
+        {
+          "title": "data warehouse designer",
+          "uri": "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84",
+          "point_id": "3ce64201-94e9-5919-80e8-5e4c10361328"
+        },
+        {
+          "title": "data warehouse designer",
+          "uri": "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84",
+          "point_id": "6fe80239-ac0c-54b7-b3e0-b00b1004fb25"
+        }
+      ]
+    },
+    {
+      "profile": "P04",
+      "expected": "software developer",
+      "expected_ranks": [
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.5,
+      "total_ms": 1711.09,
+      "stages": {
+        "bm25_ms": 3.27,
+        "embedding_ms": 245.24,
+        "qdrant_ms": 10.94,
+        "rrf_ms": 0.18,
+        "reranking_ms": 1453.06,
+        "cosine_completion_ms": 0.01
+      },
+      "sources": [
+        {
+          "title": "web developer",
+          "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+          "point_id": "2c2a181d-da63-5630-ae5d-7547d2f7663e"
+        },
+        {
+          "title": "software developer",
+          "uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+          "point_id": "438db98b-19ca-51b5-b0a9-bcabb5dfa288"
+        },
+        {
+          "title": "mobile application developer",
+          "uri": "http://data.europa.eu/esco/occupation/2ed56c3f-61d6-4f7e-9ef8-8849eb102e4c",
+          "point_id": "72ec8a8a-4d3b-50ac-bbe2-df993a850476"
+        },
+        {
+          "title": "ICT application developer",
+          "uri": "http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7",
+          "point_id": "a234b13a-7d74-5409-b81a-cb45bf6ddee6"
+        },
+        {
+          "title": "software tester",
+          "uri": "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b",
+          "point_id": "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        }
+      ]
+    },
+    {
+      "profile": "P05",
+      "expected": "computer vision engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 1727.46,
+      "stages": {
+        "bm25_ms": 1.49,
+        "embedding_ms": 155.79,
+        "qdrant_ms": 9.91,
+        "rrf_ms": 0.06,
+        "reranking_ms": 1555.92,
+        "cosine_completion_ms": 4.38
+      },
+      "sources": [
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7"
+        },
+        {
+          "title": "3D modeller",
+          "uri": "http://data.europa.eu/esco/occupation/bab5fa79-7f96-4e21-87b6-1eba560b8d9a",
+          "point_id": "fef5c18e-3d65-5ee5-b7e0-1fad3bbdf2f9"
+        },
+        {
+          "title": "artificial intelligence engineer",
+          "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b"
+        },
+        {
+          "title": "IoT developer",
+          "uri": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "point_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962"
+        },
+        {
+          "title": "motion picture film developer",
+          "uri": "http://data.europa.eu/esco/occupation/b4f08f2e-3c97-4484-9094-446a17dad802",
+          "point_id": "e94313da-3241-5fa4-a9ff-3e4532af2859"
+        }
+      ]
+    },
+    {
+      "profile": "P06",
+      "expected": "data scientist",
+      "expected_ranks": [
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.5,
+      "total_ms": 1477.56,
+      "stages": {
+        "bm25_ms": 1.57,
+        "embedding_ms": 296.29,
+        "qdrant_ms": 10.08,
+        "rrf_ms": 0.08,
+        "reranking_ms": 1163.61,
+        "cosine_completion_ms": 6.15
+      },
+      "sources": [
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7"
+        },
+        {
+          "title": "data scientist",
+          "uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+          "point_id": "26be0c6f-8edc-5901-acb5-265ac2e24314"
+        },
+        {
+          "title": "statistical assistant",
+          "uri": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+          "point_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033"
+        },
+        {
+          "title": "IoT developer",
+          "uri": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "point_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962"
+        },
+        {
+          "title": "predictive maintenance expert",
+          "uri": "http://data.europa.eu/esco/occupation/8edd8bff-cb59-4c9c-ab0f-59e77d18be48",
+          "point_id": "8a889767-fe4c-5c35-875c-c5739c79d10a"
+        }
+      ]
+    },
+    {
+      "profile": "P07",
+      "expected": "data engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 1473.85,
+      "stages": {
+        "bm25_ms": 1.63,
+        "embedding_ms": 196.44,
+        "qdrant_ms": 8.69,
+        "rrf_ms": 0.06,
+        "reranking_ms": 1264.17,
+        "cosine_completion_ms": 3.23
+      },
+      "sources": [
+        {
+          "title": "data engineer",
+          "uri": "http://data.europa.eu/esco/occupation/2079755f-d809-49e6-8037-4de6180e54c0",
+          "point_id": "2fea8604-e711-543a-ab2e-5675381bf2ae"
+        },
+        {
+          "title": "database developer",
+          "uri": "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+          "point_id": "d9b5dbfa-3932-5fbe-ab8c-e1183850349c"
+        },
+        {
+          "title": "database integrator",
+          "uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "point_id": "7c435f26-57aa-558e-8437-40722ddedbb7"
+        },
+        {
+          "title": "computer vision engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7"
+        },
+        {
+          "title": "data analyst",
+          "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "point_id": "2ba05784-165b-5394-b92b-8c992cabb5fd"
+        }
+      ]
+    },
+    {
+      "profile": "P08",
+      "expected": "ICT business analyst",
+      "expected_ranks": [
+        3
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.3333333333333333,
+      "total_ms": 1968.96,
+      "stages": {
+        "bm25_ms": 1.32,
+        "embedding_ms": 172.59,
+        "qdrant_ms": 9.67,
+        "rrf_ms": 0.06,
+        "reranking_ms": 1780.62,
+        "cosine_completion_ms": 4.36
+      },
+      "sources": [
+        {
+          "title": "software analyst",
+          "uri": "http://data.europa.eu/esco/occupation/04ba4d6c-957d-417f-bf63-5b9e015a9f86",
+          "point_id": "5ada997b-f404-5db7-a49c-f4544647b996"
+        },
+        {
+          "title": "ICT business analysis manager",
+          "uri": "http://data.europa.eu/esco/occupation/4b3201cb-ffc5-4f61-9fc3-5c0f0038fa5f",
+          "point_id": "ea7e1218-0527-5236-a456-7f908cba5cc9"
+        },
+        {
+          "title": "ICT business analyst",
+          "uri": "http://data.europa.eu/esco/occupation/fe0fa514-b48d-4a53-9757-a283c0baacf0",
+          "point_id": "c0631423-dd9b-523f-9050-3b3f9733b33a"
+        },
+        {
+          "title": "technical communicator",
+          "uri": "http://data.europa.eu/esco/occupation/8cb59bc4-1f39-477e-beea-effed12d186c",
+          "point_id": "7752f056-9367-58b1-8620-ef6002b19e8c"
+        },
+        {
+          "title": "enterprise architect",
+          "uri": "http://data.europa.eu/esco/occupation/2bef94db-0088-4507-982a-2ca717529adb",
+          "point_id": "6100feab-1c13-5e6e-888b-fb53c7e6cf0e"
+        }
+      ]
+    },
+    {
+      "profile": "P09",
+      "expected": "software tester",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 1605.13,
+      "stages": {
+        "bm25_ms": 2.05,
+        "embedding_ms": 196.89,
+        "qdrant_ms": 8.63,
+        "rrf_ms": 0.05,
+        "reranking_ms": 1398.39,
+        "cosine_completion_ms": 0.01
+      },
+      "sources": [
+        {
+          "title": "software tester",
+          "uri": "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b",
+          "point_id": "12bed2ad-5499-58a5-9f98-da96a9f2594d"
+        },
+        {
+          "title": "ICT test analyst",
+          "uri": "http://data.europa.eu/esco/occupation/0ab5c12c-c1c1-4772-8345-aa287d0e391d",
+          "point_id": "d35af665-4fb8-52cc-8eb8-f6c881e425e5"
+        },
+        {
+          "title": "ICT system tester",
+          "uri": "http://data.europa.eu/esco/occupation/52d5edc9-7902-4cd3-8b06-6bd77c98d440",
+          "point_id": "912d65a8-e51f-57db-a177-26d57a87dc88"
+        },
+        {
+          "title": "ICT integration tester",
+          "uri": "http://data.europa.eu/esco/occupation/731f38f1-b08f-4dd5-a25e-f8627c038273",
+          "point_id": "91c36839-997c-5680-afc8-03ec00a48eeb"
+        },
+        {
+          "title": "ICT usability tester",
+          "uri": "http://data.europa.eu/esco/occupation/5f50290d-f520-4a69-85c7-1390d2a4a8b6",
+          "point_id": "ea52bf4d-b80b-5d96-8e32-7a90259fbfb8"
+        }
+      ]
+    },
+    {
+      "profile": "P10",
+      "expected": "database administrator",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 3313.59,
+      "stages": {
+        "bm25_ms": 1.15,
+        "embedding_ms": 368.82,
+        "qdrant_ms": 20.06,
+        "rrf_ms": 0.06,
+        "reranking_ms": 2904.62,
+        "cosine_completion_ms": 14.91
+      },
+      "sources": [
+        {
+          "title": "database administrator",
+          "uri": "http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc",
+          "point_id": "404797c3-dc9b-59a5-a764-8da3ac3e4c7b"
+        },
+        {
+          "title": "data centre operator",
+          "uri": "http://data.europa.eu/esco/occupation/9729c0f3-c9bc-482e-ac59-a82ec3b67ba3",
+          "point_id": "2922786a-65ed-569d-a567-ef007c9ea45c"
+        },
+        {
+          "title": "big data archive librarian",
+          "uri": "http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed",
+          "point_id": "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc"
+        },
+        {
+          "title": "database designer",
+          "uri": "http://data.europa.eu/esco/occupation/8d9ec84d-cf2d-4179-87bc-335cda54a427",
+          "point_id": "0a521963-9c91-5a5d-882c-8f9e46e92055"
+        },
+        {
+          "title": "data warehouse designer",
+          "uri": "http://data.europa.eu/esco/occupation/1562c7a3-c7d9-419d-b9b6-db26610bcf84",
+          "point_id": "6fe80239-ac0c-54b7-b3e0-b00b1004fb25"
+        }
+      ]
+    },
+    {
+      "profile": "P11",
+      "expected": "web developer",
+      "expected_ranks": [
+        2
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.5,
+      "total_ms": 1994.21,
+      "stages": {
+        "bm25_ms": 1.21,
+        "embedding_ms": 300.64,
+        "qdrant_ms": 8.68,
+        "rrf_ms": 0.08,
+        "reranking_ms": 1683.32,
+        "cosine_completion_ms": 0.01
+      },
+      "sources": [
+        {
+          "title": "user interface developer",
+          "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+          "point_id": "e6105132-d8d1-5390-a032-0fed3af7232b"
+        },
+        {
+          "title": "web developer",
+          "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+          "point_id": "2c2a181d-da63-5630-ae5d-7547d2f7663e"
+        },
+        {
+          "title": "web designer",
+          "uri": "http://data.europa.eu/esco/occupation/30ed83ba-cc89-4d9f-a59d-5c783c1da56e",
+          "point_id": "13b9576d-98e7-5366-a4fb-46079c89ba40"
+        },
+        {
+          "title": "webmaster",
+          "uri": "http://data.europa.eu/esco/occupation/dc8ef7da-d2c0-4474-96a0-6d0385eeec1e",
+          "point_id": "de940062-f053-59ed-a095-a7a81f1e7e37"
+        },
+        {
+          "title": "web content manager",
+          "uri": "http://data.europa.eu/esco/occupation/a74f6c51-37e5-423e-aa5b-044e98663027",
+          "point_id": "f9b9f4e5-3e01-5035-b3d1-177ba96e3bcc"
+        }
+      ]
+    },
+    {
+      "profile": "P12",
+      "expected": "ICT network engineer",
+      "expected_ranks": [
+        5
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.2,
+      "total_ms": 2419.14,
+      "stages": {
+        "bm25_ms": 8.68,
+        "embedding_ms": 256.15,
+        "qdrant_ms": 10.64,
+        "rrf_ms": 0.08,
+        "reranking_ms": 2151.01,
+        "cosine_completion_ms": 0.01
+      },
+      "sources": [
+        {
+          "title": "ICT network technician",
+          "uri": "http://data.europa.eu/esco/occupation/64c7d461-152c-477f-a8e2-c2c537e9d617",
+          "point_id": "a01cbe0d-65ee-5246-a4ea-41eda6e098a3"
+        },
+        {
+          "title": "communication infrastructure maintainer",
+          "uri": "http://data.europa.eu/esco/occupation/2ef000b1-8058-4e5a-9646-c5d4e7dbfdae",
+          "point_id": "663070b8-5d6c-5b4e-8bed-0a466ae24ea1"
+        },
+        {
+          "title": "ICT network architect",
+          "uri": "http://data.europa.eu/esco/occupation/e0b544dd-b621-4126-a55e-054af25c6ea0",
+          "point_id": "3aa7d7c9-6f61-5541-8ef8-b8ee7154b826"
+        },
+        {
+          "title": "ICT network administrator",
+          "uri": "http://data.europa.eu/esco/occupation/81480b40-a318-47f3-9b2c-56b69ed67d95",
+          "point_id": "77598b44-b604-5de8-b1ea-abe7fa4e6ee3"
+        },
+        {
+          "title": "ICT network engineer",
+          "uri": "http://data.europa.eu/esco/occupation/cf2b03cd-feb7-4f47-90f6-ff1ed6016d3d",
+          "point_id": "9b3062ba-50be-5f16-a537-82b97f5c673f"
+        }
+      ]
+    },
+    {
+      "profile": "P13",
+      "expected": "cybersecurity risk manager",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 2250.43,
+      "stages": {
+        "bm25_ms": 6.64,
+        "embedding_ms": 523.87,
+        "qdrant_ms": 12.15,
+        "rrf_ms": 0.06,
+        "reranking_ms": 1699.35,
+        "cosine_completion_ms": 13.43
+      },
+      "sources": [
+        {
+          "title": "cybersecurity risk manager",
+          "uri": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+          "point_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2"
+        },
+        {
+          "title": "cyber incident responder",
+          "uri": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+          "point_id": "b79177a1-dc0f-5000-8015-e557af02296c"
+        },
+        {
+          "title": "security consultant",
+          "uri": "http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d",
+          "point_id": "5d0008f9-bb2a-5d61-b478-8005b1c6b598"
+        },
+        {
+          "title": "ICT resilience manager",
+          "uri": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+          "point_id": "1715bdc7-38de-5406-8035-c2479df678fb"
+        },
+        {
+          "title": "chief ICT security officer",
+          "uri": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+          "point_id": "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54"
+        }
+      ]
+    },
+    {
+      "profile": "P14",
+      "expected": "robotics engineer",
+      "expected_ranks": [
+        3
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "reciprocal_rank": 0.3333333333333333,
+      "total_ms": 2918.19,
+      "stages": {
+        "bm25_ms": 1.33,
+        "embedding_ms": 451.54,
+        "qdrant_ms": 23.59,
+        "rrf_ms": 0.07,
+        "reranking_ms": 2429.8,
+        "cosine_completion_ms": 5.79
+      },
+      "sources": [
+        {
+          "title": "robotics engineering technician",
+          "uri": "http://data.europa.eu/esco/occupation/7833d5cd-873d-4fdd-b2f8-9762d68494a7",
+          "point_id": "9781884c-bb1f-5d35-923e-8ee722cb48b7"
+        },
+        {
+          "title": "automation engineering technician",
+          "uri": "http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04",
+          "point_id": "119d09d1-fc60-5fe9-9ae7-7882a28f9816"
+        },
+        {
+          "title": "robotics engineer",
+          "uri": "http://data.europa.eu/esco/occupation/551a6797-3ca9-41fc-9dca-9a982a8fd8a6",
+          "point_id": "c0332cb5-4790-51ad-a369-cd549bcb78fe"
+        },
+        {
+          "title": "automation engineering technician",
+          "uri": "http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04",
+          "point_id": "68c30006-6d57-592f-baa3-954469c0fb1e"
+        },
+        {
+          "title": "industrial robot controller",
+          "uri": "http://data.europa.eu/esco/occupation/5001506f-dd7d-4801-92ac-6f7e93b45133",
+          "point_id": "c9575433-5c2d-5439-aaf7-fd506f5b69f7"
+        }
+      ]
+    },
+    {
+      "profile": "P15",
+      "expected": "embedded systems security engineer",
+      "expected_ranks": [
+        1
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "reciprocal_rank": 1.0,
+      "total_ms": 2116.8,
+      "stages": {
+        "bm25_ms": 3.09,
+        "embedding_ms": 424.99,
+        "qdrant_ms": 16.21,
+        "rrf_ms": 0.07,
+        "reranking_ms": 1670.2,
+        "cosine_completion_ms": 3.78
+      },
+      "sources": [
+        {
+          "title": "embedded systems security engineer",
+          "uri": "http://data.europa.eu/esco/occupation/1c5a896a-e010-4217-a29a-c44db26e25da",
+          "point_id": "411b3a4f-deb9-5698-a7f2-b8c6aded73ce"
+        },
+        {
+          "title": "ethical hacker",
+          "uri": "http://data.europa.eu/esco/occupation/76ef0a87-6afe-4560-b5d0-9a086abe45c5",
+          "point_id": "648afa2c-f934-5eed-bc10-3161a678756b"
+        },
+        {
+          "title": "embedded systems software developer",
+          "uri": "http://data.europa.eu/esco/occupation/57af9090-55b4-4911-b2d0-86db01c00b02",
+          "point_id": "a90d0431-2009-550a-9e6f-a4d8ca972408"
+        },
+        {
+          "title": "industrial mobile devices software developer",
+          "uri": "http://data.europa.eu/esco/occupation/bb6198c4-1d3e-40b9-9cc4-ad2dd9d7c74b",
+          "point_id": "f2dc3b15-670a-53e0-b10e-b310f038854e"
+        },
+        {
+          "title": "electronics engineering technician",
+          "uri": "http://data.europa.eu/esco/occupation/27811419-407f-4868-a388-2f7df7aafd91",
+          "point_id": "da069146-0580-5374-847e-3e37b300e6c0"
+        }
+      ]
+    }
+  ]
+}
