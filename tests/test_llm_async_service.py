@@ -71,6 +71,9 @@ async def test_build_payload(service):
     assert payload["stream"] is True
     assert QUERY in payload["prompt"]
     assert "data analyst" in payload["prompt"]
+    assert "matching source number" in payload["prompt"]
+    assert "Réponds exclusivement en français" in payload["prompt"]
+    assert "Do not list declared skills as missing" in payload["prompt"]
     assert "[SOURCE 1]" in payload["prompt"]
     assert "USER INPUT:" in payload["prompt"]
     assert "Answer in English" not in payload["prompt"]

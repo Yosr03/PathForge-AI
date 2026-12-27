@@ -55,7 +55,8 @@ def test_build_citations():
 def test_select_context():
     chunks = [{"text": f"Chunk {i}", "score": 0.9 - i * 0.1} for i in range(10)]
     selected = select_context("Test query", chunks)
-    assert len(selected) <= 5
+    assert len(selected) == 5
+    assert [doc["text"] for doc in selected] == [f"Chunk {i}" for i in range(5)]
 
 
 @pytest.mark.asyncio

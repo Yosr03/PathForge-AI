@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import { displayOccupation } from "@/lib/escoLocalization";
 
 import { useEffect, useState } from "react";
 import { BookOpen, X, ExternalLink } from "lucide-react";
@@ -61,7 +63,7 @@ export default function HistoricalSourceDrawer({
           <p role="status">Chargement de la source...</p>
         ) : (
           <>
-            <h3>{source.metadata.title}</h3>
+            <h3>{source.metadata.title ? displayOccupation(source.metadata.title) : "Source ESCO"}</h3>
 
             <div className="source-tags">
               <span className="pill">
@@ -76,7 +78,7 @@ export default function HistoricalSourceDrawer({
             </div>
 
             <div className="source-metadata">
-              <span>Identifiant du chunk</span>
+              <span>Identifiant du fragment</span>
               <code>{source.chunk_id}</code>
 
               <span>Index</span>
@@ -90,6 +92,9 @@ export default function HistoricalSourceDrawer({
               Scores de recherche historiques non disponibles.
             </p>
 
+            <p className="tiny">
+              Texte original du document ESCO en anglais.
+            </p>
             <div className="source-content">
               {source.content}
             </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Activity,
@@ -35,32 +35,50 @@ export default function AnalyticsDashboard({
     return null;
   }
 
+  const timings = metrics.ollama_timings_ms;
+  const evalMs = timings?.eval;
+
   const throughput =
     typeof metrics.eval_count === "number" &&
-    typeof metrics.generation_ms === "number" &&
-    metrics.generation_ms > 0
-      ? metrics.eval_count /
-        (metrics.generation_ms / 1000)
+    typeof evalMs === "number" &&
+    Number.isFinite(evalMs) && evalMs > 0
+      ? metrics.eval_count / (evalMs / 1000)
       : null;
+
+  const cosineScores = metrics.sources
+    .map(source => source.metadata.cosine_score)
+    .filter((score): score is number =>
+      typeof score === "number" && Number.isFinite(score)
+    );
+
+  const meanCosine = cosineScores.length
+    ? cosineScores.reduce((sum, score) => sum + score, 0) / cosineScores.length
+    : null;
 
   const indicators = [
     {
-      label: "TTFT backend",
-      value: formatTime(metrics.ttft_ms),
-      icon: Zap,
-      description: "Temps avant le premier token",
+      label: "Similarite cosinus moyenne",
+      value: meanCosine === null ? "N/D" : meanCosine.toFixed(4),
+      icon: Gauge,
+      description: `Sur ${cosineScores.length} sources avec score disponible`,
     },
     {
-      label: "Retrieval",
+      label: "Premier jeton côté serveur",
+      value: formatTime(metrics.ttft_ms),
+      icon: Zap,
+      description: "Temps avant le premier jeton",
+    },
+    {
+      label: "Recherche documentaire",
       value: formatTime(metrics.retrieval_ms),
       icon: Database,
       description: "Recherche documentaire",
     },
     {
-      label: "Generation",
+      label: "Génération",
       value: formatTime(metrics.generation_ms),
       icon: Cpu,
-      description: "Generation de la reponse",
+      description: "Appel LLM complet (chargement, prompt, decodage)",
     },
     {
       label: "Latence totale",
@@ -69,32 +87,46 @@ export default function AnalyticsDashboard({
       description: "Traitement backend complet",
     },
     {
-      label: "Tokens generes",
+      label: "Jetons générés",
       value: metrics.eval_count ?? "N/D",
       icon: FileText,
-      description: "Tokens de sortie du modele",
+      description: "Jetons de sortie du modèle",
     },
     {
-      label: "Debit moyen",
+      label: "Débit moyen",
       value: throughput === null
         ? "N/D"
         : `${throughput.toFixed(1)} t/s`,
       icon: Gauge,
-      description: "Tokens par seconde de generation",
+      description: "Tokens par seconde (temps de decodage Ollama)",
     },
   ];
 
   const phases = [
+    ...(typeof metrics.translation_ms === "number" &&
+      metrics.translation_ms > 0
+      ? [{
+          label: metrics.query_translation === "fallback"
+            ? "Préparation linguistique (repli)"
+            : "Traduction de la requête",
+          value: metrics.translation_ms,
+          color: "#9475d6",
+        }]
+      : []),
     {
-      label: "Retrieval",
+      label: "Recherche documentaire",
       value: metrics.retrieval_ms,
       color: "#416cc7",
     },
-    {
-      label: "Generation",
-      value: metrics.generation_ms,
-      color: "#68a9df",
-    },
+    ...(timings && [timings.load, timings.prompt_eval, timings.eval].every(
+      (value) => typeof value === "number" && Number.isFinite(value) && value >= 0,
+    ) ? [
+      { label: "Chargement du modele", value: timings.load, color: "#b68add" },
+      { label: "Traitement du prompt", value: timings.prompt_eval, color: "#e1a13d" },
+      { label: "Generation des tokens", value: timings.eval, color: "#34a880" },
+    ] : [
+      { label: "Generation LLM totale", value: metrics.generation_ms, color: "#68a9df" }
+    ]),
     {
       label: "Persistance",
       value: metrics.persistence_ms,
@@ -207,7 +239,7 @@ export default function AnalyticsDashboard({
           </div>
 
           <div>
-            <span>TTFT navigateur</span>
+            <span>Premier jeton côté navigateur</span>
             <strong>{formatTime(browserTtft)}</strong>
           </div>
 
@@ -215,15 +247,15 @@ export default function AnalyticsDashboard({
             <span>Persistance PostgreSQL</span>
             <strong>
               {metrics.persisted
-                ? "Confirmee"
-                : "Non confirmee"}
+                ? "Confirmée"
+                : "Non enregistree"}
             </strong>
           </div>
 
           <div>
-            <span>Fin de generation</span>
+            <span>Fin de génération</span>
             <strong>
-              {metrics.done_reason ?? "N/D"}
+              {metrics.done_reason === "stop" ? "Terminée normalement" : metrics.done_reason === "length" ? "Limite de longueur atteinte" : metrics.done_reason ? "Autre motif" : "Non disponible"}
             </strong>
           </div>
         </div>

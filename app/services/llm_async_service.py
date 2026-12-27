@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import re
 import time
 from collections.abc import AsyncGenerator
 from typing import Any
@@ -69,6 +70,63 @@ class AsyncLLMService:
                 "num_ctx": 4096,
             },
         }
+
+    async def translate_for_retrieval(self, query: str) -> str | None:
+        """Translate the full query for retrieval, without answering it."""
+        if not self.ready:
+            return None
+
+        instruction = (
+            "Translate the following text into English. "
+            "Preserve all skills, tools, experiences and the final question. "
+            "Do not answer, summarize or add information. "
+            "Return only the complete English translation.\n\n" + query
+        )
+
+        payload = {
+            "model": self.model_name,
+            "prompt": instruction,
+            "stream": False,
+            "options": {
+                "temperature": 0,
+                "num_ctx": 4096,
+                "num_predict": 512,
+            },
+        }
+
+        try:
+            async with asyncio.timeout(60):
+                response = await self._client.post(
+                    OLLAMA_URL,
+                    json=payload,
+                )
+                response.raise_for_status()
+                result = response.json()
+
+            if not isinstance(result, dict):
+                return None
+
+            if result.get("error") or result.get("done") is not True:
+                return None
+
+            if result.get("done_reason") == "length":
+                return None
+
+            translated = result.get("response")
+
+            if not isinstance(translated, str):
+                return None
+
+            translated = translated.strip()
+
+            if not translated or translated == query.strip():
+                return None
+
+            return translated
+
+        except (httpx.HTTPError, TimeoutError, ValueError):
+            logger.warning("Query translation failed; using original query.")
+            return None
 
     async def stream(
         self,
@@ -170,3 +228,70 @@ class AsyncLLMService:
             self._close_task = asyncio.create_task(self._close_client())
 
         await asyncio.shield(self._close_task)
+
+
+def is_french_query(query: str) -> bool:
+    """Lightweight language heuristic for the French interface."""
+    lowered = query.casefold()
+
+    if any(
+        char in lowered
+        for char in "\u00e0\u00e2\u00e7\u00e9\u00e8\u00ea\u00eb\u00ee\u00ef\u00f4\u00f9\u00fb"
+    ):
+        return True
+
+    words = set(re.findall(r"[^\W\d_]+", lowered))
+
+    markers = {
+        "quel",
+        "quelle",
+        "quels",
+        "quelles",
+        "comment",
+        "bonjour",
+        "competences",
+        "metier",
+        "metiers",
+        "formation",
+        "formations",
+    }
+
+    common = {
+        "je",
+        "mon",
+        "mes",
+        "des",
+        "les",
+        "une",
+        "avec",
+        "dans",
+        "pour",
+        "suis",
+        "vous",
+        "nous",
+        "et",
+        "que",
+        "du",
+        "aux",
+    }
+
+    return bool(words & markers) or len(words & common) >= 2
+
+
+async def prepare_retrieval_query(
+    query: str,
+    llm_service: AsyncLLMService,
+) -> tuple[str, float, str]:
+    if not is_french_query(query):
+        return query, 0.0, "not_needed"
+
+    started = time.perf_counter()
+
+    translated = await llm_service.translate_for_retrieval(query)
+
+    duration = round((time.perf_counter() - started) * 1000, 2)
+
+    if translated:
+        return translated, duration, "translated"
+
+    return query, duration, "fallback"

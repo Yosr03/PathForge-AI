@@ -240,3 +240,118 @@ sur les trois profils évalués. Answer Relevance et la
 majorité des objectifs de latence restent non conformes.
 Les résultats constituent une base mesurée pour les
 prochaines étapes du projet PathForge AI.
+
+---
+
+<!-- FINAL_VALIDATION_START -->
+
+## Validation finale du projet — 27 décembre 2026
+
+### Périmètre opérationnel
+
+PathForge AI accompagne les étudiants dans leur orientation
+professionnelle à partir de leurs compétences, formations,
+projets, expériences et ambitions déclarés.
+
+La version finale utilise le référentiel réel ESCO v1.2.1 :
+
+- 3 039 métiers uniques.
+- 5 182 chunks documentaires.
+- Embeddings BGE-M3 de dimension 1024.
+- Recherche hybride Qdrant et BM25 en parallèle.
+- Fusion RRF avec k = 60.
+- Reranking MiniLM et sélection des cinq meilleurs chunks.
+- Génération locale via Ollama et Gemma2:2b.
+- Backend FastAPI asynchrone et streaming SSE.
+- Frontend Next.js conteneurisé.
+- Authentification et historique privé dans PostgreSQL.
+- Mode invité sans persistance des conversations.
+- Analyse des compétences et parcours de progression.
+- Citations interactives et consultation des sources originales.
+- Télémétrie issue des mesures réelles du système.
+
+Le corpus documentaire original reste en anglais.
+La traduction interne de la requête permet la recherche
+à partir de questions en français.
+
+Un glossaire local partiel couvre 37 métiers et 77 compétences.
+Les correspondances bilingues sont exactes et ne créditent
+pas automatiquement les compétences inconnues.
+
+Les traductions de présentation ne constituent pas
+une traduction officielle intégrale du référentiel ESCO.
+
+### Résultats réels
+
+| Indicateur | Résultat | Objectif |
+|---|---:|---|
+| Pytest | 306 réussis, 0 échec | Atteint |
+| Couverture | 80,97 % | >= 80 % : atteint |
+| Ruff | 0 erreur | Atteint |
+| Mypy | 0 erreur sur 40 fichiers | Atteint |
+| Validation fonctionnelle réelle | 22/22 | Atteint |
+| Authentification et isolation | 32/32 | Atteint |
+| Faithfulness | 1,0000 | >= 0,85 : atteint |
+| Answer Relevancy | 0,5907 | >= 0,80 : non atteint |
+| Context Recall | 1,0000 | >= 0,80 : atteint |
+| Hit@5 bilingue | 3/3 profils | Échantillon limité |
+
+Les métriques Ragas concernent trois réponses réellement
+générées par le pipeline bilingue avec cinq chunks.
+Gemma2:2b est utilisé comme juge local, ce qui limite
+l'indépendance de cette évaluation.
+
+### Performances observées
+
+| Mesure | Valeur |
+|---|---:|
+| Analyse des compétences en anglais | 24,47 ms |
+| Analyse des compétences en français | 9,75 ms |
+| RAG bilingue complet, moyenne de trois profils | 100,26 s |
+| Suite Pytest avec couverture | 21,06 s |
+
+L'analyse structurée des compétences ne nécessite
+pas de génération LLM.
+
+La génération conversationnelle reste significativement
+plus lente sur Intel Core i7-7500U avec exécution CPU.
+
+La réduction du contexte de génération a été expérimentée.
+Elle a entraîné la perte d'une citation sur trois profils.
+La configuration précédente a été restaurée afin de
+privilégier la qualité documentaire.
+
+Les mesures ponctuelles ne constituent pas une garantie
+de performance générale.
+
+### Limites et périmètre non réalisé
+
+- Le seuil de pertinence Answer Relevancy reste non atteint.
+- La génération réelle ne respecte pas les objectifs
+  de latence du cours.
+- La suite complète ne satisfait pas le seuil de trois
+  secondes dans les mesures locales disponibles.
+- Le backend dépasse l'objectif de taille de 350 Mo.
+- Le reranker MiniLM remplace le modèle BGE proposé
+  dans le cours afin de limiter les ressources CPU.
+- Le corpus d'offres d'emploi, le parsing automatique
+  de CV et GraphRAG restent des perspectives.
+- Kubernetes est une option d'excellence et ne fait
+  pas partie du déploiement retenu.
+- La couverture linguistique du glossaire reste partielle.
+
+Les compétences déclarées ne constituent pas une
+certification professionnelle. Les scores documentaires
+ne représentent pas une probabilité de réussite.
+
+### Traçabilité
+
+- `data/benchmark/session7_final_functional.json`
+- `data/benchmark/session7_auth_isolation.json`
+- `data/benchmark/session7_final_rag_fr_translated.json`
+- `data/benchmark/session7_final_ragas_metrics.json`
+
+Le dernier état de la CI doit être vérifié après
+publication de cette version sur GitHub.
+
+<!-- FINAL_VALIDATION_END -->

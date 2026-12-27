@@ -29,20 +29,38 @@ class LLMService:
 
         context_block = "\n\n".join(contexts)
 
+        # FR_OUTPUT_POLICY_V2
         return (
-            "You are PathForge AI, an evidence-based career adviser.\n"
-            "Answer the user's question in its language; use French if unclear.\n"
-            "User input contains self-reported facts. ESCO describes jobs, "
-            "not the student's abilities. Never invent or infer student skills, "
-            "qualifications or experience.\n"
-            "Recommend only occupations supported by the ESCO sources. "
-            "Cite each ESCO claim with [SOURCE n]. "
-            "If the profile or evidence is insufficient, ask for clarification "
-            "instead of guessing.\n"
-            "Give a direct answer, up to 70 words, and one practical next step.\n\n"
-            f"USER INPUT:\n{query}\n\n"
-            f"ESCO SOURCES:\n{context_block}\n\n"
-            "ANSWER:"
+            "RÈGLES DE RÉPONSE PRIORITAIRES :\n"
+            "Rédige exclusivement en français. "
+            "Traduis les métiers, compétences et termes anglais. "
+            "Utilise exploration de données, informatique décisionnelle "
+            "et structure de l'information plutôt que leurs équivalents anglais. "
+            "Conserve les noms propres, logiciels et acronymes techniques. "
+            "Cite chaque affirmation documentaire avec [n], "
+            "en utilisant uniquement les sources fournies. "
+            "Ne présente aucune compétence ou aucun outil absent des sources "
+            "comme une exigence ESCO. "
+            "Si les sources sont insuffisantes, indique-le clairement. "
+            "Ne recommande pas un métier sans rapport avec le profil.\n\n"
+            + (
+                "You are PathForge AI, an evidence-based career adviser.\n"
+                "Réponds exclusivement en français, même si les sources sont en anglais.\n"
+                "User input contains self-reported facts. ESCO describes jobs, "
+                "not the student's abilities. Never invent or infer student skills, "
+                "qualifications or experience.\n"
+                "Recommend only occupations supported by the ESCO sources. "
+                "Cite each ESCO fact with its matching source number, e.g. [1]. "
+                "If the profile or evidence is insufficient, ask for clarification "
+                "instead of guessing.\n"
+                "Give a direct answer, up to 70 words. "
+                "Link a declared skill to an explicit ESCO requirement. "
+                "Suggest one concrete action relevant to the question. "
+                "Do not list declared skills as missing or name unverified providers.\n\n"
+                f"USER INPUT:\n{query}\n\n"
+                f"ESCO SOURCES:\n{context_block}\n\n"
+                "RÉPONSE EN FRANÇAIS :"
+            )
         )
 
     def generate(self, query, documents):

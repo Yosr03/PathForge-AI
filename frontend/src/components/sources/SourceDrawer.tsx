@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import { displayOccupation } from "@/lib/escoLocalization";
 
 import { useEffect, useState } from "react";
 import {
@@ -35,6 +37,7 @@ export default function SourceDrawer({
     useState<SourceResult | null>(null);
 
   const [attempt, setAttempt] = useState(0);
+  const [copyStatus, setCopyStatus] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,6 +77,13 @@ export default function SourceDrawer({
   const metadata =
     document?.metadata ?? source.metadata;
 
+  const rawRerank = source.metadata.rerank_score;
+
+  const normalizedRerank =
+    typeof rawRerank === "number" && Number.isFinite(rawRerank)
+      ? 1 / (1 + Math.exp(-rawRerank))
+      : undefined;
+
   const scores = [
     {
       label: "Score de citation (RRF)",
@@ -84,12 +94,12 @@ export default function SourceDrawer({
       value: source.metadata.cosine_score,
     },
     {
-      label: "Fusion RRF",
-      value: source.metadata.rrf_score,
+      label: "Cross-Encoder (score brut)",
+      value: rawRerank,
     },
     {
-      label: "Reranking",
-      value: source.metadata.rerank_score,
+      label: "Cross-Encoder (normalise 0-1)",
+      value: normalizedRerank,
     },
   ].filter(
     (item) =>
@@ -102,6 +112,15 @@ export default function SourceDrawer({
 
   const safeUri =
     /^https?:\/\//i.test(uri) ? uri : null;
+
+  async function copyReference() {
+    try {
+      await navigator.clipboard.writeText(`${uri}\nChunk: ${source.chunk_id}`);
+      setCopyStatus("Reference copiee.");
+    } catch {
+      setCopyStatus("Copie indisponible.");
+    }
+  }
 
   return (
     <section
@@ -130,7 +149,7 @@ export default function SourceDrawer({
         </div>
 
         <h3>
-          {metadata.title ?? "Source ESCO"}
+          {metadata.title ? displayOccupation(metadata.title) : "Source ESCO"}
         </h3>
 
         <div className="source-tags">
@@ -144,16 +163,16 @@ export default function SourceDrawer({
 
           {metadata.type && (
             <span className="pill">
-              {metadata.type}
+              {metadata.type === "occupation" ? "Métier" : metadata.type === "skill" ? "Compétence" : "Autre type"}
             </span>
           )}
         </div>
 
         <div className="source-metadata">
-          <span>Identifiant du chunk</span>
+          <span>Identifiant du fragment</span>
           <code>{source.chunk_id}</code>
 
-          <span>Index du chunk</span>
+          <span>Index du fragment</span>
           <strong>
             {metadata.chunk_index ?? "Non disponible"}
           </strong>
@@ -169,9 +188,21 @@ export default function SourceDrawer({
             rel="noopener noreferrer"
             className="secondary source-link"
           >
-            Consulter la reference
+            Consulter la référence
             <ExternalLink size={14} />
           </a>
+        )}
+
+        <button
+          type="button"
+          className="secondary source-link"
+          onClick={copyReference}
+        >
+          Copier la reference
+        </button>
+
+        {copyStatus && (
+          <p className="tiny" role="status">{copyStatus}</p>
         )}
 
         <hr />
@@ -196,9 +227,9 @@ export default function SourceDrawer({
         </div>
 
         <p className="tiny">
-          Ces scores mesurent la pertinence
-          documentaire, pas la probabilite
-          de reussite professionnelle.
+          Le score Cross-Encoder normalise est obtenu par sigmoide du score brut.
+          Il indique une pertinence documentaire relative, pas une probabilite
+          calibree ni une probabilite de reussite professionnelle.
         </p>
 
         <hr />
@@ -207,7 +238,7 @@ export default function SourceDrawer({
           <FileText size={17} />
           <strong>
             {document
-              ? "Contenu integral"
+              ? "Contenu intégral"
               : "Extrait documentaire"}
           </strong>
         </div>
@@ -231,12 +262,15 @@ export default function SourceDrawer({
                 setAttempt((value) => value + 1);
               }}
             >
-              Reessayer
+              Réessayer
             </button>
           </div>
         )}
 
-        <div className="source-content">
+        <p className="tiny">
+              Texte original du document ESCO en anglais.
+            </p>
+            <div className="source-content">
           {document?.content ??
             source.content_snippet}
         </div>

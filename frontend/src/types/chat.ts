@@ -1,4 +1,4 @@
-﻿
+
 import type { ChunkCitation } from "./source";
 
 export interface QueryRequest {
@@ -19,6 +19,8 @@ export interface SourcesEvent {
   session_id: string;
   chunks: ChunkCitation[];
   retrieval_ms: number;
+  translation_ms?: number;
+  query_translation?: "translated" | "fallback" | "not_needed";
 }
 
 export interface TokenEvent {
@@ -39,12 +41,21 @@ export interface DoneEvent {
   sources: ChunkCitation[];
   ttft_ms: number | null;
   retrieval_ms: number;
+  translation_ms?: number;
+  query_translation?: "translated" | "fallback" | "not_needed";
   llm_ttft_ms: number | null;
   generation_ms: number | null;
   model: string | null;
   prompt_eval_count: number | null;
   eval_count: number | null;
   done_reason: string | null;
+  prompt_bytes?: number | null;
+  ollama_timings_ms?: {
+    load?: number | null;
+    prompt_eval?: number | null;
+    eval?: number | null;
+    total?: number | null;
+  } | null;
 }
 
 export interface ErrorEvent {

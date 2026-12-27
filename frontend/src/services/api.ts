@@ -130,7 +130,11 @@ export async function streamChat(
         }
 
         if (event.type === "error") {
-          throw new ApiError(event.message);
+          throw new ApiError(
+            event.code === "NO_RELEVANT_DOCUMENTS"
+              ? "Aucun document ESCO pertinent trouvé."
+              : "Impossible de terminer la demande. Veuillez réessayer."
+          );
         }
 
         if (event.type === "done") {

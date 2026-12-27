@@ -1,0 +1,115 @@
+{
+  "timestamp": "2026-12-27T15:02:32.150202",
+  "validation_type": "real_production_functional_validation",
+  "passed": 22,
+  "total": 22,
+  "checks": [
+    {
+      "name": "Production services healthy",
+      "passed": true
+    },
+    {
+      "name": "Frontend / HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "Frontend /assistant HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "Frontend /careers HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "Frontend /skills HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "Frontend /roadmap HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "Frontend /profile HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "Guest private history denied",
+      "passed": true
+    },
+    {
+      "name": "Original source available",
+      "passed": true
+    },
+    {
+      "name": "Original chunk ID preserved",
+      "passed": true
+    },
+    {
+      "name": "Original occupation URI preserved",
+      "passed": true
+    },
+    {
+      "name": "Full original document available",
+      "passed": true
+    },
+    {
+      "name": "ESCO version preserved",
+      "passed": true
+    },
+    {
+      "name": "Empty profile receives no matched skills",
+      "passed": true
+    },
+    {
+      "name": "English skills matched correctly",
+      "passed": true
+    },
+    {
+      "name": "French skills matched correctly",
+      "passed": true
+    },
+    {
+      "name": "Same French and English coverage",
+      "passed": true
+    },
+    {
+      "name": "No duplicate skill counting",
+      "passed": true
+    },
+    {
+      "name": "Unknown skill not credited",
+      "passed": true
+    },
+    {
+      "name": "Original French declarations preserved",
+      "passed": true
+    },
+    {
+      "name": "Bilingual matching method reported",
+      "passed": true
+    },
+    {
+      "name": "Unknown occupation rejected",
+      "passed": true
+    }
+  ],
+  "translated_occupations": 37,
+  "translated_skills": 77,
+  "skill_gap": {
+    "occupation_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "english_skills": [
+      "digital data processing",
+      "information structure",
+      "business intelligence"
+    ],
+    "french_skills": [
+      "traitement numérique des données",
+      "structure de l’information",
+      "informatique décisionnelle"
+    ],
+    "english_latency_ms": 24.47,
+    "french_latency_ms": 9.75,
+    "essential_coverage_percent": 8.33
+  },
+  "source_content_characters": 1260
+}

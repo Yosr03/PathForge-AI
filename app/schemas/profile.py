@@ -54,7 +54,7 @@ class SkillGapResponse(BaseModel):
     occupation_title: str
     source: str
 
-    matching_method: Literal["normalized_exact_v1"]
+    matching_method: Literal["normalized_exact_v1", "normalized_exact_bilingual_v2"]
 
     declared_skills: list[str]
     unmatched_declared_skills: list[str]

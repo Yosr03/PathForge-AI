@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 
 
 
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useChatStream } from "@/hooks/useChatStream";
 import { useStudentProfile } from "@/hooks/useStudentProfile";
 import { usePanelPreference } from "@/hooks/usePanelPreference";
@@ -25,6 +26,8 @@ const suggestions = [
 ];
 
 export default function ChatWindow() {
+  const { status: authenticationStatus } = useAuth();
+  const hasAccount = authenticationStatus === "authenticated";
   const { profile } = useStudentProfile();
 
   const {
@@ -46,9 +49,12 @@ export default function ChatWindow() {
   const [historyOpen, setHistoryOpen] =
     usePanelPreference("history");
 
+  const historyVisible = hasAccount && historyOpen;
+
 
 
   const [useProfile, setUseProfile] = useState(true);
+  const [profileNotice, setProfileNotice] = useState(false);
 
   const [selectedSource, setSelectedSource] =
     useState<ChunkCitation | null>(null);
@@ -95,9 +101,25 @@ export default function ChatWindow() {
   function handleSend(question: string) {
     if (busy) return;
 
+    const hasProfile = [
+      profile.field,
+      profile.skills,
+      profile.projects,
+      profile.goals,
+    ].some(value => value.trim().length > 0);
+
+    if (
+      suggestions.includes(question.trim()) &&
+      (!useProfile || !hasProfile)
+    ) {
+      setProfileNotice(true);
+      return;
+    }
+
+    setProfileNotice(false);
     clearSources();
 
-    if (!useProfile) {
+    if (!useProfile || !hasProfile) {
       void sendMessage(question);
       return;
     }
@@ -130,6 +152,7 @@ export default function ChatWindow() {
   }
 
   function handleNewChat() {
+    setProfileNotice(false);
     clearSources();
     newChat();
 
@@ -140,6 +163,7 @@ export default function ChatWindow() {
 
   function handleRestore(id: string) {
     if (busy) return;
+    setProfileNotice(false);
 
     clearSources();
 
@@ -161,10 +185,10 @@ export default function ChatWindow() {
 
   return (
     <div
-      className={`app ${historyOpen ? "" : "noL"} noR`}
+      className={`app ${historyVisible ? "" : "noL"} noR`}
       id="app"
     >
-      {historyOpen && (
+      {historyVisible && (
         <ChatHistory
           activeSessionId={activeSessionId}
           busy={busy}
@@ -174,7 +198,7 @@ export default function ChatWindow() {
         />
       )}
 
-      {historyOpen && (
+      {historyVisible && (
         <button
           className="scrim"
           aria-label="Fermer les panneaux"
@@ -186,17 +210,29 @@ export default function ChatWindow() {
 
       <section className="center">
         <div className="bar">
-          <button
-            className="ico"
-            onClick={toggleHistory}
-            aria-expanded={historyOpen}
-          >
-            ☰ Historique
-          </button>
+
+          {hasAccount ? (
+            <button
+              className="ico"
+              onClick={toggleHistory}
+              aria-expanded={historyVisible}
+            >
+              Historique
+            </button>
+          ) : (
+            <button
+              className="ico"
+              onClick={handleNewChat}
+              disabled={busy}
+              title="Commencer une nouvelle conversation temporaire"
+            >
+              Nouvelle conversation
+            </button>
+          )}
 
           <b>Assistant PathForge</b>
 
-          
+
         </div>
 
         <div
@@ -214,7 +250,7 @@ export default function ChatWindow() {
             ) : messages.length === 0 ? (
               <div className="empty">
                 <h2>
-                  Que voulez-vous devenir, {profile.name} ?
+                  {profile.name.trim() ? `Que voulez-vous devenir, ${profile.name} ?` : "Quel métier vous correspond ?"}
                 </h2>
 
                 <p>
@@ -247,6 +283,14 @@ export default function ChatWindow() {
           </div>
         </div>
 
+        {profileNotice && (
+          <div className="chat-status" role="status">
+            Renseignez et activez votre profil étudiant,
+            ou précisez votre formation et vos compétences
+            directement dans votre question.
+          </div>
+        )}
+
         {statusMessage && (
           <div className={`chat-status ${status}`} role="status">
             {statusMessage}
@@ -270,7 +314,7 @@ export default function ChatWindow() {
           />
         )}
 
-        
+
       </section>
 
       {(selectedSource || historicalSource) && (
@@ -305,6 +349,3 @@ export default function ChatWindow() {
     </div>
   );
 }
-
-
-
