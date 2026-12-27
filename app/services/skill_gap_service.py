@@ -1,5 +1,7 @@
+import json
 import re
 import unicodedata
+from pathlib import Path
 
 from app.schemas.profile import (
     SkillGapResponse,
@@ -69,12 +71,46 @@ def build_skill_group(
     )
 
 
+FR_SKILL_LABELS: dict[str, str] = json.loads(
+    Path(__file__).with_name("esco_localization_fr.json").read_text(encoding="utf-8")
+)["skills"]
+
+
+def bilingual_declared_skills(
+    skills: list[str],
+    known_keys: set[str],
+) -> tuple[dict[str, str], bool]:
+    aliases: dict[str, set[str]] = {}
+
+    for original, translated in FR_SKILL_LABELS.items():
+        original_key = normalize_skill(original)
+
+        if original_key in known_keys:
+            aliases.setdefault(normalize_skill(translated), set()).add(original_key)
+
+    declared: dict[str, str] = {}
+    translated_any = False
+
+    for skill in skills:
+        key = normalize_skill(skill)
+
+        if key not in known_keys:
+            candidates = aliases.get(key, set())
+
+            if len(candidates) == 1:
+                key = next(iter(candidates))
+                translated_any = True
+
+        if key and key not in declared:
+            declared[key] = skill
+
+    return declared, translated_any
+
+
 def calculate_skill_gap(
     occupation: dict,
     declared_skills: list[str],
 ) -> SkillGapResponse:
-
-    declared = unique_skills(declared_skills)
 
     essential = unique_skills(occupation["essential_skills"])
 
@@ -85,6 +121,7 @@ def calculate_skill_gap(
     }
 
     known_keys = set(essential) | set(optional)
+    declared, translated = bilingual_declared_skills(declared_skills, known_keys)
 
     unmatched = [label for key, label in declared.items() if key not in known_keys]
 
@@ -92,7 +129,9 @@ def calculate_skill_gap(
         occupation_uri=occupation["id"],
         occupation_title=occupation["title"],
         source=occupation["source"],
-        matching_method="normalized_exact_v1",
+        matching_method=(
+            "normalized_exact_bilingual_v2" if translated else "normalized_exact_v1"
+        ),
         declared_skills=list(declared.values()),
         unmatched_declared_skills=unmatched,
         essential=build_skill_group(

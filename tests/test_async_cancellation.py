@@ -132,7 +132,7 @@ async def test_concurrent_rag_initialization(mock_native_qdrant):
 @pytest.mark.asyncio
 async def test_cancelled_llm_close():
 
-    service = AsyncLLMService()
+    service = AsyncLLMService(transport=httpx.MockTransport(_unexpected_request))
 
     started = asyncio.Event()
     release = asyncio.Event()
@@ -198,7 +198,7 @@ class ControlledStream(httpx.AsyncByteStream):
 @pytest.mark.asyncio
 async def test_cancelled_llm_stream():
 
-    service = AsyncLLMService()
+    service = AsyncLLMService(transport=httpx.MockTransport(_unexpected_request))
 
     controlled_stream = ControlledStream()
 
@@ -295,3 +295,7 @@ def mock_native_qdrant():
         ),
     ):
         yield client
+
+
+def _unexpected_request(request):
+    raise AssertionError(f"Unexpected external HTTP request: {request.url}")

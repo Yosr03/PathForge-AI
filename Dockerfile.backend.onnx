@@ -1,0 +1,61 @@
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+
+RUN python -m venv /opt/venv
+
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY requirements-runtime-onnx.txt .
+
+RUN --mount=type=cache,target=/root/.cache/pip     python -m pip install -r requirements-runtime-onnx.txt     && python -m pip check
+
+
+# Remove non-runtime package files
+RUN find /opt/venv -type d -name __pycache__ \
+        -prune -exec rm -rf {} + \
+    && find /opt/venv/lib/python3.11/site-packages \
+        -type d -name tests -prune -exec rm -rf {} + \
+    && /opt/venv/bin/python -m pip check
+
+FROM python:3.11-slim AS runtime
+
+ENV PATH="/opt/venv/bin:$PATH"
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PATHFORGE_INFERENCE=onnx
+ENV PATHFORGE_RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
+ENV ONNX_MODEL_DIR=/models
+ENV ONNX_THREADS=2
+
+RUN apt-get update     && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*     && groupadd -g 10001 pathforge     && useradd -m -u 10001 -g 10001 pathforge
+
+COPY --from=builder /opt/venv /opt/venv
+
+WORKDIR /app
+
+COPY --chown=10001:10001 app/ ./app/
+
+USER 10001:10001
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=180s     CMD python -c "import urllib.request,json; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5))['status']=='healthy'"
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+FROM runtime AS qa
+
+USER root
+
+RUN python -m pip install pytest==9.2.0 pytest-asyncio==1.5.0
+
+COPY --chown=10001:10001 tests/ ./tests/
+COPY pytest.ini pyproject.toml ./
+
+ENV PATHFORGE_INFERENCE=torch
+ENV PATHFORGE_RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
+ENV PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+
+USER 10001:10001

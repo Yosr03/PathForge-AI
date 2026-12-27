@@ -20,7 +20,7 @@ DOCUMENTS = [
 
 @pytest_asyncio.fixture
 async def service():
-    instance = AsyncLLMService()
+    instance = AsyncLLMService(transport=httpx.MockTransport(_unexpected_request))
 
     try:
         yield instance
@@ -67,10 +67,24 @@ async def test_build_payload(service):
         stream=True,
     )
 
+    prompt = payload["prompt"]
+
     assert payload["model"] == "gemma2:2b"
     assert payload["stream"] is True
-    assert QUERY in payload["prompt"]
-    assert "data analyst" in payload["prompt"]
+
+    assert QUERY in prompt
+    assert DOCUMENTS[0]["text"] in prompt
+    assert "data analyst" in prompt
+
+    assert "[SOURCE 1]" in prompt
+    assert "matching source number" in prompt
+    assert "Never invent or infer student skills" in prompt
+    assert "Do not list declared skills as missing" in prompt
+    assert "R\u00e9ponds exclusivement en fran\u00e7ais" in prompt
+    assert "USER INPUT:" in prompt
+    assert "ESCO SOURCES:" in prompt
+    assert "Answer in English" not in prompt
+
     assert payload["options"]["temperature"] == 0
     assert payload["options"]["num_predict"] == 180
     assert payload["options"]["num_ctx"] == 4096
@@ -122,6 +136,10 @@ async def test_successful_stream(service):
                     "done": True,
                     "model": "gemma2:2b",
                     "prompt_eval_count": 120,
+                    "load_duration": 2_000_000,
+                    "prompt_eval_duration": 15_000_000,
+                    "eval_duration": 4_000_000,
+                    "total_duration": 21_000_000,
                     "eval_count": 2,
                     "done_reason": "stop",
                 },
@@ -148,6 +166,13 @@ async def test_successful_stream(service):
 
     assert metrics["model"] == "gemma2:2b"
     assert metrics["prompt_eval_count"] == 120
+    assert metrics["prompt_bytes"] > 0
+    assert metrics["ollama_timings_ms"] == {
+        "load": 2.0,
+        "prompt_eval": 15.0,
+        "eval": 4.0,
+        "total": 21.0,
+    }
     assert metrics["eval_count"] == 2
     assert metrics["done_reason"] == "stop"
 
@@ -298,3 +323,7 @@ async def test_stream_after_close(service):
         match="LLM service is closed",
     ):
         await collect_events(service)
+
+
+def _unexpected_request(request):
+    raise AssertionError(f"Unexpected external HTTP request: {request.url}")

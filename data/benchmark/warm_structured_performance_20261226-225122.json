@@ -1,0 +1,179 @@
+{
+  "timestamp": "2026-12-26T22:51:22.934627",
+  "benchmark_type": "real_warm_and_structured",
+  "skill_gap_latency_ms": 34.02,
+  "cold_optimized_ttft_ms": 67068.33,
+  "cold_optimized_total_ms": 75807.72,
+  "warm_optimized_ttft_ms": 28677.73,
+  "warm_optimized_total_ms": 38440.38,
+  "warm_ttft_gain_percent": 57.24,
+  "warm_total_gain_percent": 49.29,
+  "retrieval_ms": 1163.42,
+  "ollama_timings_ms": {
+    "load": 71.88,
+    "prompt_eval": 27471.91,
+    "eval": 9802.86,
+    "total": 37372.65
+  },
+  "prompt_tokens": 534,
+  "generated_tokens": 60,
+  "source_ids_equal_to_baseline": true,
+  "model": "gemma2:2b",
+  "answer": "To prepare for a Data Analyst role, focus on developing skills in **data processing, information structure, business intelligence, data mining, and statistical analysis**.  \n\n**Next step:**  Explore online resources and courses on these skills, such as those offered by Coursera or DataCamp. \n",
+  "real_skill_gap_response": {
+    "occupation_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "occupation_title": "data analyst",
+    "source": "ESCO v1.2.1",
+    "matching_method": "normalized_exact_v1",
+    "declared_skills": [
+      "Python",
+      "SQL",
+      "statistics"
+    ],
+    "unmatched_declared_skills": [
+      "Python",
+      "SQL"
+    ],
+    "essential": {
+      "total": 36,
+      "matched": [
+        {
+          "esco_skill": "statistics",
+          "declared_skill": "statistics"
+        }
+      ],
+      "not_declared": [
+        "digital data processing",
+        "information structure",
+        "business intelligence",
+        "data mining",
+        "documentation types",
+        "visual presentation techniques",
+        "data engineering",
+        "data visualisation software",
+        "information extraction",
+        "information categorisation",
+        "business analytics",
+        "resource description framework query language",
+        "query languages",
+        "information confidentiality",
+        "unstructured data",
+        "data quality assessment",
+        "data ethics",
+        "data science",
+        "data models",
+        "normalise data",
+        "use data processing techniques",
+        "interpret current data",
+        "establish data processes",
+        "execute analytical mathematical calculations",
+        "apply statistical analysis techniques",
+        "perform data mining",
+        "use databases",
+        "integrate ICT data",
+        "analyse big data",
+        "handle data samples",
+        "perform data cleansing",
+        "define data quality criteria",
+        "implement data quality processes",
+        "collect ICT data",
+        "manage data"
+      ],
+      "coverage_percent": 2.78
+    },
+    "optional": {
+      "total": 31,
+      "matched": [],
+      "not_declared": [
+        "marketing analytics",
+        "web analytics",
+        "MDX",
+        "information architecture",
+        "social network analysis",
+        "XQuery",
+        "database",
+        "image recognition",
+        "SPARQL",
+        "statistical modeling techniques",
+        "research design",
+        "game theory",
+        "multidisciplinary research",
+        "healthcare analytics",
+        "LDAP",
+        "data storage",
+        "online analytical processing",
+        "cloud technologies",
+        "LINQ",
+        "Hadoop",
+        "N1QL",
+        "gather data for forensic purposes",
+        "use spreadsheets software",
+        "manage quantitative data",
+        "store digital data and systems",
+        "manage data collection systems",
+        "make data-driven decisions",
+        "deliver visual presentation of data",
+        "report analysis results",
+        "manage cloud data and storage",
+        "create data models"
+      ],
+      "coverage_percent": 0.0
+    }
+  },
+  "server_metrics": {
+    "type": "done",
+    "session_id": "a60692ef-f946-4a83-9847-49fd4dca5cc1",
+    "message_id": "b323d67f-257a-4d84-902f-4fa8170f4dbb",
+    "persisted": false,
+    "persistence_ms": 0.0,
+    "latency_ms": 38552.62,
+    "total_latency_ms": 38552.68,
+    "sources": [
+      {
+        "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03278688524590164,
+        "content_snippet": "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digita",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.6986027,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 2.372506856918335
+        }
+      },
+      {
+        "chunk_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03225806451612903,
+        "content_snippet": ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 1,
+          "cosine_score": 0.65512204,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": -2.7677111625671387
+        }
+      }
+    ],
+    "ttft_ms": 28742.39,
+    "retrieval_ms": 1163.42,
+    "llm_ttft_ms": 27577.31,
+    "generation_ms": 37386.53,
+    "prompt_bytes": 2793,
+    "ollama_timings_ms": {
+      "load": 71.88,
+      "prompt_eval": 27471.91,
+      "eval": 9802.86,
+      "total": 37372.65
+    },
+    "model": "gemma2:2b",
+    "prompt_eval_count": 534,
+    "eval_count": 60,
+    "done_reason": "stop"
+  }
+}

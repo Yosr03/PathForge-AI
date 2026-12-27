@@ -22,6 +22,7 @@ from app.schemas.chat import (
 from app.services.chat_repository import save_conversation
 from app.services.citation_builder import build_citations
 from app.services.context_manager import select_context
+from app.services.llm_async_service import prepare_retrieval_query
 
 logger = logging.getLogger("pathforge.chat")
 
@@ -69,8 +70,16 @@ async def event_generator(
             message="Searching relevant ESCO documents...",
         )
 
-        retrieval = await rag_service.search_chunks(
+        (
+            retrieval_prompt,
+            translation_ms,
+            translation_state,
+        ) = await prepare_retrieval_query(
             query.prompt,
+            llm_service,
+        )
+        retrieval = await rag_service.search_chunks(
+            retrieval_prompt,
             top_k=query.top_k,
             filters=query.filters,
         )
@@ -89,6 +98,8 @@ async def event_generator(
             session_id=session_id,
             chunks=citations,
             retrieval_ms=retrieval["total_ms"],
+            translation_ms=translation_ms,
+            query_translation=translation_state,
         )
 
         if not documents:
@@ -96,7 +107,7 @@ async def event_generator(
                 "error",
                 session_id=session_id,
                 code="NO_RELEVANT_DOCUMENTS",
-                message="No relevant ESCO documents found.",
+                message="Aucun document ESCO pertinent trouvé.",
             )
 
             return
@@ -194,8 +205,12 @@ async def event_generator(
             sources=citations,
             ttft_ms=first_token_ms,
             retrieval_ms=retrieval["total_ms"],
+            translation_ms=translation_ms,
+            query_translation=translation_state,
             llm_ttft_ms=generation.get("ttft_ms"),
             generation_ms=generation.get("generation_ms"),
+            prompt_bytes=generation.get("prompt_bytes"),
+            ollama_timings_ms=generation.get("ollama_timings_ms"),
             model=generation.get("model"),
             prompt_eval_count=generation.get("prompt_eval_count"),
             eval_count=generation.get("eval_count"),
@@ -213,7 +228,7 @@ async def event_generator(
             "error",
             session_id=session_id,
             code="CHAT_STREAM_ERROR",
-            message="Unable to complete the request.",
+            message="Impossible de terminer la réponse. Réessayez.",
         )
 
 
@@ -251,8 +266,12 @@ async def sync_chat(
 
     start = time.perf_counter()
 
-    retrieval = await rag_service.search_chunks(
+    retrieval_prompt, _, _ = await prepare_retrieval_query(
         query.prompt,
+        llm_service,
+    )
+    retrieval = await rag_service.search_chunks(
+        retrieval_prompt,
         top_k=query.top_k,
         filters=query.filters,
     )

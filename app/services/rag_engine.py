@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -6,17 +7,20 @@ from pathlib import Path
 from typing import Any
 
 from qdrant_client import QdrantClient, models
-from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from app.core.settings import settings
+from app.services.fast_bm25 import FastBM25 as BM25Okapi
+from app.services.inference import CrossEncoder, SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = settings.esco_data_file
 
 COLLECTION = "pathforge_esco_256"
 EMBEDDING_MODEL = "BAAI/bge-m3"
-RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANK_MODEL = os.getenv(
+    "PATHFORGE_RERANK_MODEL",
+    "cross-encoder/ms-marco-MiniLM-L-6-v2",
+)
 
 RRF_K = 60
 CANDIDATES = 20

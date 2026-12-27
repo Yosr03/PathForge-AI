@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-27T14:54:54.055192+00:00",
+  "collection": "pathforge_esco_256",
+  "before": {
+    "status": "green",
+    "points_count": 5182,
+    "indexed_vectors_count": 0,
+    "segments_count": 4,
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine"
+    },
+    "optimizer": {
+      "deleted_threshold": 0.2,
+      "vacuum_min_vector_number": 1000,
+      "default_segment_number": 0,
+      "max_segment_size": null,
+      "memmap_threshold": null,
+      "indexing_threshold": 20000,
+      "flush_interval_sec": 5,
+      "max_optimization_threads": null
+    },
+    "hnsw": {
+      "m": 16,
+      "ef_construct": 100,
+      "full_scan_threshold": 10000,
+      "max_indexing_threads": 0,
+      "on_disk": false
+    }
+  },
+  "after": {
+    "status": "green",
+    "points_count": 5182,
+    "indexed_vectors_count": 5182,
+    "segments_count": 4,
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine"
+    },
+    "optimizer": {
+      "deleted_threshold": 0.2,
+      "vacuum_min_vector_number": 1000,
+      "default_segment_number": 0,
+      "max_segment_size": null,
+      "memmap_threshold": null,
+      "indexing_threshold": 100,
+      "flush_interval_sec": 5,
+      "max_optimization_threads": null
+    },
+    "hnsw": {
+      "m": 16,
+      "ef_construct": 100,
+      "full_scan_threshold": 100,
+      "max_indexing_threads": 0,
+      "on_disk": false
+    }
+  },
+  "hnsw_index_verified": true,
+  "existing_vectors_preserved": true,
+  "elapsed_seconds": 6.02
+}

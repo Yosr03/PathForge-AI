@@ -1,5 +1,7 @@
 "use client";
 
+import { displayOccupation, displaySkill } from "@/lib/escoLocalization";
+
 import { useScopedStorage } from "@/components/auth/StorageProvider";
 
 import { useSyncExternalStore } from "react";
@@ -59,21 +61,21 @@ export default function RoadmapPage() {
   const chapters = [
     {
       number: "01",
-      title: "Consolider les bases",
-      description: "Fondamentaux techniques",
+      title: "Compétences essentielles",
+      description: "Exigences ESCO à examiner en priorité",
       skills: essential.slice(0, 4),
     },
     {
       number: "02",
-      title: "Se spécialiser",
-      description: "Compétences métier",
-      skills: [...essential.slice(4), ...optional],
+      title: "Compétences optionnelles",
+      description: "Compétences complémentaires du métier",
+      skills: optional,
     },
     {
       number: "03",
       title: "Créer",
       description: career
-        ? `Réaliser un projet en lien avec le métier ${career.title}.`
+        ? `Réaliser un projet en lien avec le métier ${displayOccupation(career.title)}.`
         : "Projet et mise en pratique",
       skills: [],
     },
@@ -91,7 +93,15 @@ export default function RoadmapPage() {
 
       <h2>Votre parcours professionnel</h2>
 
-      <p>Destination : {career?.title ?? "À définir"}</p>
+      <p>Métier cible : {career ? displayOccupation(career.title) : "À définir"}</p>
+
+      {result && (
+        <p className="tiny">
+          Parcours indicatif construit à partir des exigences ESCO
+          et des compétences déclarées. Il ne constitue pas
+          une certification de votre niveau.
+        </p>
+      )}
 
       {!result && (
         <p>
@@ -105,7 +115,7 @@ export default function RoadmapPage() {
       )}
 
       <div className="panel">
-        {chapters.map(chapter => (
+        {result && chapters.map(chapter => (
           <div className="timeline" key={chapter.number}>
             <span className="pill">
               CHAPITRE {chapter.number}
@@ -125,9 +135,9 @@ export default function RoadmapPage() {
                 {chapter.skills.map((skill, index) => (
                   <span
                     className="pill"
-                    key={`${skill}-${index}`}
+                    key={`${displaySkill(skill)}-${index}`}
                   >
-                    {skill}
+                    {displaySkill(skill)}
                   </span>
                 ))}
               </div>

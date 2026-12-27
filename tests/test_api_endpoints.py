@@ -111,11 +111,49 @@ async def client():
 
 
 @pytest.mark.asyncio
-async def test_health_endpoint(client):
-    response = await client.get("/health")
-    assert response.status_code in [200, 503]
+@pytest.mark.parametrize(
+    ("dependency_healthy", "expected_status"),
+    [(True, 200), (False, 503)],
+)
+async def test_health_endpoint(
+    client, monkeypatch, dependency_healthy, expected_status
+):
+    monkeypatch.setattr(
+        app.state,
+        "rag_service",
+        MockRAGService(),
+        raising=False,
+    )
+
+    with (
+        patch(
+            "app.api.health.check_postgres",
+            new_callable=AsyncMock,
+            return_value=dependency_healthy,
+        ),
+        patch(
+            "app.api.health.check_qdrant",
+            new_callable=AsyncMock,
+            return_value=dependency_healthy,
+        ),
+        patch(
+            "app.api.health.check_ollama",
+            new_callable=AsyncMock,
+            return_value=dependency_healthy,
+        ),
+    ):
+        response = await client.get("/health")
+
+    assert response.status_code == expected_status
+
     data = response.json()
-    assert "status" in data and "services" in data
+
+    assert data["status"] == ("healthy" if dependency_healthy else "degraded")
+    assert data["services"]["api"] is True
+    assert data["services"]["rag"] is True
+
+    for service in ("postgresql", "qdrant", "ollama"):
+        assert data["services"][service] is dependency_healthy
 
 
 @pytest.mark.asyncio

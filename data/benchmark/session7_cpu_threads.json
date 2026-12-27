@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-27T14:30:29.835764",
+  "benchmark_type": "controlled_real_ollama_inference",
+  "question": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+  "model": "gemma2:2b",
+  "source_ids": [
+    "723c76f5-3e98-56d5-b160-0174b9046ae7",
+    "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+    "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+    "26be0c6f-8edc-5901-acb5-265ac2e24314"
+  ],
+  "prompt_bytes": 6403,
+  "results": [
+    {
+      "configuration": "DEFAULT_THREADS",
+      "threads": null,
+      "elapsed_seconds": 108.241,
+      "prompt_eval_count": 1101,
+      "eval_count": 86,
+      "prompt_eval_ms": 90723.38,
+      "eval_ms": 17273.58,
+      "load_ms": 130.92,
+      "answer": "Un métier qui correspond à votre profil est celui de **data scientist**.  Vous utilisez Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning, ce qui correspond aux compétences requises pour ce poste.  [4]  \n \n  **Action:**  Développez des modèles prédictifs en utilisant Python et des données de votre choix.",
+      "citations": [
+        4
+      ],
+      "invalid_citations": []
+    },
+    {
+      "configuration": "FOUR_THREADS",
+      "threads": 4,
+      "elapsed_seconds": 127.263,
+      "prompt_eval_count": 1101,
+      "eval_count": 86,
+      "prompt_eval_ms": 70984.84,
+      "eval_ms": 26245.5,
+      "load_ms": 29899.69,
+      "answer": "Un métier qui correspond à votre profil est celui de **data scientist**.  Vous utilisez Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning, ce qui correspond aux compétences requises pour ce métier.  [4]  \n \n  **Action:**  Développez des modèles prédictifs en utilisant Python et des données de votre choix.",
+      "citations": [
+        4
+      ],
+      "invalid_citations": []
+    }
+  ],
+  "observed_gain_percent": -17.57,
+  "identical_answer": false,
+  "production_configuration_changed": false
+}

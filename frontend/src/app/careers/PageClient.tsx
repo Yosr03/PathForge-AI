@@ -1,5 +1,7 @@
 "use client";
 
+import { careerMatches, displayOccupation } from "@/lib/escoLocalization";
+
 import { useScopedStorage } from "@/components/auth/StorageProvider";
 
 import { useState } from "react";
@@ -8,27 +10,27 @@ import careers from "@/data/careers.json";
 
 const featured = [
   {
-    title: "Data Scientist",
+    title: "Scientifique des données",
     icon: "∿",
-    description: "Machine Learning · Statistiques",
+    description: "Apprentissage automatique · Statistiques",
     names: ["data scientist"],
   },
   {
-    title: "Data Engineer",
+    title: "Ingénieur de données",
     icon: "▤",
-    description: "Big Data · Pipelines",
+    description: "Données massives · Chaînes de traitement",
     names: ["data engineer"],
   },
   {
-    title: "AI Engineer",
+    title: "Ingénieur en intelligence artificielle",
     icon: "✳",
-    description: "Deep Learning · MLOps",
+    description: "Apprentissage profond · MLOps",
     names: ["artificial intelligence engineer", "AI engineer"],
   },
   {
-    title: "BI Analyst",
+    title: "Analyste décisionnel",
     icon: "◫",
-    description: "Reporting · Analyse",
+    description: "Rapports · Analyse",
     names: ["business intelligence analyst"],
   },
 ];
@@ -47,9 +49,7 @@ export default function CareersPage() {
 
   const filtered = query.trim()
     ? careers.filter(c =>
-        c.title.toLowerCase().includes(
-          query.trim().toLowerCase()
-        )
+        careerMatches(c.title, query)
       ).slice(0, 30)
     : [];
 
@@ -79,7 +79,7 @@ export default function CareersPage() {
                     `Aucune correspondance ESCO exacte pour ${card.title}. Choisissez un métier dans le catalogue.`
                   );
                   setQuery(
-                    card.title === "AI Engineer"
+                    card.names.includes("artificial intelligence engineer")
                       ? "artificial intelligence"
                       : "business intelligence"
                   );
@@ -127,7 +127,7 @@ export default function CareersPage() {
             key={career.uri}
             onClick={() => selectCareer(career.uri)}
           >
-            <span>{career.title}</span>
+            <span>{displayOccupation(career.title)}</span>
             <span>→</span>
           </button>
         ))}

@@ -1,5 +1,7 @@
 "use client";
 
+import { displayOccupation, displaySkill } from "@/lib/escoLocalization";
+
 import { useScopedStorage } from "@/components/auth/StorageProvider";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -127,7 +129,7 @@ export default function SkillsPage() {
       missing: false,
     })),
     ...missing.slice(0, 2).map(label => ({
-      label,
+      label: displaySkill(label),
       missing: true,
     })),
   ].slice(0, 4);
@@ -139,7 +141,7 @@ export default function SkillsPage() {
       <h2>Analyse de votre profil</h2>
 
       <p>
-        Objectif : {career?.title ?? "À définir"}
+        Objectif : {career ? displayOccupation(career.title) : "À définir"}
         {" · "}
         <button
           style={{ color: "var(--a)", fontWeight: 700 }}
@@ -151,7 +153,7 @@ export default function SkillsPage() {
 
       <div className="grid">
         <div className="panel">
-          <h3>Mon potentiel</h3>
+          <h3>Compétences déclarées</h3>
 
           {skills.map(skill => (
             <span className="pill" key={skill}>
@@ -165,7 +167,7 @@ export default function SkillsPage() {
         </div>
 
         <div className="panel">
-          <h3>À explorer</h3>
+          <h3>Compétences essentielles à examiner</h3>
 
           {loading && <p>Analyse en cours...</p>}
 
@@ -173,19 +175,31 @@ export default function SkillsPage() {
 
           {!result && !loading && !error && (
             <p>
-              Les compétences à développer apparaîtront ici.
+              Choisissez un métier pour comparer vos compétences au référentiel ESCO.
             </p>
           )}
 
           {result && (
             <>
+              <p className="tiny">
+                Comparaison textuelle avec les libellés ESCO en anglais.
+                Une compétence non rapprochée ne signifie pas
+                nécessairement qu&apos;elle n&apos;est pas maîtrisée.
+              </p>
+
+              {result.unmatched_declared_skills.length > 0 && (
+                <p className="tiny">
+                  Libellés déclarés non reconnus :{" "}
+                  {result.unmatched_declared_skills.join(", ")}.
+                </p>
+              )}
               <div style={{
                 maxHeight: 180,
                 overflowY: "auto"
               }}>
                 {missing.map(skill => (
-                  <span className="pill" key={skill}>
-                    {skill}
+                  <span className="pill" key={displaySkill(skill)}>
+                    {displaySkill(skill)}
                   </span>
                 ))}
               </div>
@@ -197,7 +211,7 @@ export default function SkillsPage() {
               )}
 
               <p style={{ fontSize: 12 }}>
-                Correspondance essentielle :{" "}
+                Correspondance textuelle essentielle :{" "}
                 {result.essential.coverage_percent === null
                   ? "N/D"
                   : `${result.essential.coverage_percent.toFixed(1)} %`}
@@ -208,7 +222,7 @@ export default function SkillsPage() {
       </div>
 
       <div className="panel">
-        <h3>Skill map</h3>
+        <h3>Aperçu des compétences</h3>
 
         <svg
           viewBox="0 0 300 190"
@@ -279,7 +293,7 @@ export default function SkillsPage() {
             textAlign: "center"
           }}>
             Violet : compétences déclarées ·
-            Corail : compétences à explorer
+            Corail : libellés essentiels non rapprochés
           </p>
         )}
       </div>

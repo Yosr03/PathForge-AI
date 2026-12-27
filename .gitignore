@@ -36,3 +36,6 @@ fiche_evaluation_ia_backup.md
 /.torch-wheelhouse/*.whl*
 
 /.deployment/
+
+# Frontend public configuration template
+!frontend/.env.local.example

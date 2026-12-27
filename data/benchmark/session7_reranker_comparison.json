@@ -1,0 +1,367 @@
+{
+  "comparison": "same_real_rrf_candidates",
+  "collection": "pathforge_esco_256",
+  "profiles": [
+    {
+      "id": "P01",
+      "expected_occupation": "data analyst",
+      "candidate_ids": [
+        "cad0425a-f24c-5fef-be66-c506e448f799",
+        "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+        "8c577c9b-26f2-5df2-84ee-b2d707f61ef0",
+        "2ba05784-165b-5394-b92b-8c992cabb5fd",
+        "932d4ae5-455d-536e-8821-4a1193694210",
+        "7c435f26-57aa-558e-8437-40722ddedbb7",
+        "fea0370b-ac62-58a8-89d4-3ccf4349abe3",
+        "5945d2c0-a495-5c70-b890-6c74acffff18",
+        "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+        "00b9a6c3-e243-5c57-9485-ab8de8e7d1e2",
+        "9a429efc-88de-5469-b006-2283690ec154",
+        "2ce52ad3-25df-592b-92bf-1a159de3fdb0",
+        "afe43048-4c32-56dd-bfad-f746385b72c4",
+        "221047a0-0a39-52ad-a8d1-a1a891772be6",
+        "749ee43e-8fbf-5809-8956-6685cf3cf27c",
+        "4e8c1870-fca4-53f9-b04e-a0fc066dc5bc",
+        "ea176b23-dfa5-5645-a914-ec28a1a19e4d",
+        "1aeba470-07ec-5e3c-a999-5b31e1933744",
+        "71301425-fa71-559c-9712-80034e1e895b",
+        "afe6b732-2dbc-5d17-a4c8-aab903842586"
+      ],
+      "retrieval_stage_ms": {
+        "embedding_ms": 500.99,
+        "qdrant_ms": 29.23,
+        "bm25_ms": 57.51,
+        "rrf_ms": 0.05
+      }
+    },
+    {
+      "id": "P06",
+      "expected_occupation": "data scientist",
+      "candidate_ids": [
+        "8a889767-fe4c-5c35-875c-c5739c79d10a",
+        "26be0c6f-8edc-5901-acb5-265ac2e24314",
+        "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+        "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+        "452436ee-47f6-5993-be8f-81f1e7ae6a65",
+        "932d4ae5-455d-536e-8821-4a1193694210",
+        "ae1d44ae-c1d1-5355-8b4e-e0649c2adbc6",
+        "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+        "cad0425a-f24c-5fef-be66-c506e448f799",
+        "8c577c9b-26f2-5df2-84ee-b2d707f61ef0",
+        "f7103884-109e-50d4-aa75-2449e36c690f",
+        "d5fb0c74-1405-591c-9ecb-38cf33553146",
+        "fea0370b-ac62-58a8-89d4-3ccf4349abe3",
+        "723c76f5-3e98-56d5-b160-0174b9046ae7",
+        "5945d2c0-a495-5c70-b890-6c74acffff18",
+        "8f29f9f7-05d4-5638-9586-43920b05e349",
+        "0b8df9c0-2c43-5005-a2ee-c919f620ea5c",
+        "652a1532-17ec-584b-bd72-545e6d6cb2ae",
+        "2ba05784-165b-5394-b92b-8c992cabb5fd",
+        "651fab98-4ee7-595d-8dc1-957e57fa634b"
+      ],
+      "retrieval_stage_ms": {
+        "embedding_ms": 628.35,
+        "qdrant_ms": 212.57,
+        "bm25_ms": 85.4,
+        "rrf_ms": 0.05
+      }
+    },
+    {
+      "id": "P13",
+      "expected_occupation": "cybersecurity risk manager",
+      "candidate_ids": [
+        "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+        "b79177a1-dc0f-5000-8015-e557af02296c",
+        "bd9d1627-ccca-5a91-9cdb-c9c6280b282f",
+        "1715bdc7-38de-5406-8035-c2479df678fb",
+        "9f33d6af-ce1a-5798-80ee-8f0df46044f2",
+        "48cbde7a-ce30-52fb-843b-2c7b3b7acef8",
+        "7c0d78ee-17c3-53a9-9265-babc883dbe6c",
+        "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+        "5f96a98d-9478-5102-8a02-fb127011c4da",
+        "db495f92-a256-5249-ae87-af8150c147e3",
+        "142062cc-ee28-53bd-be15-1ca61886b6ba",
+        "d9bec15a-f31c-5bd3-9f89-2c01dd6489e0",
+        "5c627bb8-8a05-52d7-b60d-61a0c39fcb41",
+        "08720f52-a885-5f99-b48a-bdfd170973ea",
+        "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54",
+        "ab20d92d-e581-57f1-9711-6bad80e2cd89",
+        "c7ec26d6-fd95-5491-8d0e-2041ddeb1168",
+        "83f044bd-069b-5354-b896-9ae4cf54baf3",
+        "8c577c9b-26f2-5df2-84ee-b2d707f61ef0",
+        "0017ff67-ebf4-5ea5-a673-8af847b74ffd"
+      ],
+      "retrieval_stage_ms": {
+        "embedding_ms": 1050.81,
+        "qdrant_ms": 12.12,
+        "bm25_ms": 60.85,
+        "rrf_ms": 0.04
+      }
+    }
+  ],
+  "models": {
+    "MiniLM": {
+      "hit_at_5": 1,
+      "mrr_at_5": 0.8333333333333334,
+      "mean_reranking_ms": 2268.653333333333,
+      "results": [
+        {
+          "id": "P01",
+          "expected_ranks": [
+            1,
+            2
+          ],
+          "hit_at_5": true,
+          "reciprocal_rank": 1.0,
+          "reranking_ms": 2395.2,
+          "top5": [
+            {
+              "title": "data analyst",
+              "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+              "point_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+              "score": -4.0641255378723145
+            },
+            {
+              "title": "data analyst",
+              "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+              "point_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+              "score": -4.548821449279785
+            },
+            {
+              "title": "computer vision engineer",
+              "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+              "point_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+              "score": -4.861210346221924
+            },
+            {
+              "title": "database integrator",
+              "uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+              "point_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+              "score": -4.914808750152588
+            },
+            {
+              "title": "database developer",
+              "uri": "http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d",
+              "point_id": "d9b5dbfa-3932-5fbe-ab8c-e1183850349c",
+              "score": -5.139060974121094
+            }
+          ]
+        },
+        {
+          "id": "P06",
+          "expected_ranks": [
+            2
+          ],
+          "hit_at_5": true,
+          "reciprocal_rank": 0.5,
+          "reranking_ms": 1662.59,
+          "top5": [
+            {
+              "title": "computer vision engineer",
+              "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+              "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+              "score": -0.4687446355819702
+            },
+            {
+              "title": "data scientist",
+              "uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+              "point_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+              "score": -2.0697102546691895
+            },
+            {
+              "title": "IoT developer",
+              "uri": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+              "point_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+              "score": -2.190643548965454
+            },
+            {
+              "title": "statistical assistant",
+              "uri": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+              "point_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+              "score": -2.2123351097106934
+            },
+            {
+              "title": "artificial intelligence engineer",
+              "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+              "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+              "score": -2.6615307331085205
+            }
+          ]
+        },
+        {
+          "id": "P13",
+          "expected_ranks": [
+            1
+          ],
+          "hit_at_5": true,
+          "reciprocal_rank": 1.0,
+          "reranking_ms": 2748.17,
+          "top5": [
+            {
+              "title": "cybersecurity risk manager",
+              "uri": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+              "point_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+              "score": 5.907048225402832
+            },
+            {
+              "title": "cyber incident responder",
+              "uri": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+              "point_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+              "score": 3.385326862335205
+            },
+            {
+              "title": "ICT resilience manager",
+              "uri": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+              "point_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+              "score": 1.666925072669983
+            },
+            {
+              "title": "security consultant",
+              "uri": "http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d",
+              "point_id": "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+              "score": 1.429060935974121
+            },
+            {
+              "title": "chief ICT security officer",
+              "uri": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+              "point_id": "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54",
+              "score": 0.5561975240707397
+            }
+          ]
+        }
+      ]
+    },
+    "BGE": {
+      "hit_at_5": 1,
+      "mrr_at_5": 1.0,
+      "mean_reranking_ms": 15233.696666666667,
+      "results": [
+        {
+          "id": "P01",
+          "expected_ranks": [
+            1,
+            4
+          ],
+          "hit_at_5": true,
+          "reciprocal_rank": 1.0,
+          "reranking_ms": 15277.06,
+          "top5": [
+            {
+              "title": "data analyst",
+              "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+              "point_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+              "score": 0.15673837065696716
+            },
+            {
+              "title": "business intelligence manager",
+              "uri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+              "point_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+              "score": 0.08065328001976013
+            },
+            {
+              "title": "warehouse manager",
+              "uri": "http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea",
+              "point_id": "afe6b732-2dbc-5d17-a4c8-aab903842586",
+              "score": 0.03562498465180397
+            },
+            {
+              "title": "data analyst",
+              "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+              "point_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+              "score": 0.025893187150359154
+            },
+            {
+              "title": "computer vision engineer",
+              "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+              "point_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+              "score": 0.019836165010929108
+            }
+          ]
+        },
+        {
+          "id": "P06",
+          "expected_ranks": [
+            1
+          ],
+          "hit_at_5": true,
+          "reciprocal_rank": 1.0,
+          "reranking_ms": 15384.52,
+          "top5": [
+            {
+              "title": "data scientist",
+              "uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+              "point_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+              "score": 0.21736149489879608
+            },
+            {
+              "title": "computer vision engineer",
+              "uri": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+              "point_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+              "score": 0.12058541178703308
+            },
+            {
+              "title": "statistician",
+              "uri": "http://data.europa.eu/esco/occupation/ac8b3cd1-a127-4e6a-8208-5cfcf7111955",
+              "point_id": "d5fb0c74-1405-591c-9ecb-38cf33553146",
+              "score": 0.1039452999830246
+            },
+            {
+              "title": "artificial intelligence engineer",
+              "uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+              "point_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+              "score": 0.07343290746212006
+            },
+            {
+              "title": "statistician",
+              "uri": "http://data.europa.eu/esco/occupation/ac8b3cd1-a127-4e6a-8208-5cfcf7111955",
+              "point_id": "0b8df9c0-2c43-5005-a2ee-c919f620ea5c",
+              "score": 0.060216475278139114
+            }
+          ]
+        },
+        {
+          "id": "P13",
+          "expected_ranks": [
+            1
+          ],
+          "hit_at_5": true,
+          "reciprocal_rank": 1.0,
+          "reranking_ms": 15039.51,
+          "top5": [
+            {
+              "title": "cybersecurity risk manager",
+              "uri": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+              "point_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+              "score": 0.9656152725219727
+            },
+            {
+              "title": "cyber incident responder",
+              "uri": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+              "point_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+              "score": 0.34828612208366394
+            },
+            {
+              "title": "ICT resilience manager",
+              "uri": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+              "point_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+              "score": 0.22323055565357208
+            },
+            {
+              "title": "chief ICT security officer",
+              "uri": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+              "point_id": "48cbde7a-ce30-52fb-843b-2c7b3b7acef8",
+              "score": 0.0827106162905693
+            },
+            {
+              "title": "chief ICT security officer",
+              "uri": "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28",
+              "point_id": "6e108723-c1b0-5736-bbf9-fe3ac7cd6a54",
+              "score": 0.06102089583873749
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bge_load_seconds": 3.5
+}

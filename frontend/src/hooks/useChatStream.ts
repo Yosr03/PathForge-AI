@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useScopedStorage } from "@/components/auth/StorageProvider";
@@ -11,7 +11,7 @@ import {
   useCallback,
 } from "react";
 
-import { streamChat } from "@/services/api";
+import { ApiError, streamChat } from "@/services/api";
 import { loadConversation } from "@/lib/conversationHistory";
 import { rememberSession } from "@/lib/chatSessions";
 
@@ -215,7 +215,7 @@ export function useChatStream() {
                 setStatus("generating");
 
                 updateAssistant({
-                  content: buffer,
+                  content: buffer.replace(/\S+$/u, ""),
                   status: "generating",
                 });
 
@@ -241,7 +241,7 @@ export function useChatStream() {
                 break;
 
               case "error":
-                throw new Error(event.message);
+                throw new Error("Impossible de terminer la demande.");
             }
           }
         );
@@ -254,7 +254,7 @@ export function useChatStream() {
         }
 
         const message =
-          cause instanceof Error
+          cause instanceof ApiError
             ? cause.message
             : "Une erreur inattendue est survenue.";
 

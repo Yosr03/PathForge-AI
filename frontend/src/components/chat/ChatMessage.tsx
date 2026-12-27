@@ -1,8 +1,11 @@
 
 "use client";
 
+import { displayOccupation, localizeAssistantText } from "@/lib/escoLocalization";
+
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { remarkSourceCitations } from "@/lib/sourceCitations";
 import { Copy, Check, Activity } from "lucide-react";
 import { useState } from "react";
 import AnalyticsDashboard from "@/components/analytics/AnalyticsDashboard";
@@ -25,13 +28,17 @@ export default function ChatMessage({
   onHistoricalSourceClick,
 }: ChatMessageProps) {
   const isAssistant = message.role === "assistant";
+  const displayedContent = isAssistant
+    ? localizeAssistantText(message.content)
+    : message.content;
+  const citationCount = message.sources?.length || message.historicalSourceIds?.length || 0;
 
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
 
   async function copyResponse() {
     try {
-      await navigator.clipboard.writeText(message.content);
+      await navigator.clipboard.writeText(displayedContent);
       setCopied(true);
       setCopyError(false);
     } catch {
@@ -55,17 +62,50 @@ export default function ChatMessage({
 
       <div className="markdown-content">
         {isAssistant ? (
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {message.content}
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm, [remarkSourceCitations, { count: citationCount }]]}
+            components={{
+              a({ href, children, title }) {
+                const match = /^#pathforge-source-([1-9]\d*)$/.exec(href ?? "");
+
+                if (match) {
+                  const index = Number(match[1]) - 1;
+                  const source = message.sources?.[index];
+                  const historicalId = message.historicalSourceIds?.[index];
+
+                  if (source || historicalId) {
+                    return (
+                      <button
+                        type="button"
+                        className="cite"
+                        aria-label={`Consulter la source ${index + 1}`}
+                        onClick={() => {
+                          if (source) onSourceClick(source);
+                          else if (historicalId) onHistoricalSourceClick(historicalId);
+                        }}
+                      >
+                        {children}
+                      </button>
+                    );
+                  }
+
+                  return <span>{children}</span>;
+                }
+
+                return <a href={href} title={title}>{children}</a>;
+              },
+            }}
+          >
+            {displayedContent}
           </ReactMarkdown>
         ) : (
           <p style={{ whiteSpace: "pre-wrap" }}>
-            {message.content}
+            {displayedContent}
           </p>
         )}
 
         {message.status === "searching" &&
-          !message.content && (
+          !displayedContent && (
             <p>Recherche des documents ESCO...</p>
           )}
 
@@ -77,11 +117,11 @@ export default function ChatMessage({
       {isAssistant &&
         message.sources &&
         message.sources.length > 0 && (
-          <div className="message-sources">
-            <span className="tiny">
-              Sources documentaires
-            </span>
-
+          <details
+            className="message-sources compact-sources"
+            hidden={message.status === "searching" || message.status === "generating"}
+          >
+            <summary>Sources ESCO</summary>
             <div>
               {message.sources.map((source, index) => (
                 <button
@@ -91,20 +131,20 @@ export default function ChatMessage({
                   onClick={() => onSourceClick(source)}
                 >
                   [{index + 1}]{" "}
-                  {source.metadata.title ?? "Source ESCO"}
+                  {source.metadata.title ? displayOccupation(source.metadata.title) : "Source ESCO"}
                 </button>
               ))}
             </div>
-          </div>
+          </details>
         )}
 
       {isAssistant &&
         !!message.historicalSourceIds?.length && (
-          <div className="message-sources">
-            <span className="tiny">
-              Sources documentaires historiques
-            </span>
-
+          <details
+            className="message-sources compact-sources"
+            hidden={message.status === "searching" || message.status === "generating"}
+          >
+            <summary>Sources ESCO</summary>
             <div>
               {message.historicalSourceIds.map((id, index) => (
                 <button
@@ -117,10 +157,10 @@ export default function ChatMessage({
                 </button>
               ))}
             </div>
-          </div>
+          </details>
         )}
 
-      
+
 
       {message.status === "stopped" && (
         <div className="notice">
@@ -134,7 +174,7 @@ export default function ChatMessage({
         </div>
       )}
       {isAssistant &&
-        message.content &&
+        displayedContent &&
         message.status !== "generating" &&
         message.status !== "searching" && (
           <div className="response-actions">

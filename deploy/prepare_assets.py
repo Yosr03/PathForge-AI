@@ -128,6 +128,46 @@ def prepare_hf():
         print("Local model copied: OK")
 
 
+
+def prepare_onnx():
+    """Prepare pinned ONNX models outside the backend image."""
+
+    models = [
+        (
+            "Xenova/bge-m3",
+            "39a50ffa2f27e804ff4070689c5503830f6c31ed",
+            "bge-m3",
+        ),
+        (
+            "Xenova/ms-marco-MiniLM-L-6-v2",
+            "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+            "minilm",
+        ),
+    ]
+
+    for repository, revision, directory in models:
+
+        target = ASSETS / "onnx-models" / directory
+
+        snapshot_download(
+            repo_id=repository,
+            revision=revision,
+            local_dir=str(target),
+            allow_patterns=[
+                "config.json",
+                "tokenizer.json",
+                "tokenizer_config.json",
+                "special_tokens_map.json",
+                "onnx/model_quantized.onnx",
+            ],
+        )
+
+        assert (target / "tokenizer.json").is_file()
+        assert (target / "onnx/model_quantized.onnx").is_file()
+
+        print("ONNX model ready:", repository, revision)
+
+
 def prepare_ollama():
     print("\n=== OLLAMA MODEL ===")
 
@@ -191,7 +231,7 @@ if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
 
     prepare_esco(args.archive)
-    prepare_hf()
+    prepare_onnx()
     prepare_ollama()
 
     print("\nPRODUCTION ASSETS READY")
