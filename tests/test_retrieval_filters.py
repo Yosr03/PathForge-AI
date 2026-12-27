@@ -1,9 +1,9 @@
-﻿import pytest
+import pytest
 
 from app.core.retrieval_filters import (
-    validate_filters,
     build_qdrant_filter,
     matches_filters,
+    validate_filters,
 )
 
 
@@ -28,9 +28,7 @@ def test_valid_filters():
 
 def test_strip_filter_value():
 
-    assert validate_filters(
-        {"title": "  data analyst  "}
-    ) == {"title": "data analyst"}
+    assert validate_filters({"title": "  data analyst  "}) == {"title": "data analyst"}
 
 
 @pytest.mark.parametrize(
@@ -75,10 +73,7 @@ def test_combined_qdrant_filters():
         }
     )
 
-    conditions = {
-        condition.key: condition.match.value
-        for condition in result.must
-    }
+    conditions = {condition.key: condition.match.value for condition in result.must}
 
     assert conditions == {
         "type": "occupation",

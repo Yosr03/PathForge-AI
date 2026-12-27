@@ -1,15 +1,13 @@
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-
 from fastapi.testclient import TestClient
 
-from app.main import create_app
-
 from app.core.dependencies import (
-    RAGServiceDep,
     LLMServiceDep,
+    RAGServiceDep,
 )
+from app.main import create_app
 
 
 @pytest.fixture
@@ -53,13 +51,10 @@ def application_and_services():
     )
 
 
-def test_both_services_initialized(
-    application_and_services
-):
+def test_both_services_initialized(application_and_services):
     app, rag, llm, rf, lf = application_and_services
 
     with TestClient(app):
-
         assert app.state.started is True
         assert app.state.rag_service is rag
         assert app.state.llm_service is llm
@@ -70,13 +65,10 @@ def test_both_services_initialized(
         rag.initialize.assert_awaited_once()
 
 
-def test_both_dependencies_injected(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_both_dependencies_injected(application_and_services):
+    app, rag, llm, _rf, _lf = application_and_services
 
     with TestClient(app) as client:
-
         response = client.get("/test-services")
 
         assert response.status_code == 200
@@ -89,53 +81,38 @@ def test_both_dependencies_injected(
         assert data["llm_id"] == id(llm)
 
 
-def test_shared_llm_instance(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_shared_llm_instance(application_and_services):
+    app, _rag, _llm, _rf, lf = application_and_services
 
     with TestClient(app) as client:
-
         first = client.get("/test-services")
         second = client.get("/test-services")
 
         assert first.status_code == 200
         assert second.status_code == 200
 
-        assert (
-            first.json()["llm_id"]
-            == second.json()["llm_id"]
-        )
+        assert first.json()["llm_id"] == second.json()["llm_id"]
 
         lf.assert_called_once()
 
 
-def test_unavailable_llm(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_unavailable_llm(application_and_services):
+    app, _rag, llm, _rf, _lf = application_and_services
 
     with TestClient(app) as client:
-
         llm.ready = False
 
         response = client.get("/test-services")
 
         assert response.status_code == 503
 
-        assert (
-            response.json()["error"]["message"]
-            == "LLM service is not available."
-        )
+        assert response.json()["error"]["message"] == "LLM service is not available."
 
 
-def test_missing_llm(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_missing_llm(application_and_services):
+    app, _rag, _llm, _rf, _lf = application_and_services
 
     with TestClient(app) as client:
-
         app.state.llm_service = None
 
         response = client.get("/test-services")
@@ -143,10 +120,8 @@ def test_missing_llm(
         assert response.status_code == 503
 
 
-def test_both_services_closed(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_both_services_closed(application_and_services):
+    app, rag, llm, _rf, _lf = application_and_services
 
     with TestClient(app):
         assert app.state.started is True
@@ -159,21 +134,19 @@ def test_both_services_closed(
     assert app.state.llm_service is None
 
 
-def test_llm_creation_failure_cleanup(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_llm_creation_failure_cleanup(application_and_services):
+    app, rag, llm, _rf, lf = application_and_services
 
-    lf.side_effect = RuntimeError(
-        "LLM creation failed."
-    )
+    lf.side_effect = RuntimeError("LLM creation failed.")
 
-    with pytest.raises(
-        RuntimeError,
-        match="LLM creation failed.",
+    with (
+        pytest.raises(
+            RuntimeError,
+            match="LLM creation failed.",
+        ),
+        TestClient(app),
     ):
-        with TestClient(app):
-            pass
+        pass
 
     rag.close.assert_awaited_once()
     llm.close.assert_not_awaited()
@@ -183,21 +156,19 @@ def test_llm_creation_failure_cleanup(
     assert app.state.llm_service is None
 
 
-def test_llm_close_failure_still_closes_rag(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_llm_close_failure_still_closes_rag(application_and_services):
+    app, rag, llm, _rf, _lf = application_and_services
 
-    llm.close.side_effect = RuntimeError(
-        "LLM shutdown failed."
-    )
+    llm.close.side_effect = RuntimeError("LLM shutdown failed.")
 
-    with pytest.raises(
-        RuntimeError,
-        match="LLM shutdown failed.",
+    with (
+        pytest.raises(
+            RuntimeError,
+            match="LLM shutdown failed.",
+        ),
+        TestClient(app),
     ):
-        with TestClient(app):
-            pass
+        pass
 
     rag.close.assert_awaited_once()
     llm.close.assert_awaited_once()
@@ -207,10 +178,8 @@ def test_llm_close_failure_still_closes_rag(
     assert app.state.llm_service is None
 
 
-def test_shutdown_order(
-    application_and_services
-):
-    app, rag, llm, rf, lf = application_and_services
+def test_shutdown_order(application_and_services):
+    app, rag, llm, _rf, _lf = application_and_services
 
     events = []
 

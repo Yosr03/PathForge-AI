@@ -1,10 +1,10 @@
-
 import json
 import time
 import urllib.request
 
+from app.core.settings import settings
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_URL = f"{settings.ollama_base_url}/api/generate"
 MODEL_NAME = "gemma2:2b"
 
 
@@ -24,72 +24,44 @@ class LLMService:
 
         for index, doc in enumerate(documents, start=1):
             title = doc.get("title", "Unknown")
-            uri = doc.get("uri", "")
-            text = doc.get("text", "")
-
-            # Limiter la taille du contexte pour Gemma 2B
-            context = context_excerpt(text)
-
-            contexts.append(
-                f"[SOURCE {index}]\n"
-                f"Occupation: {title}\n"
-                f"ESCO URI: {uri}\n"
-                f"Content: {context}"
-            )
+            excerpt = context_excerpt(doc.get("text", ""))
+            contexts.append(f"[SOURCE {index}] {title}\n{excerpt}")
 
         context_block = "\n\n".join(contexts)
 
-        
-        prompt = f"""
-You are PathForge AI, a career guidance assistant.
-
-Your task is to recommend suitable occupations using
-the student's profile and the retrieved ESCO documents.
-
-IMPORTANT: Treat these as TWO DIFFERENT information sources:
-
-A. STUDENT PROFILE
-Contains skills and experiences claimed by the student.
-Do not assume the student has skills they did not mention.
-
-B. ESCO DOCUMENTS
-Contain occupation descriptions and required skills.
-Do not attribute information to ESCO unless it is
-explicitly supported by the provided ESCO text.
-
-STRICT RULES:
-1. Recommend occupations found in the supplied ESCO documents.
-2. Distinguish student skills from occupation requirements.
-3. Never claim that ESCO mentions a specific tool
-   unless that tool appears explicitly in the ESCO context.
-4. Do not invent qualifications, skills or work experience.
-5. Explain the match using evidence from both inputs.
-6. Cite ESCO occupation facts using [SOURCE 1], [SOURCE 2], etc.
-7. Do not cite ESCO for information coming only from the student.
-8. If a specific skill or tool is absent from ESCO,
-   do not present it as an ESCO requirement.
-9. If the evidence is insufficient, acknowledge uncertainty.
-10. Answer in English, in no more than 100 words.
-11. Mention at most 5 ESCO skills relevant to the profile.
-12. Do not reproduce long lists of ESCO skills.
-13. Finish with one practical recommendation.
-
-STUDENT PROFILE:
-{query}
-
-ESCO DOCUMENTS:
-{context_block}
-
-RESPONSE STRUCTURE:
-Recommended occupation: [occupation name]
-Why it matches: [2 short sentences]
-Relevant ESCO skills: [maximum 5 skills]
-Recommendation: [1 short sentence]
-
-ANSWER:
-"""
-        return prompt.strip()
-
+        # FR_OUTPUT_POLICY_V2
+        return (
+            "RÈGLES DE RÉPONSE PRIORITAIRES :\n"
+            "Rédige exclusivement en français. "
+            "Traduis les métiers, compétences et termes anglais. "
+            "Utilise exploration de données, informatique décisionnelle "
+            "et structure de l'information plutôt que leurs équivalents anglais. "
+            "Conserve les noms propres, logiciels et acronymes techniques. "
+            "Cite chaque affirmation documentaire avec [n], "
+            "en utilisant uniquement les sources fournies. "
+            "Ne présente aucune compétence ou aucun outil absent des sources "
+            "comme une exigence ESCO. "
+            "Si les sources sont insuffisantes, indique-le clairement. "
+            "Ne recommande pas un métier sans rapport avec le profil.\n\n"
+            + (
+                "You are PathForge AI, an evidence-based career adviser.\n"
+                "Réponds exclusivement en français, même si les sources sont en anglais.\n"
+                "User input contains self-reported facts. ESCO describes jobs, "
+                "not the student's abilities. Never invent or infer student skills, "
+                "qualifications or experience.\n"
+                "Recommend only occupations supported by the ESCO sources. "
+                "Cite each ESCO fact with its matching source number, e.g. [1]. "
+                "If the profile or evidence is insufficient, ask for clarification "
+                "instead of guessing.\n"
+                "Give a direct answer, up to 70 words. "
+                "Link a declared skill to an explicit ESCO requirement. "
+                "Suggest one concrete action relevant to the question. "
+                "Do not list declared skills as missing or name unverified providers.\n\n"
+                f"USER INPUT:\n{query}\n\n"
+                f"ESCO SOURCES:\n{context_block}\n\n"
+                "RÉPONSE EN FRANÇAIS :"
+            )
+        )
 
     def generate(self, query, documents):
         if not isinstance(query, str) or not query.strip():
@@ -100,37 +72,28 @@ ANSWER:
 
         prompt = self.build_prompt(query, documents)
 
-        payload = json.dumps({
-            "model": self.model_name,
-            "prompt": prompt,
-            "stream": False,
-            "options": {
-                "temperature": 0,
-                "num_predict": 180,
-                "num_ctx": 4096
+        payload = json.dumps(
+            {
+                "model": self.model_name,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0, "num_predict": 180, "num_ctx": 4096},
             }
-        }).encode("utf-8")
+        ).encode("utf-8")
 
         request = urllib.request.Request(
             OLLAMA_URL,
             data=payload,
-            headers={
-                "Content-Type": "application/json"
-            },
-            method="POST"
+            headers={"Content-Type": "application/json"},
+            method="POST",
         )
 
         start = time.perf_counter()
 
-        with urllib.request.urlopen(
-            request,
-            timeout=240
-        ) as response:
+        with urllib.request.urlopen(request, timeout=240) as response:
             result = json.load(response)
 
-        generation_ms = (
-            time.perf_counter() - start
-        ) * 1000
+        generation_ms = (time.perf_counter() - start) * 1000
 
         return {
             "model": result.get("model", self.model_name),
@@ -139,11 +102,8 @@ ANSWER:
             "prompt_eval_count": result.get("prompt_eval_count"),
             "eval_count": result.get("eval_count"),
             "done_reason": result.get("done_reason"),
-            "prompt_eval_count": result.get("prompt_eval_count"),
             "prompt_eval_ms": round(
                 result.get("prompt_eval_duration", 0) / 1_000_000, 2
             ),
-            "eval_ms": round(
-                result.get("eval_duration", 0) / 1_000_000, 2
-            )
+            "eval_ms": round(result.get("eval_duration", 0) / 1_000_000, 2),
         }

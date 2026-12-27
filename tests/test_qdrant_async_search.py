@@ -1,24 +1,21 @@
 import asyncio
-
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
 
-from app.services.qdrant_async_search import (
-    search_chunk_vectors,
-    search_occupation_vectors,
-    retrieve_chunk_vectors,
-)
-
-from app.services.rag_engine import (
-    COLLECTION,
-    CANDIDATES,
-    DENSE_CHUNKS,
-)
-
 from app.core.retrieval_filters import (
     build_qdrant_filter,
+)
+from app.services.qdrant_async_search import (
+    retrieve_chunk_vectors,
+    search_chunk_vectors,
+    search_occupation_vectors,
+)
+from app.services.rag_engine import (
+    CANDIDATES,
+    COLLECTION,
+    DENSE_CHUNKS,
 )
 
 
@@ -95,11 +92,8 @@ async def test_chunk_search_filters(client):
         filters,
     )
 
-    assert (
-        client.search.await_args.kwargs[
-            "query_filter"
-        ]
-        == build_qdrant_filter(filters)
+    assert client.search.await_args.kwargs["query_filter"] == build_qdrant_filter(
+        filters
     )
 
 
@@ -107,7 +101,6 @@ async def test_chunk_search_filters(client):
 async def test_invalid_filters_no_network(client):
 
     with pytest.raises(ValueError):
-
         await search_chunk_vectors(
             client,
             [1.0, 0.0],
@@ -186,10 +179,7 @@ async def test_duplicate_ids_removed(client):
         ["a", "b", "a"],
     )
 
-    assert (
-        client.retrieve.await_args.kwargs["ids"]
-        == ["a", "b"]
-    )
+    assert client.retrieve.await_args.kwargs["ids"] == ["a", "b"]
 
 
 @pytest.mark.asyncio
@@ -208,15 +198,12 @@ async def test_empty_ids_no_network(client):
 @pytest.mark.asyncio
 async def test_network_error_propagated(client):
 
-    client.search.side_effect = RuntimeError(
-        "Qdrant unavailable"
-    )
+    client.search.side_effect = RuntimeError("Qdrant unavailable")
 
     with pytest.raises(
         RuntimeError,
         match="Qdrant unavailable",
     ):
-
         await search_chunk_vectors(
             client,
             [1.0, 0.0],
@@ -252,7 +239,6 @@ async def test_search_nonblocking(client):
     )
 
     try:
-
         await asyncio.wait_for(
             started.wait(),
             timeout=2,
@@ -263,7 +249,6 @@ async def test_search_nonblocking(client):
         assert not task.done()
 
     finally:
-
         release.set()
 
         result = await task

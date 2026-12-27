@@ -5,7 +5,6 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-
 logger = logging.getLogger("pathforge.errors")
 
 
@@ -16,9 +15,7 @@ async def validation_exception_handler(
 
     errors = [
         {
-            "field": ".".join(
-                str(part) for part in error["loc"]
-            ),
+            "field": ".".join(str(part) for part in error["loc"]),
             "message": error["msg"],
             "type": error["type"],
         }
@@ -49,9 +46,7 @@ async def http_exception_handler(
             "error": {
                 "code": f"HTTP_{exc.status_code}",
                 "message": (
-                    exc.detail
-                    if isinstance(exc.detail, str)
-                    else "Request failed."
+                    exc.detail if isinstance(exc.detail, str) else "Request failed."
                 ),
             }
         },

@@ -1,0 +1,643 @@
+[
+  {
+    "id": "P01",
+    "user_input": "Je maîtrise Python, SQL, Power BI et la visualisation de données. J'ai effectué un stage consacré à l'analyse des ventes et à la création de tableaux de bord. Quel métier correspond le mieux à mon profil ?",
+    "expected_occupation": "data analyst",
+    "expected_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "reference": "The recommended occupation is data analyst. The student's SQL experience relates to the ESCO skill 'use databases'. Power BI and dashboard creation relate to 'business intelligence' and 'data visualisation software'. The sales analysis internship supports a connection with 'business analytics'. This recommendation is based on the stated profile and ESCO v1.2.1 occupation requirements; it does not certify the student's competence.",
+    "response": "Le métier de **Data Analyst** correspond le mieux à votre profil. Vous maîtrisez Python, SQL, Power BI et la visualisation de données, ce qui est essentiel pour ce métier.  [1]  Développez vos compétences en data mining et en analyse de données.",
+    "retrieved_contexts": [
+      "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digital data processing, information structure, business intelligence, data mining, documentation types, v",
+      "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams, manage ICT legacy implication, balance database resources, manage data, execute integration testing",
+      ", align efforts towards business development, liaise with managers, implement strategic planning Optional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on innovations in various business fields, analyse supply chain strategies, implement a management system, ",
+      "manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications Optional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, define data quality criteria, conduct quantitative research, conduct qualitative research, create dat",
+      ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage, online analytical processing, cloud technologies, LINQ, Hadoop, N1QL, gather data for forensic pur"
+    ],
+    "sources": [
+      {
+        "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03028233151183971,
+        "content_snippet": "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digita",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.56301355,
+          "rrf_score": 0.03028233151183971,
+          "rerank_score": -4.835920333862305
+        }
+      },
+      {
+        "chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+        "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+        "score": 0.015384615384615385,
+        "content_snippet": "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams,",
+        "metadata": {
+          "title": "database integrator",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5495197,
+          "rrf_score": 0.015384615384615385,
+          "rerank_score": -4.991646766662598
+        }
+      },
+      {
+        "chunk_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+        "document_id": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+        "score": 0.016129032258064516,
+        "content_snippet": ", align efforts towards business development, liaise with managers, implement strategic planning Optional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on inno",
+        "metadata": {
+          "title": "business intelligence manager",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 1,
+          "cosine_score": 0.5594861,
+          "rrf_score": 0.016129032258064516,
+          "rerank_score": -5.010221004486084
+        }
+      },
+      {
+        "chunk_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+        "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+        "score": 0.015151515151515152,
+        "content_snippet": "manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications Optional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, d",
+        "metadata": {
+          "title": "computer vision engineer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 1,
+          "cosine_score": 0.54132915,
+          "rrf_score": 0.015151515151515152,
+          "rerank_score": -5.394404411315918
+        }
+      },
+      {
+        "chunk_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.015873015873015872,
+        "content_snippet": ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 1,
+          "cosine_score": 0.55932295,
+          "rrf_score": 0.015873015873015872,
+          "rerank_score": -5.505127906799316
+        }
+      }
+    ],
+    "expected_ranks": [
+      1,
+      5
+    ],
+    "expected_source_retrieved": true,
+    "expected_source_cited": true,
+    "document_integrity": true,
+    "inline_citations": [
+      1
+    ],
+    "invalid_citations": [],
+    "translation_state": "translated",
+    "translation_ms": 9409.68,
+    "retrieval_ms": 9171.39,
+    "ttft_ms": 68005.35,
+    "total_ms": 78232.18,
+    "previous_total_ms": 96983.06,
+    "previous_prompt_tokens": 1174,
+    "prompt_tokens": 904,
+    "observed_improvement_percent": 19.33,
+    "server_metrics": {
+      "type": "done",
+      "session_id": "6b34847a-489e-4f81-9c50-396e344e502e",
+      "message_id": "994d2d27-9592-4638-af37-7fddd1dc5e48",
+      "persisted": false,
+      "persistence_ms": 0.0,
+      "latency_ms": 78096.07,
+      "total_latency_ms": 78096.1,
+      "sources": [
+        {
+          "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+          "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "score": 0.03028233151183971,
+          "content_snippet": "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digita",
+          "metadata": {
+            "title": "data analyst",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.56301355,
+            "rrf_score": 0.03028233151183971,
+            "rerank_score": -4.835920333862305
+          }
+        },
+        {
+          "chunk_id": "7c435f26-57aa-558e-8437-40722ddedbb7",
+          "document_id": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+          "score": 0.015384615384615385,
+          "content_snippet": "Occupation: database integrator Description: Database integrators perform integration among different databases. They maintain integration and ensure interoperability. Essential skills: information structure, domain name service, ICT debugging tools, resource description framework query language, query languages, data extraction, transformation and loading tools, database management systems, use interface description language, integrate ICT data, perform data cleansing, create database diagrams,",
+          "metadata": {
+            "title": "database integrator",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5495197,
+            "rrf_score": 0.015384615384615385,
+            "rerank_score": -4.991646766662598
+          }
+        },
+        {
+          "chunk_id": "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+          "document_id": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+          "score": 0.016129032258064516,
+          "content_snippet": ", align efforts towards business development, liaise with managers, implement strategic planning Optional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on inno",
+          "metadata": {
+            "title": "business intelligence manager",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.5594861,
+            "rrf_score": 0.016129032258064516,
+            "rerank_score": -5.010221004486084
+          }
+        },
+        {
+          "chunk_id": "afe43048-4c32-56dd-bfad-f746385b72c4",
+          "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "score": 0.015151515151515152,
+          "content_snippet": "manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications Optional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, d",
+          "metadata": {
+            "title": "computer vision engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.54132915,
+            "rrf_score": 0.015151515151515152,
+            "rerank_score": -5.394404411315918
+          }
+        },
+        {
+          "chunk_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+          "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+          "score": 0.015873015873015872,
+          "content_snippet": ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage",
+          "metadata": {
+            "title": "data analyst",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 1,
+            "cosine_score": 0.55932295,
+            "rrf_score": 0.015873015873015872,
+            "rerank_score": -5.505127906799316
+          }
+        }
+      ],
+      "ttft_ms": 67909.4,
+      "retrieval_ms": 9171.39,
+      "translation_ms": 9409.68,
+      "query_translation": "translated",
+      "llm_ttft_ms": 49326.25,
+      "generation_ms": 59511.94,
+      "prompt_bytes": 4864,
+      "ollama_timings_ms": {
+        "load": 76.71,
+        "prompt_eval": 49201.78,
+        "eval": 10172.01,
+        "total": 59491.25
+      },
+      "model": "gemma2:2b",
+      "prompt_eval_count": 904,
+      "eval_count": 60,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "P06",
+    "user_input": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+    "expected_occupation": "data scientist",
+    "expected_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "reference": "The recommended occupation is data scientist. Predictive modelling and statistical methods support a connection with statistics and statistical modeling techniques. Data analysis and communication of findings also support data science and report analysis results. The selected ESCO essential skills are: 'statistics', 'statistical modeling techniques', 'data science', 'report analysis results'. This recommendation is based on the stated profile and ESCO v1.2.1 occupation requirements. It does not certify the student's competence.",
+    "response": "Le métier qui correspond le mieux à votre profil est celui de **data scientist**. Vous utilisez Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning, ce qui correspond aux compétences requises pour ce métier. \n\n**Action:**  Développez des modèles prédictifs en utilisant Python et des données de votre domaine d'expertise.",
+    "retrieved_contexts": [
+      "Occupation: computer vision engineer Description: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc. Essential skills: computer simulation, computer programming, machine learning, image recognition, data engineering, scientific computing",
+      "Occupation: IoT developer Description: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own. Essential skills: digital data processing, machine learning, hardware testing methods, algorithms, task algorithmisation, computer science, ICT softwar",
+      "Occupation: statistical assistant Description: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys. Essential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific methods, conduct quantitative research, write work-related reports, write technical reports, proces",
+      "Occupation: artificial intelligence engineer Description: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human expertise or artificial intelligence methods. Essential skills: digital data processing, information s",
+      "Occupation: data scientist Description: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data. Essential skills: mathematical modelling, data mining, visual presentation techniques, data engineering, quantitative analysis, data visualisation s"
+    ],
+    "sources": [
+      {
+        "chunk_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+        "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+        "score": 0.028782894736842105,
+        "content_snippet": "Occupation: computer vision engineer Description: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc. Essential skills: computer simulatio",
+        "metadata": {
+          "title": "computer vision engineer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5823574,
+          "rrf_score": 0.028782894736842105,
+          "rerank_score": -0.5860002040863037
+        }
+      },
+      {
+        "chunk_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+        "document_id": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+        "score": 0.016129032258064516,
+        "content_snippet": "Occupation: IoT developer Description: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own. Essential skills: digital data processing, machine ",
+        "metadata": {
+          "title": "IoT developer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5668596339020764,
+          "rrf_score": 0.016129032258064516,
+          "rerank_score": -1.6293563842773438
+        }
+      },
+      {
+        "chunk_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+        "document_id": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+        "score": 0.028790389395194696,
+        "content_snippet": "Occupation: statistical assistant Description: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys. Essential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific",
+        "metadata": {
+          "title": "statistical assistant",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.59312063,
+          "rrf_score": 0.028790389395194696,
+          "rerank_score": -2.0060958862304688
+        }
+      },
+      {
+        "chunk_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+        "document_id": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+        "score": 0.03036576949620428,
+        "content_snippet": "Occupation: artificial intelligence engineer Description: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human ex",
+        "metadata": {
+          "title": "artificial intelligence engineer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5918828,
+          "rrf_score": 0.03036576949620428,
+          "rerank_score": -2.375560760498047
+        }
+      },
+      {
+        "chunk_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+        "document_id": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+        "score": 0.02871794871794872,
+        "content_snippet": "Occupation: data scientist Description: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data. Essential skills: mathematical modelling, data m",
+        "metadata": {
+          "title": "data scientist",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.582418,
+          "rrf_score": 0.02871794871794872,
+          "rerank_score": -2.536043643951416
+        }
+      }
+    ],
+    "expected_ranks": [
+      5
+    ],
+    "expected_source_retrieved": true,
+    "expected_source_cited": false,
+    "document_integrity": true,
+    "inline_citations": [],
+    "invalid_citations": [],
+    "translation_state": "translated",
+    "translation_ms": 13551.95,
+    "retrieval_ms": 4111.73,
+    "ttft_ms": 77755.67,
+    "total_ms": 96123.68,
+    "previous_total_ms": 95551.89,
+    "previous_prompt_tokens": 1294,
+    "prompt_tokens": 885,
+    "observed_improvement_percent": -0.6,
+    "server_metrics": {
+      "type": "done",
+      "session_id": "0beac08d-ac65-46d4-83d6-e75fc28e1866",
+      "message_id": "9f67f7b3-fbc0-4c7d-a04b-54f784cbc769",
+      "persisted": false,
+      "persistence_ms": 0.0,
+      "latency_ms": 95914.21,
+      "total_latency_ms": 95914.23,
+      "sources": [
+        {
+          "chunk_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+          "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+          "score": 0.028782894736842105,
+          "content_snippet": "Occupation: computer vision engineer Description: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc. Essential skills: computer simulatio",
+          "metadata": {
+            "title": "computer vision engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5823574,
+            "rrf_score": 0.028782894736842105,
+            "rerank_score": -0.5860002040863037
+          }
+        },
+        {
+          "chunk_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+          "document_id": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "score": 0.016129032258064516,
+          "content_snippet": "Occupation: IoT developer Description: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own. Essential skills: digital data processing, machine ",
+          "metadata": {
+            "title": "IoT developer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5668596339020764,
+            "rrf_score": 0.016129032258064516,
+            "rerank_score": -1.6293563842773438
+          }
+        },
+        {
+          "chunk_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+          "document_id": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+          "score": 0.028790389395194696,
+          "content_snippet": "Occupation: statistical assistant Description: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys. Essential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific",
+          "metadata": {
+            "title": "statistical assistant",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.59312063,
+            "rrf_score": 0.028790389395194696,
+            "rerank_score": -2.0060958862304688
+          }
+        },
+        {
+          "chunk_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+          "document_id": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+          "score": 0.03036576949620428,
+          "content_snippet": "Occupation: artificial intelligence engineer Description: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human ex",
+          "metadata": {
+            "title": "artificial intelligence engineer",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5918828,
+            "rrf_score": 0.03036576949620428,
+            "rerank_score": -2.375560760498047
+          }
+        },
+        {
+          "chunk_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+          "document_id": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+          "score": 0.02871794871794872,
+          "content_snippet": "Occupation: data scientist Description: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data. Essential skills: mathematical modelling, data m",
+          "metadata": {
+            "title": "data scientist",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.582418,
+            "rrf_score": 0.02871794871794872,
+            "rerank_score": -2.536043643951416
+          }
+        }
+      ],
+      "ttft_ms": 77659.15,
+      "retrieval_ms": 4111.73,
+      "translation_ms": 13551.95,
+      "query_translation": "translated",
+      "llm_ttft_ms": 59993.36,
+      "generation_ms": 78247.38,
+      "prompt_bytes": 4918,
+      "ollama_timings_ms": {
+        "load": 56.57,
+        "prompt_eval": 59865.02,
+        "eval": 18245.19,
+        "total": 78234.71
+      },
+      "model": "gemma2:2b",
+      "prompt_eval_count": 885,
+      "eval_count": 83,
+      "done_reason": "stop"
+    }
+  },
+  {
+    "id": "P13",
+    "user_input": "J'évalue les risques liés à la cybersécurité, j'identifie les vulnérabilités et j'élabore des plans d'atténuation des risques. Je travaille également sur les politiques de sécurité, la conformité et les rapports de risques. Quel métier correspond le mieux à mon profil ?",
+    "expected_occupation": "cybersecurity risk manager",
+    "expected_uri": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+    "reference": "The recommended occupation is cybersecurity risk manager. Assessing vulnerabilities and cybersecurity risks relates to assessment of risks and threats. Risk mitigation plans relate to implementing ICT risk management and broader risk management. The selected ESCO essential skills are: 'assessment of risks and threats', 'implement ICT risk management', 'risk management'. This recommendation is based on the stated profile and ESCO v1.2.1 occupation requirements. It does not certify the student's competence.",
+    "response": "Le métier qui correspond le mieux à votre profil est celui de **cybersecurity risk manager**. Vous identifiez les risques liés à la cybersécurité, et vous élaborez des plans d'atténuation des risques. [1]  \n \nUne action concrète serait de **développer un plan d'atténuation des risques de cybersécurité pour une organisation**.",
+    "retrieved_contexts": [
+      "Occupation: cybersecurity risk manager Description: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and controls. Essential skills: ICT safety, internal risk management policy, ethical hacking principles,",
+      "Occupation: cyber incident responder Description: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken. Essential skills: ICT safety, building systems monitoring technology, ethical hacking principles, ICT network security risks, ICT security stand",
+      "Occupation: ICT resilience manager Description: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery. Essential skills: internal risk management policy, system backup best practice, security engineering, organisational resilience, cyber security, ICT recovery techniques, manage IT security compliances, manage system security, develop information security strategy, comply with legal regulations, analyse business processes, manage disaster recovery plans, implement ICT ri",
+      "Occupation: security consultant Description: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development. Essential skills: consultation methods, security threats, security engineering, assessment of risks and th",
+      "Occupation: ICT disaster recovery analyst Description: ICT disaster recovery analysts develop, maintain, and implement ICT continuity and disaster recovery strategies and solutions. They support the technical teams, assess the risks, design and develop procedures, documentation and strategies for disaster recovery in order for business functions to continue and recover with a minimal loss of data. They also coordinate the system backups tests and validations. Essential skills: system backup best practice, product usage risks analysis, ICT debugging tools, ICT problem management techniques, ICT"
+    ],
+    "sources": [
+      {
+        "chunk_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+        "document_id": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+        "score": 0.03278688524590164,
+        "content_snippet": "Occupation: cybersecurity risk manager Description: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and ",
+        "metadata": {
+          "title": "cybersecurity risk manager",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.7111655,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 5.549304962158203
+        }
+      },
+      {
+        "chunk_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+        "document_id": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+        "score": 0.031754032258064516,
+        "content_snippet": "Occupation: cyber incident responder Description: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken. Essential skills: ICT safety, building syste",
+        "metadata": {
+          "title": "cyber incident responder",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.65881336,
+          "rrf_score": 0.031754032258064516,
+          "rerank_score": 3.6704719066619873
+        }
+      },
+      {
+        "chunk_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+        "document_id": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+        "score": 0.031754032258064516,
+        "content_snippet": "Occupation: ICT resilience manager Description: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery. Essential skills: internal risk management policy, system backup best practice, security engineering, organisational resilience, cyber security, ICT recovery techniques, manage IT security compliances, manage system security, develop information security strategy, comply ",
+        "metadata": {
+          "title": "ICT resilience manager",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.641222,
+          "rrf_score": 0.031754032258064516,
+          "rerank_score": 1.315061092376709
+        }
+      },
+      {
+        "chunk_id": "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+        "document_id": "http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d",
+        "score": 0.02758751902587519,
+        "content_snippet": "Occupation: security consultant Description: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development. Essent",
+        "metadata": {
+          "title": "security consultant",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.6218816,
+          "rrf_score": 0.02758751902587519,
+          "rerank_score": 1.0274523496627808
+        }
+      },
+      {
+        "chunk_id": "db495f92-a256-5249-ae87-af8150c147e3",
+        "document_id": "http://data.europa.eu/esco/occupation/102e75c8-3b47-4964-9b47-30a980aed25c",
+        "score": 0.015873015873015872,
+        "content_snippet": "Occupation: ICT disaster recovery analyst Description: ICT disaster recovery analysts develop, maintain, and implement ICT continuity and disaster recovery strategies and solutions. They support the technical teams, assess the risks, design and develop procedures, documentation and strategies for disaster recovery in order for business functions to continue and recover with a minimal loss of data. They also coordinate the system backups tests and validations. Essential skills: system backup best",
+        "metadata": {
+          "title": "ICT disaster recovery analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5964895064789567,
+          "rrf_score": 0.015873015873015872,
+          "rerank_score": -0.19817036390304565
+        }
+      }
+    ],
+    "expected_ranks": [
+      1
+    ],
+    "expected_source_retrieved": true,
+    "expected_source_cited": true,
+    "document_integrity": true,
+    "inline_citations": [
+      1
+    ],
+    "invalid_citations": [],
+    "translation_state": "translated",
+    "translation_ms": 13581.4,
+    "retrieval_ms": 3005.07,
+    "ttft_ms": 78543.13,
+    "total_ms": 95513.62,
+    "previous_total_ms": 108245.43,
+    "previous_prompt_tokens": 1359,
+    "prompt_tokens": 906,
+    "observed_improvement_percent": 11.76,
+    "server_metrics": {
+      "type": "done",
+      "session_id": "fdabd723-94c5-4b17-8f44-9cf6b3ca94f5",
+      "message_id": "66736a80-73e5-4f1b-9d33-58c9255b95dd",
+      "persisted": false,
+      "persistence_ms": 0.0,
+      "latency_ms": 95408.27,
+      "total_latency_ms": 95408.31,
+      "sources": [
+        {
+          "chunk_id": "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+          "document_id": "http://data.europa.eu/esco/occupation/7754d570-9519-48c2-b1c9-8e165f8bca0f",
+          "score": 0.03278688524590164,
+          "content_snippet": "Occupation: cybersecurity risk manager Description: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and ",
+          "metadata": {
+            "title": "cybersecurity risk manager",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.7111655,
+            "rrf_score": 0.03278688524590164,
+            "rerank_score": 5.549304962158203
+          }
+        },
+        {
+          "chunk_id": "b79177a1-dc0f-5000-8015-e557af02296c",
+          "document_id": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+          "score": 0.031754032258064516,
+          "content_snippet": "Occupation: cyber incident responder Description: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken. Essential skills: ICT safety, building syste",
+          "metadata": {
+            "title": "cyber incident responder",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.65881336,
+            "rrf_score": 0.031754032258064516,
+            "rerank_score": 3.6704719066619873
+          }
+        },
+        {
+          "chunk_id": "1715bdc7-38de-5406-8035-c2479df678fb",
+          "document_id": "http://data.europa.eu/esco/occupation/a99b38bc-6e71-4bef-b127-0f2b5e357815",
+          "score": 0.031754032258064516,
+          "content_snippet": "Occupation: ICT resilience manager Description: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery. Essential skills: internal risk management policy, system backup best practice, security engineering, organisational resilience, cyber security, ICT recovery techniques, manage IT security compliances, manage system security, develop information security strategy, comply ",
+          "metadata": {
+            "title": "ICT resilience manager",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.641222,
+            "rrf_score": 0.031754032258064516,
+            "rerank_score": 1.315061092376709
+          }
+        },
+        {
+          "chunk_id": "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+          "document_id": "http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d",
+          "score": 0.02758751902587519,
+          "content_snippet": "Occupation: security consultant Description: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development. Essent",
+          "metadata": {
+            "title": "security consultant",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.6218816,
+            "rrf_score": 0.02758751902587519,
+            "rerank_score": 1.0274523496627808
+          }
+        },
+        {
+          "chunk_id": "db495f92-a256-5249-ae87-af8150c147e3",
+          "document_id": "http://data.europa.eu/esco/occupation/102e75c8-3b47-4964-9b47-30a980aed25c",
+          "score": 0.015873015873015872,
+          "content_snippet": "Occupation: ICT disaster recovery analyst Description: ICT disaster recovery analysts develop, maintain, and implement ICT continuity and disaster recovery strategies and solutions. They support the technical teams, assess the risks, design and develop procedures, documentation and strategies for disaster recovery in order for business functions to continue and recover with a minimal loss of data. They also coordinate the system backups tests and validations. Essential skills: system backup best",
+          "metadata": {
+            "title": "ICT disaster recovery analyst",
+            "source": "ESCO v1.2.1",
+            "type": "occupation",
+            "chunk_index": 0,
+            "cosine_score": 0.5964895064789567,
+            "rrf_score": 0.015873015873015872,
+            "rerank_score": -0.19817036390304565
+          }
+        }
+      ],
+      "ttft_ms": 78467.14,
+      "retrieval_ms": 3005.07,
+      "translation_ms": 13581.4,
+      "query_translation": "translated",
+      "llm_ttft_ms": 61874.6,
+      "generation_ms": 78811.97,
+      "prompt_bytes": 4961,
+      "ollama_timings_ms": {
+        "load": 205.02,
+        "prompt_eval": 61574.88,
+        "eval": 16922.12,
+        "total": 78791.5
+      },
+      "model": "gemma2:2b",
+      "prompt_eval_count": 906,
+      "eval_count": 85,
+      "done_reason": "stop"
+    }
+  }
+]

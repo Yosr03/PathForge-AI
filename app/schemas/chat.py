@@ -1,8 +1,6 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import UUID, uuid4
-
-from app.core.retrieval_filters import validate_filters
 
 from pydantic import (
     BaseModel,
@@ -10,6 +8,8 @@ from pydantic import (
     Field,
     field_validator,
 )
+
+from app.core.retrieval_filters import validate_filters
 
 
 class ChunkCitation(BaseModel):
@@ -32,7 +32,9 @@ class ChunkCitation(BaseModel):
 
     score: float = Field(
         ...,
-        ge=0.0, le=1.0, description="RRF relevance score",
+        ge=0.0,
+        le=1.0,
+        description="RRF relevance score",
     )
 
     content_snippet: str = Field(
@@ -62,9 +64,7 @@ class QueryRequest(BaseModel):
         ...,
         min_length=3,
         max_length=2000,
-        examples=[
-            "Which career suits my Python and SQL skills?"
-        ],
+        examples=["Which career suits my Python and SQL skills?"],
     )
 
     top_k: int = Field(
@@ -127,7 +127,7 @@ class QueryResponse(BaseModel):
     )
 
     timestamp: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(UTC),
     )
 
 
@@ -141,13 +141,11 @@ class HealthCheckResponse(BaseModel):
     services: dict[str, bool]
 
     timestamp: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(UTC),
     )
 
 
-
 class HistoryItem(BaseModel):
-
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
@@ -161,7 +159,6 @@ class HistoryItem(BaseModel):
 
 
 class HistoryResponse(BaseModel):
-
     items: list[HistoryItem]
     total: int
     limit: int

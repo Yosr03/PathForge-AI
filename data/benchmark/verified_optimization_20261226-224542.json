@@ -1,0 +1,116 @@
+{
+  "timestamp": "2026-12-26T22:45:42.706647",
+  "benchmark_type": "real_optimized_production",
+  "question": "I know Python, SQL and statistics. Which essential skills should I develop to prepare for a Data Analyst role?",
+  "request": {
+    "session_id": "3ced9487-323e-469a-9d39-2ea43ec65c40",
+    "prompt": "I know Python, SQL and statistics. Which essential skills should I develop to prepare for a Data Analyst role?",
+    "top_k": 2,
+    "filters": {
+      "title": "data analyst"
+    }
+  },
+  "historical_ttft_ms": 123287.98,
+  "historical_total_ms": 152524.81,
+  "previous_old_backend_ttft_ms": 177193.15,
+  "previous_old_backend_total_ms": 205145.47,
+  "optimized_ttft_ms": 67068.33,
+  "optimized_total_ms": 75807.72,
+  "ttft_gain_vs_historical_percent": 45.6,
+  "ttft_gain_vs_previous_percent": 62.15,
+  "total_gain_vs_previous_percent": 63.05,
+  "source_received_ms": 13679.43,
+  "retrieval_ms": 13182.54,
+  "llm_ttft_ms": 53535.76,
+  "generation_ms": 62272.73,
+  "historical_prompt_tokens": 887,
+  "optimized_prompt_bytes": 2793,
+  "optimized_prompt_tokens": 534,
+  "generated_tokens": 60,
+  "ollama_timings_ms": {
+    "load": 24335.4,
+    "prompt_eval": 29177.13,
+    "eval": 8732.5,
+    "total": 62262.11
+  },
+  "generation_tokens_per_second": 6.87,
+  "model": "gemma2:2b",
+  "done_reason": "stop",
+  "persisted": false,
+  "authentication_mode": "guest",
+  "source_count": 2,
+  "source_ids": [
+    "2ba05784-165b-5394-b92b-8c992cabb5fd",
+    "cad0425a-f24c-5fef-be66-c506e448f799"
+  ],
+  "source_ids_equal_to_baseline": true,
+  "answer": "To prepare for a Data Analyst role, focus on developing skills in **data processing, information structure, business intelligence, data mining, and statistical analysis**.  \n\n**Next step:**  Explore online resources and courses on these skills, such as those offered by Coursera or DataCamp. \n",
+  "event_counts": {
+    "status": 2,
+    "sources": 1,
+    "token": 59,
+    "done": 1
+  },
+  "code_sha256": {
+    "app/services/llm_service.py": "b5b2182a1526abc17b547b7893f6a44cbc8f97696c47807f69c52655f6348811",
+    "app/services/llm_async_service.py": "35b1455d41811d24c95436dd093d168353e8df4e3e29ec58db3710acb598c7cb",
+    "app/api/chat.py": "9f284e572bd9370aab0068babad7e12feea99b07c958bfc3d292a36e8ff2f9c5"
+  },
+  "server_metrics": {
+    "type": "done",
+    "session_id": "3ced9487-323e-469a-9d39-2ea43ec65c40",
+    "message_id": "a1420a7b-f4e9-46b2-aa9b-39f841121bfe",
+    "persisted": false,
+    "persistence_ms": 0.0,
+    "latency_ms": 75458.09,
+    "total_latency_ms": 75458.16,
+    "sources": [
+      {
+        "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03278688524590164,
+        "content_snippet": "Occupation: data analyst Description: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards. Essential skills: digita",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.6986027,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 2.372506856918335
+        }
+      },
+      {
+        "chunk_id": "2ba05784-165b-5394-b92b-8c992cabb5fd",
+        "document_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+        "score": 0.03225806451612903,
+        "content_snippet": ", perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage",
+        "metadata": {
+          "title": "data analyst",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 1,
+          "cosine_score": 0.65512204,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": -2.7677111625671387
+        }
+      }
+    ],
+    "ttft_ms": 66720.3,
+    "retrieval_ms": 13182.54,
+    "llm_ttft_ms": 53535.76,
+    "generation_ms": 62272.73,
+    "prompt_bytes": 2793,
+    "ollama_timings_ms": {
+      "load": 24335.4,
+      "prompt_eval": 29177.13,
+      "eval": 8732.5,
+      "total": 62262.11
+    },
+    "model": "gemma2:2b",
+    "prompt_eval_count": 534,
+    "eval_count": 60,
+    "done_reason": "stop"
+  },
+  "prompt_token_reduction_percent": 39.8
+}

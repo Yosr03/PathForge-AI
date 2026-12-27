@@ -4,7 +4,6 @@ from copy import deepcopy
 import pytest
 
 from app.schemas.chat import ChunkCitation
-
 from app.services.citation_builder import (
     build_citation,
     build_citations,
@@ -17,8 +16,7 @@ def chunk():
     return {
         "point_id": "cad0425a-f24c-5fef-be66-c506e448f799",
         "uri": (
-            "http://data.europa.eu/esco/occupation/"
-            "d3edb8f8-3a06-47a0-8fb9-9b212c006aa2"
+            "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2"
         ),
         "title": "data analyst",
         "text": "Python, SQL and data visualization skills.",
@@ -157,26 +155,19 @@ def test_citations_preserve_order(chunk):
 
     second = deepcopy(chunk)
 
-    second["point_id"] = (
-        "2ba05784-165b-5394-b92b-8c992cabb5fd"
-    )
+    second["point_id"] = "2ba05784-165b-5394-b92b-8c992cabb5fd"
 
     second["chunk_index"] = 1
     second["rerank_score"] = -6.82
 
-    citations = build_citations(
-        [chunk, second]
-    )
+    citations = build_citations([chunk, second])
 
     assert len(citations) == 2
 
     assert citations[0].chunk_id == chunk["point_id"]
     assert citations[1].chunk_id == second["point_id"]
 
-    assert (
-        citations[0].document_id
-        == citations[1].document_id
-    )
+    assert citations[0].document_id == citations[1].document_id
 
 
 def test_duplicate_chunk_rejected(chunk):
@@ -192,9 +183,7 @@ def test_json_serialization(chunk):
 
     citation = build_citation(chunk)
 
-    payload = json.loads(
-        citation.model_dump_json()
-    )
+    payload = json.loads(citation.model_dump_json())
 
     assert payload["chunk_id"] == chunk["point_id"]
     assert payload["score"] == chunk["rrf_score"]
@@ -208,9 +197,7 @@ def test_nullable_cosine_json(chunk):
 
     citation = build_citation(chunk)
 
-    payload = json.loads(
-        citation.model_dump_json()
-    )
+    payload = json.loads(citation.model_dump_json())
 
     assert payload["metadata"]["cosine_score"] is None
 

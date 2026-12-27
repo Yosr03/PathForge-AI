@@ -37,9 +37,7 @@ def base_engine():
 
 def test_historical_constructor(base_engine):
 
-    engine = ChunkRAGEngine(
-        engine=base_engine
-    )
+    engine = ChunkRAGEngine(engine=base_engine)
 
     base_engine.client.scroll.assert_called_once_with(
         collection_name=COLLECTION,
@@ -90,13 +88,9 @@ def test_shared_models_preserved(base_engine):
         points=[make_point("a")],
     )
 
-    assert engine.embedding_model is (
-        base_engine.embedding_model
-    )
+    assert engine.embedding_model is (base_engine.embedding_model)
 
-    assert engine.reranker is (
-        base_engine.reranker
-    )
+    assert engine.reranker is (base_engine.reranker)
 
 
 def test_historical_scroll_pagination(base_engine):
@@ -106,9 +100,7 @@ def test_historical_scroll_pagination(base_engine):
         ([make_point("b")], None),
     ]
 
-    engine = ChunkRAGEngine(
-        engine=base_engine
-    )
+    engine = ChunkRAGEngine(engine=base_engine)
 
     assert engine.ids == ["a", "b"]
 
@@ -148,7 +140,6 @@ def test_empty_preloaded_points_rejected(base_engine):
         ValueError,
         match="No occupation chunks",
     ):
-
         ChunkRAGEngine(
             engine=base_engine,
             points=[],
@@ -165,7 +156,4 @@ def test_missing_client_and_points_rejected(base_engine):
         RuntimeError,
         match="Qdrant client or preloaded points",
     ):
-
-        ChunkRAGEngine(
-            engine=base_engine
-        )
+        ChunkRAGEngine(engine=base_engine)

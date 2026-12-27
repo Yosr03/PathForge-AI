@@ -1,0 +1,29 @@
+{
+  "environment": "docker-compose-production",
+  "measurement_type": "instantaneous_after_generation",
+  "e2e_reference": "session7_production_e2e.json",
+  "docker_memory_limit_gib": 7.702,
+  "containers": [
+    {
+      "service": "backend",
+      "memory_mib": 951.7,
+      "cpu_percent": 0.33
+    },
+    {
+      "service": "ollama",
+      "memory_mib": 2432.0,
+      "cpu_percent": 0
+    },
+    {
+      "service": "qdrant",
+      "memory_mib": 101.5,
+      "cpu_percent": 0.08
+    },
+    {
+      "service": "postgres",
+      "memory_mib": 34.09,
+      "cpu_percent": 7.16
+    }
+  ],
+  "total_memory_gib": 3.4368
+}

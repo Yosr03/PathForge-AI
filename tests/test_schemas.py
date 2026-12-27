@@ -4,22 +4,20 @@ import pytest
 from pydantic import ValidationError
 
 from app.schemas.chat import (
-    QueryRequest,
     ChunkCitation,
-    StreamEventDTO,
-    QueryResponse,
     HealthCheckResponse,
+    QueryRequest,
+    QueryResponse,
+    StreamEventDTO,
 )
-
 
 # ==========================================
 # 1. QueryRequest
 # ==========================================
 
+
 def test_valid_query():
-    query = QueryRequest(
-        prompt="Which career suits my Python skills?"
-    )
+    query = QueryRequest(prompt="Which career suits my Python skills?")
 
     assert isinstance(query.session_id, UUID)
     assert query.top_k == 5
@@ -104,6 +102,7 @@ def test_metadata_filters():
 # 2. ChunkCitation
 # ==========================================
 
+
 def make_citation(score):
     return ChunkCitation(
         chunk_id="chunk-001",
@@ -152,6 +151,7 @@ def test_citation_snippet_limit():
 # 3. StreamEventDTO
 # ==========================================
 
+
 @pytest.mark.parametrize(
     "event",
     ["status", "token", "sources", "done", "error"],
@@ -176,6 +176,7 @@ def test_invalid_sse_event():
 # ==========================================
 # 4. QueryResponse
 # ==========================================
+
 
 def test_valid_query_response():
     response = QueryResponse(
@@ -204,6 +205,7 @@ def test_negative_latency():
 # ==========================================
 # 5. HealthCheckResponse
 # ==========================================
+
 
 @pytest.mark.parametrize(
     "status",

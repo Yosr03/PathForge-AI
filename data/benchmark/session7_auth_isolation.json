@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-12-26T23:08:51.637592+00:00",
+  "test_type": "real_production_authentication_and_history",
+  "checks": [
+    {
+      "test": "Production healthy",
+      "passed": true
+    },
+    {
+      "test": "Registration A",
+      "passed": true
+    },
+    {
+      "test": "Registration B",
+      "passed": true
+    },
+    {
+      "test": "Login A",
+      "passed": true
+    },
+    {
+      "test": "Identity A",
+      "passed": true
+    },
+    {
+      "test": "Login B",
+      "passed": true
+    },
+    {
+      "test": "Identity B",
+      "passed": true
+    },
+    {
+      "test": "Initial history A empty",
+      "passed": true
+    },
+    {
+      "test": "Initial history B empty",
+      "passed": true
+    },
+    {
+      "test": "Guest history denied",
+      "passed": true
+    },
+    {
+      "test": "SSE HTTP authenticated",
+      "passed": true
+    },
+    {
+      "test": "Real sources authenticated",
+      "passed": true
+    },
+    {
+      "test": "Real generation authenticated",
+      "passed": true
+    },
+    {
+      "test": "SSE completed authenticated",
+      "passed": true
+    },
+    {
+      "test": "Persistence policy authenticated",
+      "passed": true
+    },
+    {
+      "test": "Account A can restore own conversation",
+      "passed": true
+    },
+    {
+      "test": "Account B cannot access account A conversation",
+      "passed": true
+    },
+    {
+      "test": "Account B history remains empty",
+      "passed": true
+    },
+    {
+      "test": "SSE HTTP guest",
+      "passed": true
+    },
+    {
+      "test": "Real sources guest",
+      "passed": true
+    },
+    {
+      "test": "Real generation guest",
+      "passed": true
+    },
+    {
+      "test": "SSE completed guest",
+      "passed": true
+    },
+    {
+      "test": "Persistence policy guest",
+      "passed": true
+    },
+    {
+      "test": "Authenticated conversation saved",
+      "passed": true
+    },
+    {
+      "test": "Guest conversation not saved",
+      "passed": true
+    },
+    {
+      "test": "Secure session cookie issued",
+      "passed": true
+    },
+    {
+      "test": "Logout successful",
+      "passed": true
+    },
+    {
+      "test": "History denied after logout",
+      "passed": true
+    },
+    {
+      "test": "Old session token revoked",
+      "passed": true
+    },
+    {
+      "test": "Login A reconnected",
+      "passed": true
+    },
+    {
+      "test": "Identity A reconnected",
+      "passed": true
+    },
+    {
+      "test": "History restored after reconnection",
+      "passed": true
+    }
+  ],
+  "responses": {
+    "authenticated": {
+      "response": "Un analyste de données utilise ses compétences en data mining, en information structure et en business intelligence pour extraire des informations significatives à partir de données brutes.  Il peut ensuite utiliser ces informations pour créer des rapports visuels et des analyses de données, en s'appuyant sur des outils tels que SQL et Python.  \n\n**Action:**  Définissez vos compétences en data mining et en information structure en utilisant des outils comme SQL et Python. \n",
+      "persisted": true,
+      "source_count": 2,
+      "duration_seconds": 79.32
+    },
+    "guest": {
+      "response": "Un analyste de données utilise ses compétences en data mining, en information structure et en business intelligence pour extraire des informations significatives à partir de données brutes.  Il peut ensuite utiliser ces informations pour créer des rapports visuels et des analyses de données, en s'appuyant sur des outils tels que SQL et Python.  \n\n**Action:**  Définissez vos compétences en data mining et en information structure en utilisant des outils comme SQL et Python. \n",
+      "persisted": false,
+      "source_count": 2,
+      "duration_seconds": 20.71
+    }
+  },
+  "passed": 32,
+  "total": 32,
+  "failure": null
+}

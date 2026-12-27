@@ -1,19 +1,16 @@
 import os
-
+from collections.abc import AsyncGenerator
 from pathlib import Path
-from typing import AsyncGenerator
 
 from dotenv import load_dotenv
-
 from sqlalchemy import URL
 from sqlalchemy.ext.asyncio import (
-    create_async_engine,
-    async_sessionmaker,
-    AsyncSession,
     AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase
-
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -59,7 +56,6 @@ class Base(DeclarativeBase):
 async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
 
     async with AsyncSessionLocal() as session:
-
         try:
             yield session
 
@@ -69,14 +65,14 @@ async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def initialize_database():
+    from app.core.auth_migration import migrate_auth_schema
 
-    import app.models.chat
+    # Register ORM models before creating database tables.
+    from app.models import chat, user  # noqa: F401
 
     async with engine.begin() as connection:
-
-        await connection.run_sync(
-            Base.metadata.create_all
-        )
+        await connection.run_sync(Base.metadata.create_all)
+        await migrate_auth_schema(connection)
 
 
 async def close_database():

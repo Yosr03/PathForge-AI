@@ -1,0 +1,127 @@
+{
+  "timestamp": "2026-12-27T15:35:56.441598",
+  "benchmark_type": "real_final_production_latency",
+  "question": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+  "ttft_seconds": 142.95,
+  "total_seconds": 159.28,
+  "previous_total_seconds": 95.55189,
+  "observed_gain_percent": -66.7,
+  "expected_source_ranks": [
+    5
+  ],
+  "expected_source_cited": true,
+  "citations": [
+    5
+  ],
+  "invalid_citations": [],
+  "answer": "Votre profil correspond le mieux à celui d'un **Data Scientist**. Vous utilisez Python pour construire des modèles prédictifs et vous analysez des données. [5]  \n \n  **Action:**  Développez vos compétences en data science en explorant des cours en ligne ou en participant à des projets de data science open source. \n",
+  "event_counts": {
+    "status": 2,
+    "sources": 1,
+    "token": 72,
+    "done": 1
+  },
+  "server_metrics": {
+    "type": "done",
+    "session_id": "58fe9f06-3a64-48ee-9a03-0ac070ea4fab",
+    "message_id": "75854e97-4b99-4510-ae32-2d8e4bc085ce",
+    "persisted": false,
+    "persistence_ms": 0.0,
+    "latency_ms": 154490.22,
+    "total_latency_ms": 154490.27,
+    "sources": [
+      {
+        "chunk_id": "723c76f5-3e98-56d5-b160-0174b9046ae7",
+        "document_id": "http://data.europa.eu/esco/occupation/1c5a45b9-440e-4726-b565-16a952abd341",
+        "score": 0.028782894736842105,
+        "content_snippet": "Occupation: computer vision engineer Description: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc. Essential skills: computer simulatio",
+        "metadata": {
+          "title": "computer vision engineer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5823574,
+          "rrf_score": 0.028782894736842105,
+          "rerank_score": -0.5860002040863037
+        }
+      },
+      {
+        "chunk_id": "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+        "document_id": "http://data.europa.eu/esco/occupation/6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+        "score": 0.016129032258064516,
+        "content_snippet": "Occupation: IoT developer Description: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own. Essential skills: digital data processing, machine ",
+        "metadata": {
+          "title": "IoT developer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5668596339020764,
+          "rrf_score": 0.016129032258064516,
+          "rerank_score": -1.6293563842773438
+        }
+      },
+      {
+        "chunk_id": "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+        "document_id": "http://data.europa.eu/esco/occupation/d2e63d7e-2605-4af1-bb7d-b1ed9ad08825",
+        "score": 0.028790389395194696,
+        "content_snippet": "Occupation: statistical assistant Description: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys. Essential skills: digital data processing, mathematics, quantitative analysis, statistics, statistical analysis system software, identify statistical patterns, gather data, perform data analysis, execute analytical mathematical calculations, apply statistical analysis techniques, apply scientific",
+        "metadata": {
+          "title": "statistical assistant",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.59312063,
+          "rrf_score": 0.028790389395194696,
+          "rerank_score": -2.0060958862304688
+        }
+      },
+      {
+        "chunk_id": "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+        "document_id": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+        "score": 0.03036576949620428,
+        "content_snippet": "Occupation: artificial intelligence engineer Description: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human ex",
+        "metadata": {
+          "title": "artificial intelligence engineer",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.5918828,
+          "rrf_score": 0.03036576949620428,
+          "rerank_score": -2.375560760498047
+        }
+      },
+      {
+        "chunk_id": "26be0c6f-8edc-5901-acb5-265ac2e24314",
+        "document_id": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+        "score": 0.02871794871794872,
+        "content_snippet": "Occupation: data scientist Description: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data. Essential skills: mathematical modelling, data m",
+        "metadata": {
+          "title": "data scientist",
+          "source": "ESCO v1.2.1",
+          "type": "occupation",
+          "chunk_index": 0,
+          "cosine_score": 0.582418,
+          "rrf_score": 0.02871794871794872,
+          "rerank_score": -2.536043643951416
+        }
+      }
+    ],
+    "ttft_ms": 138652.45,
+    "retrieval_ms": 3494.43,
+    "translation_ms": 43986.04,
+    "query_translation": "translated",
+    "llm_ttft_ms": 91167.87,
+    "generation_ms": 107004.63,
+    "prompt_bytes": 7649,
+    "ollama_timings_ms": {
+      "load": 109.97,
+      "prompt_eval": 90977.29,
+      "eval": 15823.78,
+      "total": 106988.67
+    },
+    "model": "gemma2:2b",
+    "prompt_eval_count": 1294,
+    "eval_count": 73,
+    "done_reason": "stop"
+  }
+}

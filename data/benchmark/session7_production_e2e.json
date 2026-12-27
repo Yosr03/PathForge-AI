@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-25T14:48:50.221743+00:00",
+  "environment": "docker-compose-production",
+  "session_id": "44ac89fa-f0e8-4efb-92ff-7113c1532dfb",
+  "prompt": "I know Python, SQL and statistics. Which essential skills should I develop to prepare for a Data Analyst role?",
+  "health": {
+    "status": "healthy",
+    "version": "1.0.0",
+    "services": {
+      "api": true,
+      "postgresql": true,
+      "qdrant": true,
+      "ollama": true,
+      "rag": true
+    },
+    "timestamp": "2026-12-25T14:48:51.505364Z"
+  },
+  "source": {
+    "chunk_id": "cad0425a-f24c-5fef-be66-c506e448f799",
+    "title": "data analyst",
+    "version": "1.2.1",
+    "characters": 1260
+  },
+  "skill_gap": {
+    "essential_total": 36,
+    "matched": 3,
+    "coverage_percent": 8.33
+  },
+  "streaming": {
+    "events": {
+      "status": 2,
+      "sources": 1,
+      "token": 116,
+      "done": 1
+    },
+    "e2e_ttft_ms": 123287.98,
+    "e2e_total_ms": 152524.81
+  },
+  "persistence": {
+    "conversation_id": "4416e0f4-c659-4e2f-b92b-cf8d60442c9b",
+    "answer_characters": 625,
+    "cited_chunk_ids": [
+      "cad0425a-f24c-5fef-be66-c506e448f799",
+      "2ba05784-165b-5394-b92b-8c992cabb5fd"
+    ]
+  },
+  "result": "5/5 PASSED"
+}

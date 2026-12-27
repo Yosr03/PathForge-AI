@@ -1,0 +1,59 @@
+FROM python:3.11-slim AS builder
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+RUN python -m venv /opt/venv
+
+WORKDIR /build
+
+COPY requirements-runtime.txt .
+
+ARG TORCH_VERSION=2.15.0
+
+RUN --mount=type=bind,source=.torch-wheelhouse,target=/wheelhouse,ro \
+    --mount=type=cache,id=pathforge-pip,target=/root/.cache/pip \
+    wheel="$(find /wheelhouse -maxdepth 1 -name "torch-${TORCH_VERSION}+cpu-*.whl" -print -quit)" \
+    && if [ -n "$wheel" ]; then \
+        python -m pip install --timeout 120 --retries 8 "$wheel"; \
+    else \
+        python -m pip install --timeout 120 --retries 8 \
+        --index-url https://download.pytorch.org/whl/cpu \
+        "torch==${TORCH_VERSION}"; \
+    fi
+
+RUN --mount=type=cache,id=pathforge-pip,target=/root/.cache/pip \
+    python -m pip install --timeout 120 --retries 8 \
+    -r requirements-runtime.txt \
+    && python -m pip check \
+    && python -c "import torch; assert torch.version.cuda is None"
+
+FROM python:3.11-slim AS runtime
+
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV HOME=/home/pathforge
+ENV HF_HOME=/home/pathforge/.cache/huggingface
+ENV TOKENIZERS_PARALLELISM=false
+ENV HF_HUB_DISABLE_TELEMETRY=1
+
+RUN apt-get update     && apt-get install -y --no-install-recommends libgomp1 ca-certificates     && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd --gid 10001 pathforge     && useradd --uid 10001 --gid 10001 --create-home pathforge     && mkdir -p /app/data/processed /home/pathforge/.cache/huggingface     && chown -R pathforge:pathforge /app /home/pathforge
+
+COPY --from=builder /opt/venv /opt/venv
+
+WORKDIR /app
+
+COPY --chown=pathforge:pathforge app/ ./app/
+
+USER 10001:10001
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=3     CMD python -c "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5))['status'] == 'healthy'"
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

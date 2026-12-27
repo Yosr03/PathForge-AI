@@ -1,16 +1,17 @@
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-
 from fastapi.testclient import TestClient
 
 from app.main import create_app
+
 
 def fake_llm_service_factory():
     service = MagicMock()
     service.ready = True
     service.close = AsyncMock()
     return service
+
 
 from app.core.dependencies import RAGServiceDep
 
@@ -27,13 +28,9 @@ def application_and_service():
     async def close():
         service.ready = False
 
-    service.initialize = AsyncMock(
-        side_effect=initialize
-    )
+    service.initialize = AsyncMock(side_effect=initialize)
 
-    service.close = AsyncMock(
-        side_effect=close
-    )
+    service.close = AsyncMock(side_effect=close)
 
     factory = MagicMock(return_value=service)
 
@@ -65,7 +62,7 @@ def test_lifespan_initializes_rag(application_and_service):
 
 
 def test_dependency_injection(application_and_service):
-    application, service, factory = application_and_service
+    application, service, _factory = application_and_service
 
     with TestClient(application) as client:
         response = client.get("/test-rag")
@@ -85,17 +82,14 @@ def test_shared_rag_instance(application_and_service):
         assert first.status_code == 200
         assert second.status_code == 200
 
-        assert (
-            first.json()["instance_id"]
-            == second.json()["instance_id"]
-        )
+        assert first.json()["instance_id"] == second.json()["instance_id"]
 
         factory.assert_called_once()
         service.initialize.assert_awaited_once()
 
 
 def test_unavailable_rag_service(application_and_service):
-    application, service, factory = application_and_service
+    application, service, _factory = application_and_service
 
     with TestClient(application) as client:
         service.ready = False
@@ -104,14 +98,11 @@ def test_unavailable_rag_service(application_and_service):
 
         assert response.status_code == 503
 
-        assert (
-            response.json()["error"]["message"]
-            == "RAG service is not available."
-        )
+        assert response.json()["error"]["message"] == "RAG service is not available."
 
 
 def test_missing_rag_service(application_and_service):
-    application, service, factory = application_and_service
+    application, _service, _factory = application_and_service
 
     with TestClient(application) as client:
         application.state.rag_service = None
@@ -122,7 +113,7 @@ def test_missing_rag_service(application_and_service):
 
 
 def test_lifespan_closes_rag(application_and_service):
-    application, service, factory = application_and_service
+    application, service, _factory = application_and_service
 
     with TestClient(application):
         assert service.ready is True
@@ -134,21 +125,16 @@ def test_lifespan_closes_rag(application_and_service):
     assert application.state.rag_service is None
 
 
-def test_initialization_failure_cleanup(
-    application_and_service
-):
-    application, service, factory = application_and_service
+def test_initialization_failure_cleanup(application_and_service):
+    application, service, _factory = application_and_service
 
-    service.initialize.side_effect = RuntimeError(
-        "RAG initialization failed."
-    )
+    service.initialize.side_effect = RuntimeError("RAG initialization failed.")
 
-    with pytest.raises(
-        RuntimeError,
-        match="RAG initialization failed."
+    with (
+        pytest.raises(RuntimeError, match="RAG initialization failed."),
+        TestClient(application),
     ):
-        with TestClient(application):
-            pass
+        pass
 
     service.close.assert_awaited_once()
 
