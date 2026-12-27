@@ -1,0 +1,7 @@
+﻿{
+    "Environment":  "Docker Linux QA",
+    "ExitCode":  0,
+    "WallSeconds":  15.724,
+    "TargetSeconds":  3,
+    "TargetReached":  false
+}

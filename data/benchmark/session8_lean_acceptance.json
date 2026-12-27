@@ -1,0 +1,23 @@
+{
+  "image": "onnx-lean-candidate",
+  "uncompressed_mb": 329.58,
+  "ttft_seconds": 144.79616769999848,
+  "total_seconds": 161.535,
+  "answer": "Votre profil correspond le mieux à celui d'un **Data Scientist**. Vous utilisez Python pour construire des modèles prédictifs et vous analysez des données. [5]  \n \n  **Action:**  Développez vos compétences en data science en explorant des cours en ligne ou en participant à des projets de data science open source. \n",
+  "citations": [
+    5
+  ],
+  "expected_source_ranks": [
+    5
+  ],
+  "source_ids": [
+    "723c76f5-3e98-56d5-b160-0174b9046ae7",
+    "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+    "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+    "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+    "26be0c6f-8edc-5901-acb5-265ac2e24314"
+  ],
+  "source_ranking_preserved": true,
+  "guest_persisted": false,
+  "passed": true
+}

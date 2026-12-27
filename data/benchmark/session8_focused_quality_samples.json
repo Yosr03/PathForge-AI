@@ -1,0 +1,137 @@
+[
+  {
+    "id": "P01",
+    "expected_occupation": "data analyst",
+    "user_input": "Je maîtrise Python, SQL, Power BI et la visualisation de données. J'ai effectué un stage consacré à l'analyse des ventes et à la création de tableaux de bord. Quel métier correspond le mieux à mon profil ?",
+    "response": "Le métier le plus pertinent est le **data analyst** [4].  Votre expertise en Python, SQL, Power BI et la visualisation de données correspond parfaitement aux compétences requises pour analyser et interpréter des données, ainsi que pour la création de tableaux de bord.",
+    "retrieved_contexts": [
+      "[1] data analyst: Data analysts import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company. They ensure that the data sources and repositories provide consistent and reliable data. Data analysts use different algorithms and IT tools as demanded by the situation and the current data. They might prepare reports in the form of visualisations such as graphs, charts, and dashboards.",
+      "[2] database integrator: Database integrators perform integration among different databases. They maintain integration and ensure interoperability.",
+      "[3] business intelligence manager: , align efforts towards business development, liaise with managers, implement strategic planning Optional skills: continuous improvement philosophies, business intelligence, data mining, data visualisation software, risk management, project management, business analytics, sales strategies, supply chain management, data models, perform business research, identify suppliers, manage budgets, use consulting techniques, analyse business plans, deliver business research proposals, keep updated on innovations in various business fields, analyse supply chain strategies, implement a management system,",
+      "[4] data analyst: , perform data mining, use databases, integrate ICT data, analyse big data, handle data samples, perform data cleansing, define data quality criteria, implement data quality processes, collect ICT data, manage data Optional skills: marketing analytics, web analytics, MDX, information architecture, social network analysis, XQuery, database, image recognition, SPARQL, statistical modeling techniques, research design, game theory, multidisciplinary research, healthcare analytics, LDAP, data storage, online analytical processing, cloud technologies, LINQ, Hadoop, N1QL, gather data for forensic",
+      "[5] computer vision engineer: manage data collection systems, deliver visual presentation of data, report analysis results, define technical requirements, develop data processing applications Optional skills: mathematical modelling, digital systems, image formation, resource description framework query language, query languages, computer graphics, cognitive computing, signal processing, state estimation, quantum computing, deep learning, use markup languages, debug software, perform data mining, conduct scholarly research, define data quality criteria, conduct quantitative research, conduct qualitative research, create"
+    ],
+    "source_ids": [
+      "cad0425a-f24c-5fef-be66-c506e448f799",
+      "7c435f26-57aa-558e-8437-40722ddedbb7",
+      "7dc6035d-3f6e-568d-a781-8495f44f1a62",
+      "2ba05784-165b-5394-b92b-8c992cabb5fd",
+      "afe43048-4c32-56dd-bfad-f746385b72c4"
+    ],
+    "expected_ranks": [
+      1,
+      4
+    ],
+    "invalid_markers": [],
+    "citation_validation": true,
+    "prompt_sha256": "4cc89213d03c01c2112367f15854d13f854848d4d3f3f8fc9eae6dc61284fcd9",
+    "metrics": {
+      "model": "gemma2:2b",
+      "preload_seconds": 0.23,
+      "ttft_seconds": 44.55787693200182,
+      "generation_seconds": 57.939,
+      "prompt_tokens": 600,
+      "generated_tokens": 57,
+      "prompt_eval_ms": 44428.768,
+      "eval_ms": 13338.921,
+      "done_reason": "stop",
+      "answer": "Le métier le plus pertinent est le **data analyst** [4].  Votre expertise en Python, SQL, Power BI et la visualisation de données correspond parfaitement aux compétences requises pour analyser et interpréter des données, ainsi que pour la création de tableaux de bord.",
+      "citations": [
+        4
+      ],
+      "invalid_citations": [],
+      "expected_source_cited": true
+    },
+    "reference": "The recommended occupation is data analyst. The student's SQL experience relates to the ESCO skill 'use databases'. Power BI and dashboard creation relate to 'business intelligence' and 'data visualisation software'. The sales analysis internship supports a connection with 'business analytics'. This recommendation is based on the stated profile and ESCO v1.2.1 occupation requirements; it does not certify the student's competence."
+  },
+  {
+    "id": "P06",
+    "expected_occupation": "data scientist",
+    "user_input": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+    "response": "Le métier le plus pertinent est le **[4] artificial intelligence engineer**.  Votre profil de construction de modèles prédictifs, d'application de méthodes statistiques et d'évaluation d'algorithmes de machine learning correspond aux compétences d'un AI engineer qui utilise des méthodes d'IA dans des domaines d'application variés.  \n[4]",
+    "retrieved_contexts": [
+      "[1] computer vision engineer: Computer vision engineers research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data. They apply this understanding to solve different real-world problems such as security, autonomous driving, robotic manufacturing, digital image classification, medical image processing and diagnosis, etc.",
+      "[2] IoT developer: IoT developers analyse and gather data for interpreting the pattern and predicting the result. They use artificial intelligence for managing the tasks and autonomous decisions, employing machine learning algorithms to create smarter devices through data sensors. IoT developers create software for connecting objects to systems and devices, or for programming these objects to make them function on their own.",
+      "[3] statistical assistant: Statistical assistants collect data and use statistical formulas to execute statistical studies and create reports. They create charts, graphs and surveys.",
+      "[4] artificial intelligence engineer: Artificial intelligence engineer apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence including thinking models, cognitive and knowledge-based systems, problem solving, and decision making. They also integrate structured knowledge into computer systems (ontologies, knowledge bases) in order to solve complex problems normally requiring a high level of human expertise or artificial intelligence methods.",
+      "[5] data scientist: Data scientists find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualisations to aid in understanding data. They build mathematical models using data, present and communicate data insights and findings to specialists and scientists in their team and if required, to a non-expert audience, and recommend ways to apply the data."
+    ],
+    "source_ids": [
+      "723c76f5-3e98-56d5-b160-0174b9046ae7",
+      "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+      "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+      "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+      "26be0c6f-8edc-5901-acb5-265ac2e24314"
+    ],
+    "expected_ranks": [
+      5
+    ],
+    "invalid_markers": [],
+    "citation_validation": false,
+    "prompt_sha256": "d368ba1c2f7174fe624791615f0aea627befbb4b392782d1d4d45deeddf4338d",
+    "metrics": {
+      "model": "gemma2:2b",
+      "preload_seconds": 0.241,
+      "ttft_seconds": 33.07389823199992,
+      "generation_seconds": 50.327,
+      "prompt_tokens": 513,
+      "generated_tokens": 75,
+      "prompt_eval_ms": 32600.411,
+      "eval_ms": 17240.491,
+      "done_reason": "stop",
+      "answer": "Le métier le plus pertinent est le **[4] artificial intelligence engineer**.  Votre profil de construction de modèles prédictifs, d'application de méthodes statistiques et d'évaluation d'algorithmes de machine learning correspond aux compétences d'un AI engineer qui utilise des méthodes d'IA dans des domaines d'application variés.  \n[4]",
+      "citations": [
+        4,
+        4
+      ],
+      "invalid_citations": [],
+      "expected_source_cited": false
+    },
+    "reference": "The recommended occupation is data scientist. Predictive modelling and statistical methods support a connection with statistics and statistical modeling techniques. Data analysis and communication of findings also support data science and report analysis results. The selected ESCO essential skills are: 'statistics', 'statistical modeling techniques', 'data science', 'report analysis results'. This recommendation is based on the stated profile and ESCO v1.2.1 occupation requirements. It does not certify the student's competence."
+  },
+  {
+    "id": "P13",
+    "expected_occupation": "cybersecurity risk manager",
+    "user_input": "J'évalue les risques liés à la cybersécurité, j'identifie les vulnérabilités et j'élabore des plans d'atténuation des risques. Je travaille également sur les politiques de sécurité, la conformité et les rapports de risques. Quel métier correspond le mieux à mon profil ?",
+    "response": "Le métier qui correspond le mieux à votre profil est le **[3] ICT resilience manager**.  Votre expertise en identification de vulnérabilités, en élaboration de plans d'atténuation des risques et en gestion de politiques de sécurité correspond aux responsabilités d'un ICT resilience manager qui se charge de la planification et de la mise en place de solutions pour renforcer la sécurité et la résilience des infrastructures informatiques.  [3]",
+    "retrieved_contexts": [
+      "[1] cybersecurity risk manager: Cybersecurity risk managers identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services. They manage these aspects by planning risk analysis, applying, reporting, assessing, communicating, and treating them. They establish a risk management strategy for the organisation and ensure that risks remain at an acceptable level for the organisation by selecting mitigation actions and controls.",
+      "[2] cyber incident responder: Cyber incident responders monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents. Moreover, they identify malicious actors and cyber incidents root causes. According to the organisation’s Incident Response Plan, they restore systems and process functionalities to an operational state, collecting evidence and documenting actions taken.",
+      "[3] ICT resilience manager: ICT resilience managers research, plan and develop models, policies, methods, techniques and tools that enhance an organisation's cyber security, resilience and disaster recovery.",
+      "[4] security consultant: Security consultants provide security services to clients and individuals that help them preventing, planning and mitigating threats such as terrorism, espionage, theft, and violence to their organisation, including the buildings, operations, and employees. The services they provide depend on their clients' security needs and requirements and may include services such as threat analysis, security risk management, security programme development.",
+      "[5] ICT disaster recovery analyst: ICT disaster recovery analysts develop, maintain, and implement ICT continuity and disaster recovery strategies and solutions. They support the technical teams, assess the risks, design and develop procedures, documentation and strategies for disaster recovery in order for business functions to continue and recover with a minimal loss of data. They also coordinate the system backups tests and validations."
+    ],
+    "source_ids": [
+      "0b82d9b8-a505-57c0-9796-9c1db4cbaef2",
+      "b79177a1-dc0f-5000-8015-e557af02296c",
+      "1715bdc7-38de-5406-8035-c2479df678fb",
+      "5d0008f9-bb2a-5d61-b478-8005b1c6b598",
+      "db495f92-a256-5249-ae87-af8150c147e3"
+    ],
+    "expected_ranks": [
+      1
+    ],
+    "invalid_markers": [],
+    "citation_validation": false,
+    "prompt_sha256": "2e8d13f1569ee68630fcc7fc5fb8cd246b0630fa3983537fc083c29ca3697fc4",
+    "metrics": {
+      "model": "gemma2:2b",
+      "preload_seconds": 0.088,
+      "ttft_seconds": 37.63386997499765,
+      "generation_seconds": 60.682,
+      "prompt_tokens": 533,
+      "generated_tokens": 92,
+      "prompt_eval_ms": 37441.571,
+      "eval_ms": 23028.3,
+      "done_reason": "stop",
+      "answer": "Le métier qui correspond le mieux à votre profil est le **[3] ICT resilience manager**.  Votre expertise en identification de vulnérabilités, en élaboration de plans d'atténuation des risques et en gestion de politiques de sécurité correspond aux responsabilités d'un ICT resilience manager qui se charge de la planification et de la mise en place de solutions pour renforcer la sécurité et la résilience des infrastructures informatiques.  [3]",
+      "citations": [
+        3,
+        3
+      ],
+      "invalid_citations": [],
+      "expected_source_cited": false
+    },
+    "reference": "The recommended occupation is cybersecurity risk manager. Assessing vulnerabilities and cybersecurity risks relates to assessment of risks and threats. Risk mitigation plans relate to implementing ICT risk management and broader risk management. The selected ESCO essential skills are: 'assessment of risks and threats', 'implement ICT risk management', 'risk management'. This recommendation is based on the stated profile and ESCO v1.2.1 occupation requirements. It does not certify the student's competence."
+  }
+]

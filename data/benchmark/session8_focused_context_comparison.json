@@ -1,0 +1,52 @@
+{
+  "benchmark_type": "real_focused_esco_context_comparison",
+  "question": "J'utilise Python pour construire des modèles prédictifs, appliquer des méthodes statistiques et évaluer des algorithmes de machine learning. J'analyse également des données et je communique les résultats. Quel métier correspond le mieux à mon profil ?",
+  "source_ids": [
+    "723c76f5-3e98-56d5-b160-0174b9046ae7",
+    "7b7f30f8-272f-5e8c-aec1-4079b99e6962",
+    "fe18fa52-c85b-5495-be88-fb16c9d2b033",
+    "f23d3fa2-dcdf-57e2-9a72-eda47384631b",
+    "26be0c6f-8edc-5901-acb5-265ac2e24314"
+  ],
+  "prompt_sha256": "8be0fcccc9f2d87961ab0519cd84838579e71f66f9cdf73b4181fe57cfc935cc",
+  "expected_ranks": [
+    5
+  ],
+  "baseline": {
+    "model": "gemma2:2b",
+    "preload_seconds": 0.144,
+    "ttft_seconds": 34.31354460299917,
+    "generation_seconds": 45.702,
+    "prompt_tokens": 510,
+    "generated_tokens": 52,
+    "prompt_eval_ms": 34215.887,
+    "eval_ms": 11368.526,
+    "done_reason": "stop",
+    "answer": "Le métier le plus pertinent est le **[5] data scientist** [n]. Votre profil correspond à la description de data scientist car vous utilisez Python pour construire des modèles prédictifs, vous analysez des données et vous communiquez les résultats.",
+    "citations": [
+      5
+    ],
+    "invalid_citations": [],
+    "expected_source_cited": true
+  },
+  "candidate": {
+    "model": "qwen2.5:1.5b",
+    "preload_seconds": 19.266,
+    "ttft_seconds": 19.730225104001875,
+    "generation_seconds": 31.009,
+    "prompt_tokens": 546,
+    "generated_tokens": 110,
+    "prompt_eval_ms": 19665.048,
+    "eval_ms": 11272.272,
+    "done_reason": "stop",
+    "answer": "Le métier le plus pertinent à mon profil est celui de \"statisticien\". Ce profil correspond parfaitement à mes compétences en Python pour construire des modèles prédictifs, en appliquant des méthodes statistiques, et en évaluant des algorithmes de machine learning. Selon la source ESCO [2], les IoT développeurs analysent et rassemblent des données pour interpréter les patterns et prédire les résultats, ce qui correspond à mes compétences en analyse et en traitement des données.",
+    "citations": [
+      2
+    ],
+    "invalid_citations": [],
+    "expected_source_cited": false
+  },
+  "generation_gain_percent": 32.15,
+  "candidate_citation_check": false,
+  "production_modified": false
+}
